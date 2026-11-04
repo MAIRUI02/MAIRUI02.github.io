@@ -81,16 +81,6 @@
 /* --------------------------------------------------------------------------
    2. Navigation Item & Live Counter Badge (导航栏心形入口与数字角标)
    -------------------------------------------------------------------------- */
-.archive-nav__link[data-nav-key="favorites"],
-.archive-nav__button[data-nav-key="favorites"] {
-  position: relative;
-  background: linear-gradient(180deg, #f7d7e3 0 53%, #e3a9c0 54% 59%, #b77994 60%) !important;
-}
-
-.archive-nav__link[data-nav-key="favorites"]::before {
-  background: linear-gradient(180deg, #fbe8ef 0 45%, #f6d2e0 46% 57%, #d996b2 58% 100%) !important;
-}
-
 .archive-nav__fav-count {
   position: absolute;
   top: -4px;

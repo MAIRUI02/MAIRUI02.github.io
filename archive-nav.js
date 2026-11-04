@@ -33,12 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ps.src = root + 'poster-generator.js';
     document.body.appendChild(ps);
   }
-  if (!window.PIXEL_NAV_BADGES && !document.querySelector('script[src*="pixel-badges.js"]')) {
-    const pbs = document.createElement('script');
-    pbs.src = root + 'pixel-badges.js';
-    pbs.onload = () => applyPixelBadges();
-    document.body.appendChild(pbs);
-  }
   if (!document.querySelector('script[src*="random-draw-modal.js"]')) {
     const rs = document.createElement('script');
     rs.src = root + 'random-draw-modal.js';
@@ -64,30 +58,13 @@ document.addEventListener('DOMContentLoaded', () => {
       favLink.dataset.tooltip = '我的收藏';
       favLink.setAttribute('aria-label', '我的收藏');
       favLink.href = root + 'favorites.html';
-      favLink.innerHTML = '<b class="archive-nav__icon" aria-hidden="true"></b><span class="archive-nav__label">我的收藏</span><span class="archive-nav__fav-count" hidden>0</span>';
+      favLink.innerHTML = '<span class="archive-nav__label">我的收藏</span><span class="archive-nav__fav-count" hidden>0</span>';
       if (searchItem) {
         nav.insertBefore(favLink, searchItem);
       } else {
         nav.appendChild(favLink);
       }
     }
-  }
-
-  function applyPixelBadges() {
-    if (window.setNavTheme) {
-      const stored = localStorage.getItem('archive_nav_theme_choice') || 'pixel_rpg';
-      window.setNavTheme(stored);
-      return;
-    }
-    const badges = window.PIXEL_NAV_BADGES || {};
-    document.querySelectorAll('[data-nav-key]').forEach(item => {
-      const key = item.dataset.navKey;
-      const svg = badges[key];
-      const iconEl = item.querySelector('.archive-nav__icon');
-      if (iconEl && svg) {
-        iconEl.innerHTML = svg;
-      }
-    });
   }
 
   const navConfig = window.ARCHIVE_NAV || {};
@@ -100,9 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
     item.setAttribute('aria-label', label);
   });
 
-  applyPixelBadges();
-  // 延时再次确认，防止异步脚本渲染延迟
-  setTimeout(applyPixelBadges, 100);
 
   const search = document.getElementById('search');
   const view = document.body.dataset.archiveView;

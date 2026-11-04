@@ -1,375 +1,42 @@
-.archive-nav { position:sticky; top:0; z-index:20; display:flex; align-items:flex-end; gap:7px; min-height:65px; padding:6px max(4vw,18px); border-bottom:3px solid var(--line); background:#f8f3e8ee; box-shadow:0 4px 0 #b9cbb4; backdrop-filter:blur(7px); font:12px/1 ui-monospace,monospace; }
-.archive-nav__brand { flex:0 0 auto; margin-right:auto; padding-right:14px; font:700 15px "Noto Serif SC",serif; text-decoration:none; white-space:nowrap; }
-.archive-nav__link,.archive-nav__button { position:relative; flex:0 0 auto; width:34px; height:46px; border:3px solid #334139; border-radius:18px 18px 3px 3px; background:linear-gradient(180deg,#dce9c8 0 53%,#a8c58e 54% 59%,#7ea97e 60%); padding:0; color:inherit; font:inherit; text-decoration:none; white-space:nowrap; cursor:pointer; overflow:visible; box-shadow:inset 3px 0 #f5f0d9,inset -3px 0 #80966d,2px 2px 0 #6b7861; transform-origin:50% 100%; }
-.archive-nav__link::before,.archive-nav__button::before { position:absolute; inset:5px 5px 0; border-radius:12px 12px 0 0; background:linear-gradient(180deg,#b9d9dc 0 45%,#f6dfbb 46% 57%,#a9c985 58% 100%); content:""; opacity:.78; }
-.archive-nav__link[data-nav-key="masterworks"],.archive-nav__button[data-nav-key="draw"] { background:linear-gradient(180deg,#eed6be 0 53%,#d2a676 54% 59%,#9e7658 60%); }
-.archive-nav__link[data-nav-key="masterworks"]::before,.archive-nav__button[data-nav-key="draw"]::before { background:linear-gradient(180deg,#dde1bd 0 43%,#f4ba88 44% 57%,#b68065 58%); }
-.archive-nav__link[data-nav-key="hp"] { background:linear-gradient(180deg,#a74c3b 0 53%,#743023 54% 59%,#4e221c 60%); }
-.archive-nav__link[data-nav-key="hp"]::before { background:linear-gradient(180deg,#8f3428 0 46%,#e0ba79 47% 56%,#5b281f 57% 100%); }
-.archive-nav__link[data-nav-key="hp"] .archive-nav__icon::before { top:3px; left:1px; display:grid; place-items:center; width:27px; height:27px; border:2px solid #f2dfac; border-radius:50%; background:#7d2632; color:#f6e5b7; content:"9¾"; font:700 11px/1 Georgia,serif; text-shadow:none; box-shadow:2px 2px 0 #4a1d17; }
-.archive-nav__link[data-nav-key="celebrity"] { background:linear-gradient(180deg,#e5cade 0 53%,#c69cb9 54% 59%,#916f91 60%); }
-.archive-nav__link[data-nav-key="celebrity"]::before { background:linear-gradient(180deg,#bad5d5 0 43%,#e9d2ab 44% 57%,#93b778 58%); }
-.archive-nav__icon { position:relative; z-index:1; display:grid; place-items:center; width:100%; height:100%; min-width:0; text-align:center; font:inherit; font-size:16px; line-height:1; filter:drop-shadow(1px 1px 0 #f7f0db); }
-/* 小窗角落的花盆，来自馆主提供的像素盆栽参考图。 */
-.archive-nav__icon::before,.archive-nav__icon::after { position:absolute; display:block; background-repeat:no-repeat; background-position:center; background-size:contain; content:""; image-rendering:pixelated; pointer-events:none; }
-.archive-nav__icon::before { width:25px; height:32px; top:-13px; left:-8px; background-image:url("assets/nav-potted-flowers.png"); background-size:150px auto; background-position:4% 48%; }
-.archive-nav__icon::after { display:none; }
-.archive-nav__link:nth-of-type(3n) .archive-nav__icon::before { background-position:27% 48%; }
-.archive-nav__link:nth-of-type(4n) .archive-nav__icon::before { background-position:51% 48%; }
-.archive-nav__link:nth-of-type(5n) .archive-nav__icon::before { background-position:74% 48%; }
-.archive-nav__link:nth-of-type(6n) .archive-nav__icon::before,.archive-nav__button .archive-nav__icon::before { background-position:97% 48%; }
-.archive-nav__label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.archive-nav__link::after,.archive-nav__button::after { position:absolute; z-index:25; top:calc(100% + 9px); left:50%; transform:translateX(-50%) translateY(-2px); padding:7px 9px; border:2px solid var(--line); background:#fffaf0; box-shadow:3px 3px 0 #819474; color:var(--ink); content:attr(data-tooltip); font-size:12px; line-height:1; opacity:0; pointer-events:none; transition:opacity .12s ease,transform .12s ease; }
-.archive-nav__link:hover::after,.archive-nav__button:hover::after,.archive-nav__link:focus-visible::after,.archive-nav__button:focus-visible::after { opacity:1; transform:translateX(-50%) translateY(0); }
-.archive-nav__link:hover,.archive-nav__button:hover,.archive-nav__link:focus-visible,.archive-nav__button:focus-visible { border-color:#1d2922; outline:none; box-shadow:inset 3px 0 #fff8de,inset -3px 0 #687a5f,3px 3px 0 #53624e; animation:archive-window-wiggle .36s steps(2,end); }
+.archive-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 16px;
+  padding: 8px max(4vw, 16px);
+  border-bottom: 1px solid #c9cbbd;
+  background: #f8f3e8;
+  color: #293e35;
+  font: 14px/1.5 "Microsoft YaHei", sans-serif;
+}
+.archive-nav__brand {
+  margin-right: auto;
+  font: 700 16px/1.5 "Noto Serif SC", serif;
+}
+.archive-nav a, .archive-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 0;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+.archive-nav button { border: 0; background: none; font: inherit; cursor: pointer; }
+.archive-nav a:hover, .archive-nav button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.archive-nav :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.archive-nav .archive-nav__fav-count { position: static; }
+.archive-nav .archive-nav__fav-count[hidden] { display: none; }
+@media (max-width: 760px) {
+  .archive-nav { gap: 0 14px; padding: 5px 14px; font-size: 13px; }
+}
 .hero > nav { display:none; }
 .archive-page--profile > :not(#profile),.archive-page--masterworks > :not(#masterworks),.archive-page--works > :not(#works),.archive-page--random > :not(#draw) { display:none; }
 .archive-page--random > #draw { display:block; max-width:760px; margin:60px auto; }
 body[data-archive-view] > .hero { display:none; }
-@keyframes archive-window-wiggle { 0%,100% { transform:rotate(0) translateY(0) } 25% { transform:rotate(-2deg) translateY(-2px) } 50% { transform:rotate(2deg) translateY(-3px) } 75% { transform:rotate(-1deg) translateY(-1px) } }
-@media(prefers-reduced-motion:reduce){.archive-nav__link:hover,.archive-nav__button:hover,.archive-nav__link:focus-visible,.archive-nav__button:focus-visible{animation:none}}
-@media(max-width:860px){.archive-nav{min-height:61px;overflow-x:auto;scrollbar-width:thin;padding:5px 12px}.archive-nav__brand{font-size:14px;position:sticky;left:0;background:#f8f3e8;padding:8px 10px 8px 0}.archive-nav__link,.archive-nav__button{width:31px;height:42px}}
 .grid{grid-template-columns:repeat(3,1fr)}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
-
-/* ==========================================================================
-   UNIFIED PIXEL BADGE NAVIGATION (统一复古像素徽章导航栏 · 参照 Twitch / Matcha 像素风)
-   ========================================================================== */
-.archive-nav {
-  align-items: center;
-  min-height: 58px;
-  gap: 10px;
-  padding: 6px max(4vw, 18px);
-}
-
-.archive-nav__link,
-.archive-nav__button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border: 2px solid #2f382a;
-  border-radius: 6px;
-  background: #fbf8f0 !important;
-  box-shadow: 2px 2px 0 #9aaf8e;
-  overflow: visible;
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, background 0.15s ease;
-  cursor: pointer;
-}
-
-.archive-nav__link::before,
-.archive-nav__button::before {
-  display: none !important;
-}
-
-.archive-nav__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  color: initial;
-  filter: none;
-}
-
-.archive-nav__icon::before,
-.archive-nav__icon::after {
-  display: none !important;
-}
-
-.pixel-nav-svg,
-.pixel-nav-img {
-  width: 28px;
-  height: 28px;
-  display: block;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  object-fit: contain;
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.08));
-  transition: transform 0.15s ease;
-}
-
-/* Hover & Active: Pixel Bounce & Glow */
-.archive-nav__link:hover,
-.archive-nav__button:hover,
-.archive-nav__link:focus-visible,
-.archive-nav__button:focus-visible {
-  border-color: #1f271a;
-  background: #ffffff !important;
-  box-shadow: 3px 3px 0 #7e9470;
-  transform: translateY(-3px);
-  animation: none !important;
-}
-
-.archive-nav__link:hover .pixel-nav-svg,
-.archive-nav__button:hover .pixel-nav-svg,
-.archive-nav__link:hover .pixel-nav-img,
-.archive-nav__button:hover .pixel-nav-img {
-  transform: scale(1.15);
-}
-
-.archive-nav__link:active,
-.archive-nav__button:active {
-  transform: translateY(1px);
-  box-shadow: 1px 1px 0 #7e9470;
-}
-
-/* Tooltip: Pixel Speech Bubble */
-.archive-nav__link::after,
-.archive-nav__button::after {
-  position: absolute;
-  z-index: 30;
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%) translateY(-2px);
-  padding: 5px 8px;
-  border: 2px solid #2f382a;
-  border-radius: 4px;
-  background: #ffffff;
-  box-shadow: 2px 2px 0 #8f9f82;
-  color: #2b2520;
-  content: attr(data-tooltip);
-  font-family: ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s ease, transform 0.12s ease;
-}
-
-.archive-nav__link:hover::after,
-.archive-nav__button:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* Favorites badge count on pixel icon */
-.archive-nav__link[data-nav-key="favorites"] .archive-nav__fav-count {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  background: #e02b5e;
-  color: #ffffff;
-  border: 1.5px solid #2f382a;
-  border-radius: 8px;
-  font-family: ui-monospace, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 14px;
-  text-align: center;
-  box-shadow: 1px 1px 0 #9aaf8e;
-}
-
-@media (max-width: 860px) {
-  .archive-nav {
-    min-height: 52px;
-    gap: 8px;
-    padding: 4px 10px;
-    overflow-x: auto;
-  }
-  .archive-nav__link,
-  .archive-nav__button {
-    width: 34px;
-    height: 34px;
-  }
-  .archive-nav__icon {
-    width: 24px;
-    height: 24px;
-  }
-  .pixel-nav-svg {
-    width: 24px;
-    height: 24px;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   THEME CANDIDATE SWITCHER (候补图案即时切换器面板)
-   -------------------------------------------------------------------------- */
-.nav-theme-switcher-btn {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  z-index: 9990;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border: 2px solid #334139;
-  border-radius: 20px;
-  background: #fbf7ee;
-  color: #332720;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 2px 2px 0 #9aaf8e, 0 4px 12px rgba(0, 0, 0, 0.12);
-  transition: all 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.nav-theme-switcher-btn:hover {
-  background: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 3px 3px 0 #7e9470, 0 6px 16px rgba(0, 0, 0, 0.16);
-}
-
-.nav-theme-switcher-panel {
-  position: fixed;
-  bottom: 66px;
-  right: 22px;
-  z-index: 9995;
-  width: 330px;
-  max-width: calc(100vw - 32px);
-  background: #fbf8f2;
-  border: 3px solid #334139;
-  border-radius: 12px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25), 4px 4px 0 #9aaf8e;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px) scale(0.96);
-  transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.nav-theme-switcher-panel.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-}
-
-.theme-panel-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  border-bottom: 2px solid #e7ded0;
-  padding-bottom: 10px;
-}
-
-.theme-panel-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #2b221d;
-  font-family: "Noto Serif SC", serif;
-}
-
-.theme-panel-hint {
-  margin: 2px 0 0;
-  font-size: 11px;
-  color: #8c7667;
-}
-
-.theme-panel-close {
-  width: 24px;
-  height: 24px;
-  border: 1px solid #d4c5b6;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #635044;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-}
-
-.theme-panel-close:hover {
-  background: #fae8eb;
-  color: #df4b75;
-}
-
-.theme-panel-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 60vh;
-  overflow-y: auto;
-}
-
-.theme-switcher-opt {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
-  border: 2px solid #ded5c8;
-  border-radius: 8px;
-  background: #ffffff;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.theme-switcher-opt:hover {
-  border-color: #8a6a54;
-  background: #fffdfa;
-  transform: translateY(-1px);
-}
-
-.theme-switcher-opt.is-active {
-  border-color: #7d2632;
-  background: #fff4f6;
-  box-shadow: 2px 2px 0 #c97387;
-}
-
-.theme-opt-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.theme-opt-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #2b221d;
-  font-family: "Noto Serif SC", serif;
-}
-
-.theme-opt-badge {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: #f0e6da;
-  color: #6d5b50;
-  font-family: ui-monospace, monospace;
-}
-
-.theme-switcher-opt.is-active .theme-opt-badge {
-  background: #7d2632;
-  color: #ffffff;
-}
-
-.theme-opt-preview {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #fbf8f0;
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px dashed #dcd3c4;
-}
-
-.theme-opt-preview .pixel-nav-svg,
-.theme-opt-preview .pixel-nav-img {
-  width: 22px;
-  height: 22px;
-}
-
-.theme-opt-desc {
-  margin: 0;
-  font-size: 10.5px;
-  color: #8a776c;
-}
-
-
-
