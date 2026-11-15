@@ -1,0 +1,32 @@
+﻿封面更新（适配当前私人阅览室）
+
+仓库目录：Documents\GitHub\MAIRUI02.github.io
+
+一、最省事：只用文件夹替换图片
+1. 找到作品编号，例如作品详情页 work-003.html 对应 work-003。
+2. 图片命名为 work-003.jpg（也支持 png、webp、gif、avif），复制到 assets\covers。
+   替换同名图片也可以；每次同一作品只放一个需要更新的编号文件，避免歧义。
+3. 双击根目录 upload-covers.bat，等待上传完成和网站发布。
+脚本只识别本次 Git 检测到变化的编号图片，不会把以前存留的不同格式图片重新选一遍。
+不必手改 JSON，不需要把文件交给 AI。
+
+二、通过网页选图与裁切
+补充缺失封面：http://keyanrenshi.xyz/cover-upload.html
+替换已有封面：http://keyanrenshi.xyz/manage-v3.html
+裁切微调：http://keyanrenshi.xyz/cover-tuner.html
+预览从当前首页样式计算：桌面以 1440px 屏幕、手机以 390px 屏幕为参考；还可预览列表。
+相同裁切参数用于各个页面，请在桌面和手机预览之间切换检查。
+
+1. 选择图片后，把原图片按原文件名复制到 assets\covers。
+2. 导出 new-cover-mapping.json，放到仓库根目录，覆盖同名文件。
+3. 调过裁切，再导出 cover-overrides.json，放到仓库根目录，覆盖同名文件。
+4. 双击 upload-covers.bat。upload-cover-update.bat 也执行同一流程。
+浏览器下载的 new-cover-mapping (1).json、cover-overrides (1).json 等副本也可放进根目录。
+上传脚本会依次合并，处理过的副本存入 mapping-imported，方便找回。
+
+三、注意
+网页选图不直接发布；所选原图刷新后需重选，裁切草稿保存在当前浏览器。
+上传脚本只提交封面资源与 JSON；如果 Git 暂存区已有其他修改，会先停止，避免夹带提交。
+脚本会检查图片是否存在、裁切数值是否合法；有错误时不会继续推送。
+若同步产生冲突，请保留 Git stash 和当前文件，解决后重试。
+原图不必统一尺寸；预览使用 object-fit: cover 裁切，人物和标题周围建议留边。
