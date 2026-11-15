@@ -82,8 +82,7 @@
       const tag = chip.textContent.trim();
       const link = document.createElement('a');
       link.textContent = tag;
-      const sections = {HP: 'hogwarts.html', '真人区': 'celebrity.html'};
-      link.href = sections[tag] || 'works.html?tag=' + encodeURIComponent(tag);
+      link.href = 'index.html?tag=' + encodeURIComponent(tag) + '#works';
       chip.replaceWith(link);
     }
   }
