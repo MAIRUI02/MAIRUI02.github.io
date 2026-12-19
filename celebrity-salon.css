@@ -666,28 +666,90 @@ body[data-archive-view="celebrity"]::before {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Fortune Slip (Lucky Draw Result Card Overlay) */
+/* Fortune Letter (Lucky Draw Result · Vintage Letter Slip) */
+.paletas-fortune-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: rgba(255, 244, 238, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.paletas-fortune-backdrop[hidden] {
+  display: none !important;
+}
+
 .paletas-fortune-card {
   position: absolute;
   inset: 8px;
   z-index: 8;
-  background: linear-gradient(145deg, #fffdfa 0%, #faedf3 100%);
-  border: 2px dashed #ca6a84;
+  background: #FFFBF5;
+  border: 1px solid #e8d5cd;
   border-radius: 10px;
-  padding: 12px 14px 10px;
-  box-shadow: 
-    0 14px 34px rgba(70, 20, 38, 0.4),
-    inset 0 0 0 4px rgba(255, 255, 255, 0.85);
+  padding: 22px 16px 14px;
+  box-shadow: 0 14px 34px rgba(120, 80, 84, 0.28), inset 0 1px 0 #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
   transform: rotate(-1.2deg);
   animation: fortunePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   box-sizing: border-box;
 }
 
+.paletas-fortune-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed #d9b8b4;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
 .paletas-fortune-card[hidden] {
   display: none !important;
+}
+
+.paletas-fortune-card.is-drawing {
+  animation: fortuneShake 0.5s ease;
+}
+
+.paletas-fortune-tape {
+  position: absolute;
+  top: -10px;
+  left: 26px;
+  width: 64px;
+  height: 20px;
+  background: repeating-linear-gradient(90deg, rgba(233, 170, 190, 0.72) 0 7px, rgba(255, 238, 244, 0.6) 7px 14px);
+  transform: rotate(-6deg);
+  box-shadow: 0 2px 5px rgba(120, 80, 84, 0.18);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.paletas-fortune-stamp {
+  position: absolute;
+  top: 8px;
+  right: 44px;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  transform: rotate(9deg);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.paletas-fortune-bow {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  transform: rotate(14deg);
+  pointer-events: none;
+  z-index: 3;
 }
 
 @keyframes fortunePop {
@@ -695,31 +757,40 @@ body[data-archive-view="celebrity"]::before {
   100% { transform: scale(1) translateY(0) rotate(-1.2deg); opacity: 1; }
 }
 
+@keyframes fortuneShake {
+  0% { transform: rotate(-1.2deg); }
+  22% { transform: rotate(1.6deg) scale(0.97); }
+  48% { transform: rotate(-2deg) scale(0.97); }
+  74% { transform: rotate(1deg) scale(0.99); }
+  100% { transform: rotate(-1.2deg); }
+}
+
 .paletas-fortune-close {
   position: absolute;
-  top: 6px;
+  top: 8px;
   right: 8px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1px solid #dca8be;
-  background: #ffffff;
-  color: #a44868;
+  border: 1px solid #d8b5ad;
+  background: #fff6f2;
+  color: #8a6a63;
   font-size: 11px;
-  font-weight: bold;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 2;
-  transition: all 0.2s ease;
+  z-index: 4;
   padding: 0;
+  transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .paletas-fortune-close:hover {
-  background: #be486f;
-  color: #ffffff;
-  border-color: #be486f;
+  background: #f7e3dd;
+  color: #a3574f;
+  border-color: #cf9d95;
+  transform: rotate(90deg);
 }
 
 .paletas-fortune-header {
@@ -727,167 +798,324 @@ body[data-archive-view="celebrity"]::before {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 6px;
+  gap: 3px;
+  margin: 4px 0 2px;
 }
 
 .paletas-fortune-ribbon {
   display: inline-block;
-  background: #be486f;
-  color: #ffffff;
-  font-family: -apple-system, sans-serif;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 2px 10px;
-  border-radius: 999px;
-  box-shadow: 0 2px 5px rgba(190, 72, 111, 0.3);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a05c62;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.paletas-fortune-ribbon::before,
+.paletas-fortune-ribbon::after {
+  content: "❀";
+  font-size: 10px;
+  color: #d49a9a;
+  margin: 0 6px;
+  vertical-align: middle;
 }
 
 .paletas-fortune-sub {
   font-size: 8px;
-  letter-spacing: 0.12em;
-  color: #9e536e;
+  letter-spacing: 0.18em;
+  color: #bfa39a;
   text-transform: uppercase;
   font-weight: 700;
-  margin-top: 2px;
+}
+
+.paletas-fortune-count {
+  margin-top: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #9a7b6a;
+  background: #fdf3ea;
+  border: 1px dashed #dcc6b8;
+  border-radius: 3px;
+  padding: 1px 8px;
 }
 
 .paletas-fortune-body {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid #ebd0dc;
-  border-radius: 8px;
-  padding: 8px;
+  padding: 4px 2px;
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+
+.paletas-fortune-card.is-drawing .paletas-fortune-body {
+  opacity: 0;
+  transform: perspective(600px) rotateY(72deg);
 }
 
 .paletas-fortune-thumb {
   position: relative;
-  width: 50px;
-  height: 64px;
+  width: 78px;
   flex-shrink: 0;
-  border-radius: 5px;
-  overflow: hidden;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-  background: #331d27;
+  padding: 6px 6px 15px;
+  background: #fffdf8;
+  border: 1px solid #ecdcd2;
+  border-radius: 2px;
+  box-shadow: 0 6px 14px rgba(120, 80, 84, 0.22);
+  transform: rotate(-3deg);
 }
 
 .paletas-fortune-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 1px;
 }
 
 .paletas-fortune-stars {
   position: absolute;
-  bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(35, 15, 25, 0.85);
-  color: #ffca28;
-  font-size: 8.5px;
-  letter-spacing: 0.02em;
+  bottom: 1px;
   text-align: center;
-  padding: 1px 0;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: #c98a3c;
   line-height: 1;
 }
 
+.paletas-fortune-bookmark {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #eccfd4;
+  background: rgba(255, 251, 246, 0.9);
+  color: #c97b84;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  padding: 0;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.paletas-fortune-bookmark:hover {
+  transform: scale(1.12);
+}
+
+.paletas-fortune-bookmark[aria-pressed="true"] {
+  background: #f6dbe0;
+  color: #b5565f;
+  border-color: #e0a9b1;
+}
+
 .paletas-fortune-details {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  overflow: hidden;
+  gap: 3px;
+  min-width: 0;
 }
 
 .paletas-fortune-eyebrow {
   margin: 0;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
-  color: #a45371;
-  letter-spacing: 0.04em;
+  color: #a4826f;
+  letter-spacing: 0.05em;
 }
 
 .paletas-fortune-title {
   margin: 0;
-  font-family: 'Noto Serif SC', serif;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #3b1d2b;
-  line-height: 1.25;
+  font-family: "Noto Serif SC", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5c4340;
+  line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.paletas-fortune-quote {
-  margin: 3px 0 0;
-  font-family: 'Noto Serif SC', serif;
+.paletas-fortune-tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 7px 0 0;
+}
+
+.paletas-fortune-tags[hidden] {
+  display: none;
+}
+
+.paletas-fortune-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  font-family: "Noto Serif SC", "Songti SC", serif;
   font-size: 10.5px;
-  font-style: italic;
-  color: #6d3a4e;
-  line-height: 1.3;
+  line-height: 1.5;
+  color: #8a5f63;
+  background: #f7e7e4;
+  border: 1px solid #ecd2d0;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.paletas-fortune-bunny {
+  position: absolute;
+  top: -15px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.paletas-fortune-filters {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.paletas-fortune-filters button {
+  border: 1px dashed #dcc4c0;
+  background: #fdf6f2;
+  color: #9a7b74;
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.paletas-fortune-filters button:hover {
+  background: #f8e6e4;
+}
+
+.paletas-fortune-filters button.is-active {
+  background: #d49a9a;
+  border-color: #d49a9a;
+  color: #fff8f5;
 }
 
 .paletas-fortune-actions {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 6px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .paletas-fortune-btn {
   border: none;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11px;
+  font-family: "Noto Serif SC", -apple-system, sans-serif;
+  font-size: 11.5px;
   font-weight: 700;
-  border-radius: 6px;
-  padding: 6px 8px;
+  border-radius: 8px;
+  padding: 8px 10px;
   cursor: pointer;
-  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .paletas-fortune-btn--jump {
-  background: linear-gradient(135deg, #d1567d 0%, #b83a62 100%);
-  color: #ffffff;
-  box-shadow: 0 3px 8px rgba(184, 58, 98, 0.28);
+  background: #c97b84;
+  color: #fff8f5;
+  box-shadow: 0 3px 8px rgba(180, 110, 118, 0.3);
+}
+
+.paletas-fortune-btn--jump i {
+  font-style: normal;
+  transition: transform 0.18s ease;
 }
 
 .paletas-fortune-btn--jump:hover {
-  background: #a42c52;
-  transform: translateY(-1px);
+  background: #bd6f79;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(180, 110, 118, 0.34);
+}
+
+.paletas-fortune-btn--jump:hover i {
+  transform: translateX(4px);
 }
 
 .paletas-fortune-btn--redraw {
-  background: #ffffff;
-  color: #923f5b;
-  border: 1px solid #df9eb6;
+  background: #fdf6f2;
+  color: #a4747c;
+  border: 1px solid #dcc0c2;
 }
 
 .paletas-fortune-btn--redraw:hover {
-  background: #faeaf1;
-  border-color: #cb6587;
+  background: #f8e6e4;
+  border-color: #cf9ca2;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paletas-fortune-card,
+  .paletas-fortune-card.is-drawing {
+    animation: none;
+  }
+  .paletas-fortune-body {
+    transition: none;
+  }
+  .paletas-fortune-close:hover {
+    transform: none;
+  }
+}
+
+/* Mobile: 缩小或隐藏溢出边缘的装饰贴纸 */
+@media (max-width: 768px) {
+  .paletas-fortune-stamp,
+  .paletas-fortune-bow {
+    width: 22px;
+    height: 22px;
+  }
+  .paletas-fortune-tape {
+    width: 48px;
+    height: 15px;
+    left: 14px;
+  }
+  .paletas-fortune-bunny {
+    width: 18px;
+    height: 18px;
+    top: -12px;
+    right: -2px;
+  }
 }
 
 /* Glow Pulse Highlight on Target Card when Drawn */
 .card.card-lucky-glow {
-  outline: 3px solid #d1567d !important;
+  outline: 3px solid #c97b84 !important;
   outline-offset: 2px !important;
   box-shadow: 
-    0 0 0 4px rgba(209, 86, 125, 0.3),
-    0 16px 36px rgba(209, 86, 125, 0.45) !important;
+    0 0 0 4px rgba(201, 123, 132, 0.3),
+    0 16px 36px rgba(201, 123, 132, 0.42) !important;
   transform: translateY(-5px) scale(1.02) !important;
   animation: cardLuckyPulse 1.2s infinite alternate ease-in-out !important;
   z-index: 10;
 }
 
 @keyframes cardLuckyPulse {
-  0% { box-shadow: 0 0 0 3px rgba(209, 86, 125, 0.4), 0 10px 24px rgba(209, 86, 125, 0.35); }
-  100% { box-shadow: 0 0 0 8px rgba(209, 86, 125, 0.6), 0 18px 44px rgba(209, 86, 125, 0.6); }
+  0% { box-shadow: 0 0 0 3px rgba(201, 123, 132, 0.38), 0 10px 24px rgba(201, 123, 132, 0.32); }
+  100% { box-shadow: 0 0 0 8px rgba(201, 123, 132, 0.55), 0 18px 44px rgba(201, 123, 132, 0.52); }
 }
 
 /* Card Badges for Top-Rated and Recent Modes */
@@ -1236,11 +1464,14 @@ body[data-archive-view="celebrity"]::before {
   margin-left: auto;
   font-family: ui-monospace, monospace;
   font-size: 12px;
-  color: #8c5d70;
-  background: rgba(255, 255, 255, 0.8);
-  padding: 4px 12px;
-  border-radius: 99px;
-  border: 1px solid #dfc2ce;
+  letter-spacing: 0.06em;
+  color: #9a7b58;
+  background: #fbf4e4;
+  padding: 5px 13px;
+  border: 1px dashed #d8c2a2;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(150, 120, 90, 0.1);
+  transform: rotate(-2deg);
 }
 
 /* The Work Cards Grid: 3 columns on desktop */

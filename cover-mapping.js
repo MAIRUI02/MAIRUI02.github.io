@@ -152,3 +152,78 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once:true });
   else init();
 })();
+
+/* Global finishing touch: faint vintage paper grain + floating back-to-top button. */
+(() => {
+  if (window.__gardenPaperFinish) return;
+  window.__gardenPaperFinish = true;
+  const noise = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E\")";
+  const style = document.createElement('style');
+  style.textContent = `
+    body::after{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.03;background-image:${noise};background-size:180px 180px}
+    .garden-top-btn{position:fixed;right:22px;bottom:26px;z-index:9997;display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #d9b8b4;border-radius:50%;background:#fffbf5;color:#a06b74;box-shadow:0 6px 18px #7850542e;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
+    .garden-top-btn.is-visible{opacity:1;visibility:visible;transform:none}
+    .garden-top-btn:hover{box-shadow:0 10px 24px #78505447;transform:translateY(-2px)}
+    .garden-top-btn:focus-visible{outline:2px solid #c97b84;outline-offset:2px}
+    @media (max-width:768px){.garden-top-btn{right:14px;bottom:16px;width:40px;height:40px}body::after{background-size:140px 140px}}
+    @media (prefers-reduced-motion:reduce){.garden-top-btn{transition:none}}
+  `;
+  document.head.appendChild(style);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'garden-top-btn';
+  btn.setAttribute('aria-label', '回到顶部');
+  btn.title = '回到顶部';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-11 3-13 9-1 3-1 5-1 7 2 0 4 0 7-1 6-2 9-7 9-13 0-1 0-1-2-2z"/><path d="M7 20c1-4 4-7 8-9"/></svg>';
+  const mount = () => { if (!document.body.contains(btn)) document.body.appendChild(btn); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once:true });
+  else mount();
+  let ticking = false;
+  const sync = () => { ticking = false; btn.classList.toggle('is-visible', window.scrollY > 360); };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive:true });
+  sync();
+  btn.addEventListener('click', () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
+
+/* Work detail pages: breadcrumb returns along the path you actually arrived from. */
+(() => {
+  if (!/\/works\/work-\d+\.html$/i.test(location.pathname)) return;
+  const link = [...document.querySelectorAll('nav.top a')].find(a => a.textContent.includes('返回作品记录'));
+  if (!link) return;
+  link.addEventListener('click', (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    let cameFromThisSite = false;
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      cameFromThisSite = Boolean(ref && ref.origin === location.origin && ref.pathname !== location.pathname);
+    } catch (_) {}
+    if (cameFromThisSite && history.length > 1) history.back();
+    else location.href = new URL('../works.html', location.href).href;
+  });
+})();
+
+/* Work detail pages: render title reminder words (⚠️ / 🈲nzd …) as a pink pill. */
+(() => {
+  if (!/\/works\/work-\d+\.html$/i.test(location.pathname)) return;
+  const start = () => {
+    const h1 = document.querySelector('.work-head h1');
+    if (!h1) return;
+    const text = h1.textContent;
+    const match = text.match(/[⚠🈲]/);
+    if (!match) return;
+    const title = text.slice(0, match.index).trim();
+    const flag = text.slice(match.index).trim();
+    if (!title || !flag) return;
+    h1.textContent = title;
+    const pill = document.createElement('span');
+    pill.className = 'work-flag';
+    pill.textContent = flag;
+    h1.appendChild(pill);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once:true });
+  else start();
+})();

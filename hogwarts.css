@@ -13,3 +13,54 @@ body[data-archive-view="hogwarts"]::before{background:#1b100e;border-bottom:1px 
 .sorting-station{position:relative;overflow:hidden;padding:30px 25px 28px;border:3px solid #50201b;border-radius:2px;background:linear-gradient(135deg,#4b1a1a,#7c3725 48%,#331310);box-shadow:inset 0 0 0 3px #c49a52,inset 0 0 26px #120504,5px 6px 0 #704922;text-align:center;color:#f7e8c4}.sorting-station::after{position:absolute;inset:9px;border:1px solid #d4aa5e88;content:"";pointer-events:none}.sorting-station__head{position:relative;z-index:1}.sorting-station__head .kicker{color:#e1bf77}.sorting-station__head h2{margin:4px 0;font-family:Georgia,"Noto Serif SC",serif;font-size:32px}.sorting-station__head p:last-child{margin:0 0 24px}.house-tickets{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.house-ticket{min-height:242px;border:3px solid #27110e;border-radius:4px;background:linear-gradient(120deg,#f1dca7,#fbf2d1 55%,#c89c55);color:#2b160d;cursor:pointer;box-shadow:inset 0 0 0 3px #c09149,4px 5px 0 #1c0a09;font:inherit;transition:transform .18s ease,box-shadow .18s ease}.house-ticket:hover,.house-ticket:focus-visible{outline:none;transform:translateY(-7px) rotate(-1deg);box-shadow:inset 0 0 0 3px #e3c475,7px 10px 0 #170705}.house-ticket__crest{display:block;width:116px;height:129px;margin:8px auto 7px;background-image:url("assets/hogwarts-house-crests-transparent.png");background-repeat:no-repeat;background-size:200% auto;filter:drop-shadow(2px 4px 1px #5a341b)}.house-ticket--gryffindor{background:linear-gradient(130deg,#f3dfa6,#ead18d 48%,#b56b34)}.house-ticket--hufflepuff{background:linear-gradient(130deg,#f4e6a5,#edcf63 48%,#a76b22)}.house-ticket--slytherin{background:linear-gradient(130deg,#e4dbb1,#bad0a9 48%,#4f7752)}.house-ticket--ravenclaw{background:linear-gradient(130deg,#e7d7ab,#a8bed1 48%,#426783)}.house-ticket--gryffindor .house-ticket__crest{background-position:0 0}.house-ticket--hufflepuff .house-ticket__crest{background-position:100% 0}.house-ticket--slytherin .house-ticket__crest{background-position:0 100%}.house-ticket--ravenclaw .house-ticket__crest{background-position:100% 100%}.house-ticket__name{display:block;font:700 19px Georgia,"Noto Serif SC",serif}.house-ticket small{display:block;margin-top:8px;opacity:.75}.house-ticket.is-selected{outline:4px solid var(--house);outline-offset:4px}
 .express-hint{margin:38px 0 0;border:1px solid #bd9147;background:#180b0ad9;color:#edd39a;padding:10px;text-align:center;box-shadow:3px 3px 0 #6c3c20}.express-results{margin-top:48px;padding:29px;border:1px solid #b48843;background:#ead9ad;box-shadow:0 0 0 7px #32130f,0 12px 28px #000b}.express-results__heading{border-bottom:3px double #63301e;padding:0 0 14px;color:#481b16}.express-results__heading .kicker{color:#8c5a28}.express-results__heading h2{margin:3px 0;font-family:Georgia,"Noto Serif SC",serif;font-size:33px}.express-results__heading p:last-child{margin:0}.express-grid{margin-top:27px}.express-grid .card{border:7px solid #6d391e!important;border-image:linear-gradient(135deg,#3b160e,#d1a251 28%,#70401e 62%,#e3bd68) 1!important;background:#fff3d7!important;box-shadow:0 7px 12px #2a100866}.express-grid .cover{border-bottom:4px solid #a77832}.express-grid .card-body{background:#fff3d7!important}.express-grid .chips span{background:#e6d6ae!important}
 @media(max-width:760px){.hogwarts-express{padding:30px 15px 65px}.hogwarts-express::before{inset:9px 0}.express-hero{padding:27px 100px 27px 24px}.express-stamp{top:18px;right:16px;width:67px;height:67px;font-size:10px}.admission-letter{margin-top:39px;padding:48px 24px 40px}.letter-seal{right:25px}.letterhead{font-size:27px;letter-spacing:.08em}.sorting-station{padding:25px 12px}.house-tickets{grid-template-columns:repeat(2,1fr)}.house-ticket{min-height:184px}.express-results{padding:18px}.express-results__heading h2{font-size:28px}}
+
+/* ---- 项 7：学院选中「盖章」回弹 ---- */
+.house-ticket__crest.is-stamped {animation:crestStamp .44s cubic-bezier(.34,1.56,.64,1)}
+@keyframes crestStamp {
+  0% {transform:scale(.95)}
+  55% {transform:scale(1.03)}
+  100% {transform:scale(1)}
+}
+
+/* ---- 项 7：书架顶部学院专属标语（配色跟随学院暗调） ---- */
+.house-motto {
+  margin:0 0 20px;
+  padding:11px 16px;
+  border:1px solid var(--trim,#c49a52);
+  border-radius:5px;
+  background:var(--cloth,#3a2a1c);
+  color:#f7e8c8;
+  box-shadow:inset 0 0 24px #0005;
+  font:600 15px/1.7 "Noto Serif SC",Georgia,serif;
+  letter-spacing:.3em;
+  text-align:center;
+  animation:houseMotto .45s ease;
+}
+.house-motto::before {content:"✦ "}
+.house-motto::after {content:" ✦"}
+@keyframes houseMotto {from {opacity:0;transform:translateY(-8px)}}
+
+/* ---- 项 8：入学信折叠展开 ---- */
+.letter-fold {display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s ease}
+.letter-fold__inner {min-height:0;overflow:hidden}
+.admission-letter.is-collapsed {min-height:132px}
+.admission-letter.is-collapsed .letter-fold {grid-template-rows:0fr}
+.letter-seal {cursor:pointer;transition:transform .2s ease}
+.letter-seal:hover,.letter-seal:focus-visible {transform:rotate(11deg) scale(1.07);outline:none}
+.letter-teaser {display:none}
+.admission-letter.is-collapsed .letter-teaser {
+  display:block;
+  position:absolute;
+  left:50%;
+  bottom:20px;
+  margin:0;
+  transform:translateX(-50%);
+  color:#8a5a2a;
+  font:13px/1.6 "Noto Serif SC",Georgia,serif;
+  letter-spacing:.22em;
+  white-space:nowrap;
+}
+@media (prefers-reduced-motion:reduce) {
+  .letter-fold {transition:none}
+  .house-motto,.house-ticket__crest.is-stamped {animation:none}
+}

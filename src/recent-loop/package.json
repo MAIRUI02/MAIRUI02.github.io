@@ -1,0 +1,1 @@
+{"name":"recent-loop","private":true,"type":"module","scripts":{"build":"esbuild mount.jsx --bundle --minify --jsx=automatic --outfile=../../assets/reading-room/recent-loop.js"},"dependencies":{"react":"^19.3.1","react-dom":"^19.3.1"},"devDependencies":{"esbuild":"^0.28.2"}}

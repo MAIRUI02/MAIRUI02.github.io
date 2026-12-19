@@ -590,7 +590,7 @@
   // 初始化生效
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme(getCurrentThemeKey());
-    initThemeSwitcher();
+    if (!document.body.classList.contains('reading-home')) initThemeSwitcher();
     // 延迟再次刷新，兼容动态 DOM
     setTimeout(() => applyTheme(getCurrentThemeKey()), 100);
   });

@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('works')?.scrollIntoView({ behavior:'smooth', block:'start' });
   };
   const selected = new URLSearchParams(location.search).get('tag');
-  if (selected && isReadingHome) applyTag(selected);
+  if (selected && isReadingHome) document.getElementById('works')?.scrollIntoView();
   document.addEventListener('click', event => {
     const chip = event.target.closest('.card .chips span, .card .chips a');
     if (!chip || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -25,7 +25,5 @@ document.addEventListener('DOMContentLoaded', () => {
       applyTag(value);
     } else location.href = target;
   });
-  window.addEventListener('popstate', () => {
-    if (isReadingHome) applyTag(new URLSearchParams(location.search).get('tag') || '');
-  });
+
 });

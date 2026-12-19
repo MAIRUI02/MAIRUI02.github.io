@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="retro.css">
   <link rel="stylesheet" href="archive-nav.css">
   <link rel="stylesheet" href="celebrity-salon.css">
-<link rel="stylesheet" href="random-draw-modal.css"><link rel="stylesheet" href="favorites.css"></head>
+<link rel="stylesheet" href="random-draw-modal.css"><link rel="stylesheet" href="favorites.css"><link rel="stylesheet" href="garden-site.css"><link rel="stylesheet" href="celebrity-desk.css">
+</head>
 <body data-archive-view="celebrity">
   <nav class="archive-nav" aria-label="网站导航">
     <a class="archive-nav__brand" href="index.html">閲読器作品記録</a>
@@ -34,374 +35,91 @@
          - Inside photocard photo area: Image 2 (two hands tied with ribbon pixel art)
          - All guide & small text removed as requested
          ========================================================================== -->
-    <header class="paletas-hero-stage" id="paletasHeroStage" aria-label="真人区专栏">
-      <div class="paletas-stage-card">
-        <!-- Corner Ornate Lace SVG Flourishes -->
-        <div class="paletas-lace-corner paletas-lace-tl" aria-hidden="true">
-          <svg viewBox="0 0 100 100" class="paletas-lace-svg">
-            <path d="M4,4 L96,4 M4,4 L4,96" stroke="#cca5b4" stroke-width="1.5" fill="none"/>
-            <path d="M14,14 C14,42 42,14 74,14 C32,24 24,32 14,74 Z" fill="#e8c3d0" opacity="0.35"/>
-            <path d="M8,8 C28,14 14,28 8,48 C14,32 32,14 48,8 Z" fill="#cca5b4" opacity="0.4"/>
-            <circle cx="10" cy="10" r="3" fill="#cca5b4"/>
-            <circle cx="48" cy="8" r="2" fill="#cca5b4"/>
-            <circle cx="8" cy="48" r="2" fill="#cca5b4"/>
-            <path d="M4,4 Q50,20 20,50 Z" stroke="#cca5b4" stroke-width="0.8" fill="none"/>
-          </svg>
+    <header id="paletasHeroStage" class="desk">
+      <div class="desk-surface">
+        <div class="desk-music" aria-hidden="true">
+          <img src="assets/stickers/celebrity/journal_07.png" alt="">
+          <img src="assets/stickers/celebrity/pink_01.png" alt="">
+          <img src="assets/stickers/celebrity/journal_08.png" alt="">
         </div>
-        <div class="paletas-lace-corner paletas-lace-tr" aria-hidden="true">
-          <svg viewBox="0 0 100 100" class="paletas-lace-svg">
-            <path d="M4,4 L96,4 M96,4 L96,96" stroke="#cca5b4" stroke-width="1.5" fill="none"/>
-            <path d="M86,14 C86,42 58,14 26,14 C68,24 76,32 86,74 Z" fill="#e8c3d0" opacity="0.35"/>
-            <path d="M92,8 C72,14 86,28 92,48 C86,32 68,14 52,8 Z" fill="#cca5b4" opacity="0.4"/>
-            <circle cx="90" cy="10" r="3" fill="#cca5b4"/>
-            <circle cx="52" cy="8" r="2" fill="#cca5b4"/>
-            <circle cx="92" cy="48" r="2" fill="#cca5b4"/>
-            <path d="M96,4 Q50,20 80,50 Z" stroke="#cca5b4" stroke-width="0.8" fill="none"/>
-          </svg>
+        <div class="desk-note">
+          <img src="assets/stickers/celebrity/pink_08.png" alt="">
+          <em>Paletas</em>
+          <h1>真人区专栏</h1>
         </div>
-        <div class="paletas-lace-corner paletas-lace-bl" aria-hidden="true">
-          <svg viewBox="0 0 100 100" class="paletas-lace-svg">
-            <path d="M4,96 L96,96 M4,4 L4,96" stroke="#cca5b4" stroke-width="1.5" fill="none"/>
-            <path d="M14,86 C14,58 42,86 74,86 C32,76 24,68 14,26 Z" fill="#e8c3d0" opacity="0.35"/>
-            <path d="M8,92 C28,86 14,72 8,52 C14,68 32,86 48,92 Z" fill="#cca5b4" opacity="0.4"/>
-            <circle cx="10" cy="90" r="3" fill="#cca5b4"/>
-            <circle cx="48" cy="92" r="2" fill="#cca5b4"/>
-            <circle cx="8" cy="52" r="2" fill="#cca5b4"/>
-            <path d="M4,96 Q50,80 20,50 Z" stroke="#cca5b4" stroke-width="0.8" fill="none"/>
-          </svg>
+        <div class="desk-stack">
+          <button type="button" id="celebrityBannerTrigger" aria-label="点击换一张拍立得照片">
+            <span class="desk-photo">
+              <img id="celebrityHeroBanner" src="assets/stickers/celebrity/polaroid_01.png" alt="牵手拍立得">
+              <span class="desk-photo-hint">点击换一张 ↻</span>
+            </span>
+            <i>Dear memories ♡</i>
+          </button>
+          <span id="paletasActiveStamp"><img class="art-sticker wearable" src="assets/stickers/celebrity/ballet_12.png" alt=""></span>
         </div>
-        <div class="paletas-lace-corner paletas-lace-br" aria-hidden="true">
-          <svg viewBox="0 0 100 100" class="paletas-lace-svg">
-            <path d="M4,96 L96,96 M96,4 L96,96" stroke="#cca5b4" stroke-width="1.5" fill="none"/>
-            <path d="M86,86 C86,58 58,86 26,86 C68,76 76,68 86,26 Z" fill="#e8c3d0" opacity="0.35"/>
-            <path d="M92,92 C72,86 86,72 92,52 C86,68 68,86 52,92 Z" fill="#cca5b4" opacity="0.4"/>
-            <circle cx="90" cy="90" r="3" fill="#cca5b4"/>
-            <circle cx="52" cy="92" r="2" fill="#cca5b4"/>
-            <circle cx="92" cy="52" r="2" fill="#cca5b4"/>
-            <path d="M96,96 Q50,80 80,50 Z" stroke="#cca5b4" stroke-width="0.8" fill="none"/>
-          </svg>
+        <div class="desk-tools">
+          <button type="button" id="bunnyTab01"><img alt="" src="assets/stickers/celebrity/pink_09.png"><span><b>01</b> 摇签抽卡</span></button>
+          <button type="button" id="bunnyTab02"><img alt="" src="assets/stickers/celebrity/ballet_07.png"><span><b>02</b> 镇圈高分</span></button>
+          <button type="button" id="bunnyTab03"><img alt="" src="assets/stickers/celebrity/journal_10.png"><span><b>03</b> 最新收录</span></button>
+          <button type="button" id="bunnyTab04" aria-controls="stamp-tray" aria-expanded="false"><img alt="" src="assets/stickers/celebrity/ballet_05.png"><span><b>04</b> 贴纸变装</span></button>
         </div>
-
-        <!-- Top & Bottom Decorative Ribbon Bows along the border -->
-        <div class="paletas-border-bow paletas-border-bow--top" aria-hidden="true">
-          <svg viewBox="0 0 60 30" width="50" height="25">
-            <path d="M30,15 C22,5 10,6 12,18 C14,24 24,20 30,16 C36,20 46,24 48,18 C50,6 38,5 30,15 Z" fill="#d88aa5"/>
-            <circle cx="30" cy="15" r="3.5" fill="#ba6180"/>
-            <path d="M28,17 Q24,28 18,30 M32,17 Q36,28 42,30" stroke="#ba6180" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>
+        <div class="paletas-card-toast" id="paletasCardToast" role="status"></div>
+        <div id="stamp-tray" hidden>
+          <div class="tray-head"><strong>贴纸变装</strong><button id="clear-stamp">移除贴纸</button><button id="close-tray">收起 ×</button></div>
+          <div class="tray-items"></div>
         </div>
-
-        <!-- Inner Top Navigation Bar (from Image 1) -->
-        <div class="paletas-top-nav">
-          <div class="paletas-top-nav__brand">
-            <svg viewBox="0 0 40 24" width="26" height="16" class="paletas-nav-bow" aria-hidden="true">
-              <path d="M20,12 C14,4 6,5 8,14 C10,19 16,16 20,13 C24,16 30,19 32,14 C34,5 26,4 20,12 Z" fill="#d47998"/>
-              <circle cx="20" cy="12" r="2.5" fill="#b85678"/>
-              <path d="M18,13 Q14,21 10,23 M22,13 Q26,21 30,23" stroke="#b85678" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            </svg>
-            <div class="paletas-top-nav__brand-text">
-              <span class="paletas-top-nav__en">REAL-PERSON FICTION ARCHIVE</span>
-              <span class="paletas-top-nav__zh">真人区专栏</span>
-            </div>
-          </div>
-
-          <div class="paletas-top-nav__actions">
-            <div class="paletas-search-pill">
-              <input type="text" id="paletasSearchInput" placeholder="Search..." aria-label="搜索真人区作品">
+        <div class="paletas-fortune-backdrop" id="paletasFortuneBackdrop" hidden></div>
+        <div class="paletas-fortune-card" id="paletasFortuneCard" hidden role="dialog" aria-label="今日抽签 · 缘分来信">
+                    <span class="paletas-fortune-tape" aria-hidden="true"></span>
+                    <img class="paletas-fortune-stamp" src="assets/stickers/celebrity/ballet_03.png" alt="" aria-hidden="true">
+                    <img class="paletas-fortune-bow" src="assets/stickers/celebrity/ballet_02.png" alt="" aria-hidden="true">
+                    <button type="button" class="paletas-fortune-close" id="paletasFortuneClose" aria-label="关闭签条">✕</button>
+                    <div class="paletas-fortune-header">
+                      <span class="paletas-fortune-ribbon">今日抽签 · 缘分来信</span>
+                      <span class="paletas-fortune-sub">LUCKY DRAW LETTER</span>
+                      <span class="paletas-fortune-count" id="fortuneCount">今日第 1 签</span>
+                    </div>
+                    <div class="paletas-fortune-body">
+                      <div class="paletas-fortune-thumb">
+                        <img id="fortuneCoverImg" src="assets/covers/work-007.jpg" alt="推荐作品封面">
+                        <button type="button" class="paletas-fortune-bookmark" id="fortuneBookmarkBtn" aria-label="收藏该作品" aria-pressed="false">♡</button>
+                        <span class="paletas-fortune-stars" id="fortuneStars">★★★★★</span>
+                      </div>
+                      <div class="paletas-fortune-details">
+                        <p class="paletas-fortune-eyebrow" id="fortuneEyebrow">橙光 · 连载中</p>
+                        <h4 class="paletas-fortune-title" id="fortuneTitle">《作品名称》</h4>
+                        <div class="paletas-fortune-tags" id="fortuneTags" hidden><img class="paletas-fortune-bunny" src="assets/stickers/celebrity/pink_07.png" alt="" aria-hidden="true"></div>
+                      </div>
+                    </div>
+                    <div class="paletas-fortune-filters" role="group" aria-label="抽签筛选">
+                      <button type="button" class="is-active" data-fortune-filter="all">全部</button>
+                      <button type="button" data-fortune-filter="complete">仅看完结</button>
+                      <button type="button" data-fortune-filter="five">仅看五星</button>
+                    </div>
+                    <div class="paletas-fortune-actions">
+                      <button type="button" class="paletas-fortune-btn paletas-fortune-btn--jump" id="fortuneJumpBtn">直达该篇 <i>→</i></button>
+                      <button type="button" class="paletas-fortune-btn paletas-fortune-btn--redraw" id="fortuneRedrawBtn">再抽一次 ↻</button>
+                    </div>
+                  </div>
+      </div>
+    </header>
+    <div class="desk-wall">
+      <div class="desk-index"><h2>艺人档案 <i>Artist Index</i></h2><div class="paletas-search-pill">
+              <input type="text" id="paletasSearchInput" placeholder="搜索人物、团体或作品" aria-label="搜索真人区作品">
               <button type="button" id="paletasSearchBtn" class="paletas-search-btn" aria-label="执行搜索">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <circle cx="11" cy="11" r="7"/>
                   <line x1="16.5" y1="16.5" x2="21" y2="21"/>
                 </svg>
               </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Main Body: Left Column (Title + 4 Bunny Buttons), Right Column (Notebook with Image 2) -->
-        <div class="paletas-stage-grid">
-          <!-- Left Column: Title + 4 Bunnies (Guide text and small text removed) -->
-          <div class="paletas-col-left">
-            <div class="paletas-hero-title-wrap">
-              <div class="paletas-script-title">
-                Paletas
-                <span class="paletas-title-bow" aria-hidden="true">
-                  <svg viewBox="0 0 48 36" width="38" height="28">
-                    <path d="M24,16 C16,4 4,6 8,19 C12,25 20,21 24,17 C28,21 36,25 40,19 C44,6 32,4 24,16 Z" fill="#e086a2"/>
-                    <circle cx="24" cy="16" r="3.5" fill="#be5d7b"/>
-                    <path d="M22,18 Q16,30 10,34 M26,18 Q32,30 38,34" stroke="#be5d7b" stroke-width="2" fill="none" stroke-linecap="round"/>
-                  </svg>
-                </span>
-              </div>
-              <h1 class="paletas-chinese-title">真人区专栏</h1>
-            </div>
-
-            <!-- 4 Bunny Interactive Feature Buttons (Scrapbook Gamification & Filter) -->
-            <div class="paletas-bunny-row" role="group" aria-label="手账趣味互动与精选筛选">
-              <!-- Bunny 1: 摇签抽卡 LUCKY DRAW -->
-              <button class="paletas-bunny-card" type="button" data-bunny-action="lucky-draw" id="bunnyTab01" title="剧荒摇签：随机抽取今日命定佳作">
-                <div class="paletas-bunny-figure">
-                  <!-- Bunny with Star Fortune Wand & Ticket -->
-                  <svg viewBox="0 0 80 80" class="paletas-bunny-svg">
-                    <ellipse cx="40" cy="54" rx="22" ry="19" fill="currentColor"/>
-                    <circle cx="52" cy="38" r="15" fill="currentColor"/>
-                    <ellipse cx="46" cy="18" rx="5.5" ry="14" fill="currentColor" transform="rotate(-12 46 18)"/>
-                    <ellipse cx="58" cy="19" rx="5" ry="13" fill="currentColor" transform="rotate(10 58 19)"/>
-                    <circle cx="18" cy="56" r="6" fill="currentColor"/>
-                    <!-- Sparkle fortune wand & ticket -->
-                    <line x1="48" y1="44" x2="68" y2="28" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-                    <polygon points="68,23 71,28 76,28 72,31 74,36 68,33 63,36 65,31 61,28 66,28" fill="#ffe082"/>
-                    <circle cx="56" cy="37" r="1.5" fill="#582a3a"/>
-                    <ellipse cx="58" cy="42" rx="3" ry="1.5" fill="#f48fb1" opacity="0.9"/>
-                  </svg>
-                </div>
-                <div class="paletas-bunny-info">
-                  <span class="paletas-bunny-num">01</span>
-                  <span class="paletas-bunny-en">LUCKY_DRAW</span>
-                  <span class="paletas-bunny-zh">摇签抽卡</span>
-                </div>
-              </button>
-
-              <!-- Bunny 2: 镇圈高分 TOP RATED -->
-              <button class="paletas-bunny-card" type="button" data-bunny-action="top-rated" id="bunnyTab02" title="高分精选：高亮筛选全站镇圈神作">
-                <div class="paletas-bunny-figure">
-                  <!-- Crowned Bunny with Masterpiece Star -->
-                  <svg viewBox="0 0 80 80" class="paletas-bunny-svg">
-                    <ellipse cx="40" cy="54" rx="22" ry="20" fill="currentColor"/>
-                    <circle cx="40" cy="34" r="15" fill="currentColor"/>
-                    <ellipse cx="33" cy="16" rx="5.5" ry="15" fill="currentColor" transform="rotate(-8 33 16)"/>
-                    <ellipse cx="47" cy="16" rx="5.5" ry="15" fill="currentColor" transform="rotate(8 47 16)"/>
-                    <!-- Little Crown -->
-                    <polygon points="32,22 34,16 40,19 46,16 48,22" fill="#ffd54f" stroke="#ffa000" stroke-width="0.8"/>
-                    <circle cx="34" cy="16" r="1" fill="#e91e63"/>
-                    <circle cx="40" cy="19" r="1" fill="#e91e63"/>
-                    <circle cx="46" cy="16" r="1" fill="#e91e63"/>
-                    <!-- Star on chest -->
-                    <polygon points="40,46 42,50 46,50 43,53 44,57 40,54 36,57 37,53 34,50 38,50" fill="#ffffff" opacity="0.95"/>
-                    <circle cx="36" cy="33" r="1.3" fill="#582a3a"/>
-                    <circle cx="44" cy="33" r="1.3" fill="#582a3a"/>
-                    <ellipse cx="33" cy="38" rx="2.5" ry="1.2" fill="#f48fb1" opacity="0.9"/>
-                    <ellipse cx="47" cy="38" rx="2.5" ry="1.2" fill="#f48fb1" opacity="0.9"/>
-                  </svg>
-                </div>
-                <div class="paletas-bunny-info">
-                  <span class="paletas-bunny-num">02</span>
-                  <span class="paletas-bunny-en">TOP_RATED</span>
-                  <span class="paletas-bunny-zh">镇圈高分</span>
-                </div>
-              </button>
-
-              <!-- Bunny 3: 最新收录 RECENT -->
-              <button class="paletas-bunny-card" type="button" data-bunny-action="recent" id="bunnyTab03" title="近期收录：按入库时间从新到旧排列">
-                <div class="paletas-bunny-figure">
-                  <!-- Bunny Reading Latest Book/Record -->
-                  <svg viewBox="0 0 80 80" class="paletas-bunny-svg">
-                    <ellipse cx="40" cy="56" rx="24" ry="18" fill="currentColor"/>
-                    <circle cx="40" cy="36" r="14" fill="currentColor"/>
-                    <ellipse cx="34" cy="18" rx="5" ry="14" fill="currentColor" transform="rotate(-15 34 18)"/>
-                    <ellipse cx="46" cy="18" rx="5" ry="14" fill="currentColor" transform="rotate(15 46 18)"/>
-                    <!-- Open book in paws -->
-                    <path d="M28,52 Q40,55 40,62 Q40,55 52,52 L52,60 Q40,63 40,70 Q40,63 28,60 Z" fill="#ffffff" opacity="0.95"/>
-                    <path d="M40,55 L40,70" stroke="#ca6a84" stroke-width="1.2"/>
-                    <circle cx="36" cy="35" r="1.3" fill="#582a3a"/>
-                    <circle cx="44" cy="35" r="1.3" fill="#582a3a"/>
-                    <ellipse cx="34" cy="39" rx="2.5" ry="1.2" fill="#f48fb1" opacity="0.9"/>
-                    <ellipse cx="46" cy="39" rx="2.5" ry="1.2" fill="#f48fb1" opacity="0.9"/>
-                  </svg>
-                </div>
-                <div class="paletas-bunny-info">
-                  <span class="paletas-bunny-num">03</span>
-                  <span class="paletas-bunny-en">RECENT</span>
-                  <span class="paletas-bunny-zh">最新收录</span>
-                </div>
-              </button>
-
-              <!-- Bunny 4: 贴纸变装 STAMPS -->
-              <button class="paletas-bunny-card" type="button" data-bunny-action="stamps" id="bunnyTab04" title="贴纸变装：盖上复古手账印章与切换插画氛围滤镜">
-                <div class="paletas-bunny-figure">
-                  <!-- Bunny with Stamp Wand & Bow -->
-                  <svg viewBox="0 0 80 80" class="paletas-bunny-svg">
-                    <ellipse cx="40" cy="58" rx="20" ry="18" fill="currentColor"/>
-                    <circle cx="40" cy="38" r="14" fill="currentColor"/>
-                    <ellipse cx="34" cy="15" rx="5" ry="16" fill="currentColor" transform="rotate(-10 34 15)"/>
-                    <ellipse cx="46" cy="15" rx="5" ry="16" fill="currentColor" transform="rotate(10 46 15)"/>
-                    <!-- Stamp tool in hand -->
-                    <rect x="52" y="44" width="10" height="7" rx="1.5" fill="#ffffff" opacity="0.95"/>
-                    <rect x="55" y="36" width="4" height="9" rx="1" fill="#ffffff" opacity="0.85"/>
-                    <polygon points="57,32 59,36 55,36" fill="#ffd54f"/>
-                    <!-- Bowtie on neck -->
-                    <path d="M37,47 C33,44 33,50 37,48 C41,50 41,44 37,47 Z" fill="#ffffff" opacity="0.9"/>
-                    <circle cx="37" cy="47" r="1.5" fill="#f06292"/>
-                  </svg>
-                </div>
-                <div class="paletas-bunny-info">
-                  <span class="paletas-bunny-num">04</span>
-                  <span class="paletas-bunny-en">STAMPS</span>
-                  <span class="paletas-bunny-zh">贴纸变装</span>
-                </div>
-              </button>
-            </div>
-
-            <!-- Mode Indicator Pill (Active when Top-Rated or Recent is selected) -->
-            <div class="paletas-mode-indicator" id="paletasModeIndicator" hidden>
+            </div></div>
+      <div class="paletas-mode-indicator" id="paletasModeIndicator" hidden>
               <span class="paletas-mode-text" id="paletasModeText">★ 镇圈高分模式已开启</span>
               <button type="button" class="paletas-mode-reset-btn" id="paletasModeResetBtn">✕ 还原全部</button>
             </div>
-          </div>
-
-          <!-- Right Column: Vintage Red-Thread Notebook Photocard with Image 2 -->
-          <div class="paletas-col-right">
-            <div class="paletas-notebook-stand">
-              <div class="paletas-notebook-card" id="celebrityBannerTrigger" title="点击或拖拽更换画报图片">
-                <!-- Two notebook eyelets on left spine -->
-                <div class="paletas-notebook-eyelet paletas-notebook-eyelet--top" aria-hidden="true"></div>
-                <div class="paletas-notebook-eyelet paletas-notebook-eyelet--bot" aria-hidden="true"></div>
-
-                <!-- Top Ribbon Bow on card header -->
-                <div class="paletas-notebook-head-bow" aria-hidden="true">
-                  <svg viewBox="0 0 40 20" width="32" height="16">
-                    <path d="M20,10 C14,2 6,4 8,12 C10,16 16,13 20,11 C24,13 30,16 32,12 C34,4 26,2 20,10 Z" fill="#df869f"/>
-                    <circle cx="20" cy="10" r="2" fill="#be5876"/>
-                  </svg>
-                </div>
-
-                <!-- Floating Toast Notification -->
-                <div class="paletas-card-toast" id="paletasCardToast" role="status" aria-live="polite"></div>
-
-                <!-- Photocard Picture Area: Displaying Image 2 (Halftone Pixel Art Tied Hands) -->
-                <div class="paletas-notebook-photo-window">
-                  <img 
-                    id="celebrityHeroBanner" 
-                    class="paletas-notebook-photo-img filter-rose" 
-                    src="assets/tied-hands-pixel.jpg" 
-                    alt="真人区专栏画报 - 丝带与双手"
-                  >
-                  <!-- Pixel Art Frame Overlay (matching Image 2) -->
-                  <div class="paletas-pixel-frame-overlay" aria-hidden="true">
-                    <svg viewBox="0 0 400 400" preserveAspectRatio="none" class="paletas-pixel-frame-svg">
-                      <!-- Pixel Corner Stars -->
-                      <g fill="#ca6a84">
-                        <polygon points="26,16 29,23 36,26 29,29 26,36 23,29 16,26 23,23"/>
-                        <polygon points="374,16 377,23 384,26 377,29 374,36 371,29 364,26 371,23"/>
-                        <polygon points="26,364 29,371 36,374 29,377 26,384 23,377 16,374 23,371"/>
-                        <polygon points="374,364 377,371 384,374 377,377 374,384 371,377 364,374 371,371"/>
-                        <polygon points="26,190 28,197 35,200 28,203 26,210 24,203 17,200 24,197"/>
-                        <polygon points="374,190 376,197 383,200 376,203 374,210 372,203 365,200 372,197"/>
-                        <polygon points="190,26 197,28 200,35 203,28 210,26 203,24 200,17 197,24"/>
-                        <polygon points="190,374 197,376 200,383 203,376 210,374 203,372 200,365 197,372"/>
-                      </g>
-                      <!-- Pixel Dotted Inner Frame Line -->
-                      <rect x="26" y="26" width="348" height="348" fill="none" stroke="#ca6a84" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.6"/>
-                    </svg>
-                  </div>
-
-                  <!-- Interactive Handcrafted Stamp Overlay -->
-                  <div class="paletas-stamp-container" id="paletasStampContainer" aria-hidden="true">
-                    <div class="paletas-active-stamp" id="paletasActiveStamp">
-                      <!-- Default Stamp SVG: 樱花火漆印 -->
-                      <svg viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="44" fill="#c93b63" opacity="0.88"/>
-                        <circle cx="50" cy="50" r="39" fill="none" stroke="#fff0f5" stroke-width="1.8" stroke-dasharray="3,2"/>
-                        <circle cx="50" cy="50" r="34" fill="none" stroke="#fff0f5" stroke-width="1.2"/>
-                        <path d="M50,38 C46,32 38,34 40,42 C42,47 50,52 50,52 C50,52 58,47 60,42 C62,34 54,32 50,38 Z" fill="#ffffff" opacity="0.95"/>
-                        <text x="50" y="66" font-size="7.5" font-family="-apple-system, sans-serif" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">ARCHIVE 1997</text>
-                        <text x="50" y="74" font-size="6" font-family="-apple-system, sans-serif" font-weight="700" fill="#ffe4ec" text-anchor="middle" letter-spacing="0.5">HANDMADE WITH LOVE</text>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <!-- Fortune Card Slip (Lucky Draw Result) -->
-                  <div class="paletas-fortune-card" id="paletasFortuneCard" hidden>
-                    <button type="button" class="paletas-fortune-close" id="paletasFortuneClose" aria-label="关闭签条">✕</button>
-                    <div class="paletas-fortune-header">
-                      <span class="paletas-fortune-ribbon">✿ 今日幸运盲盒 ✿</span>
-                      <span class="paletas-fortune-sub">LUCKY DRAW SELECTION</span>
-                    </div>
-                    <div class="paletas-fortune-body">
-                      <div class="paletas-fortune-thumb">
-                        <img id="fortuneCoverImg" src="assets/covers/work-007.jpg" alt="推荐作品封面">
-                        <span class="paletas-fortune-stars" id="fortuneStars">★★★★★</span>
-                      </div>
-                      <div class="paletas-fortune-details">
-                        <p class="paletas-fortune-eyebrow" id="fortuneEyebrow">橙光 · 连载中</p>
-                        <h4 class="paletas-fortune-title" id="fortuneTitle">《作品名称》</h4>
-                        <p class="paletas-fortune-quote" id="fortuneQuote">「宿命的红线系紧在此刻，今夜宜翻阅。」</p>
-                      </div>
-                    </div>
-                    <div class="paletas-fortune-actions">
-                      <button type="button" class="paletas-fortune-btn paletas-fortune-btn--jump" id="fortuneJumpBtn">直达该篇 ↓</button>
-                      <button type="button" class="paletas-fortune-btn paletas-fortune-btn--redraw" id="fortuneRedrawBtn">再抽一次 ↺</button>
-                    </div>
-                  </div>
-
-                  <div class="paletas-photo-hover-hint">点击或拖入更换照片</div>
-                </div>
-                <input type="file" id="heroPhotoFileInput" accept="image/*" style="display:none;" aria-label="更换画报图片">
-
-                <!-- 3D Red Cord Layer across the notebook -->
-                <div class="paletas-red-cord-layer" aria-hidden="true">
-                  <svg viewBox="0 0 320 440" class="paletas-red-cord-svg" preserveAspectRatio="none">
-                    <defs>
-                      <filter id="cordShadow" x="-20%" y="-20%" width="140%" height="140%">
-                        <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" flood-color="#551220" flood-opacity="0.35"/>
-                      </filter>
-                    </defs>
-                    <!-- Zig-zagging Red String across the card -->
-                    <g filter="url(#cordShadow)">
-                      <path d="M12,45 C70,55 240,105 308,125" stroke="#ce2943" stroke-width="3" stroke-linecap="round" fill="none"/>
-                      <path d="M308,125 C230,165 90,210 10,240" stroke="#c4233c" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                      <path d="M10,240 C90,270 230,310 305,335" stroke="#ce2943" stroke-width="3" stroke-linecap="round" fill="none"/>
-                      <path d="M305,335 C230,360 80,390 12,398" stroke="#ba1e36" stroke-width="3" stroke-linecap="round" fill="none"/>
-                      <path d="M12,398 C90,410 210,415 285,410" stroke="#ce2943" stroke-width="3" stroke-linecap="round" fill="none"/>
-                      <circle cx="285" cy="410" r="4.5" fill="#9e1428"/>
-                      <path d="M285,410 C270,396 265,420 285,410 C295,395 315,405 285,410 Z" fill="#ba1e36"/>
-                      <path d="M285,410 Q290,430 300,438 M285,410 Q280,432 284,440" stroke="#9e1428" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                    </g>
-                  </svg>
-                  <!-- Dangling Little Bunny Charm on the string -->
-                  <div class="paletas-charm-bunny" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" width="22" height="22">
-                      <ellipse cx="16" cy="18" rx="8" ry="7" fill="#fae1eb" stroke="#b85675" stroke-width="1.2"/>
-                      <circle cx="16" cy="11" r="5" fill="#fae1eb" stroke="#b85675" stroke-width="1.2"/>
-                      <ellipse cx="13" cy="4" rx="2" ry="4" fill="#fae1eb" stroke="#b85675" stroke-width="1"/>
-                      <ellipse cx="19" cy="4" rx="2" ry="4" fill="#fae1eb" stroke="#b85675" stroke-width="1"/>
-                      <circle cx="14" cy="10" r="0.8" fill="#b85675"/>
-                      <circle cx="18" cy="10" r="0.8" fill="#b85675"/>
-                      <circle cx="16" cy="13" r="0.8" fill="#b85675"/>
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- Notebook Footer Label -->
-                <div class="paletas-notebook-footer">
-                  <span class="paletas-notebook-doodle" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#6d4253" stroke-width="1.4">
-                      <circle cx="12" cy="14" r="7"/>
-                      <ellipse cx="9" cy="5" rx="2" ry="4"/>
-                      <ellipse cx="15" cy="5" rx="2" ry="4"/>
-                      <circle cx="10" cy="13" r="0.8" fill="#6d4253"/>
-                      <circle cx="14" cy="13" r="0.8" fill="#6d4253"/>
-                    </svg>
-                  </span>
-                  <span class="paletas-notebook-tag">ARCHIVE NO. 07</span>
-                  <span class="paletas-notebook-date">1997.09.12</span>
-                  <span class="paletas-notebook-heart" aria-hidden="true">♥</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Category Menu: Vintage Scrapbook Label Sheet -->
-    <section class="celebrity-menu" id="celebrityMenu" aria-label="真人区分类">
+      <section class="celebrity-menu" id="celebrityMenu" aria-label="真人区分类">
       <div class="celebrity-menu__panel">
-        <div class="celebrity-menu__panel-header">
-          <span aria-hidden="true">✿</span>
-          <p>SELECT AN ARTIST FILE / 艺人专栏档案</p>
-          <span aria-hidden="true">✿</span>
-        </div>
+
         <div class="celebrity-menu__list">
           <button class="celebrity-menu__item is-current" data-celebrity-group="女团">
             <span>女团</span><b>6</b>
@@ -436,6 +154,7 @@
 
     <!-- Work Shelves with Vintage Scrapbook Cards -->
     <div class="celebrity-shelves" id="celebrityShelves">
+      <p id="desk-empty" role="status" hidden>没有找到相关作品，换个名字试试吧。</p>
       <!-- 女团 Shelf -->
       <section class="celebrity-shelf" data-celebrity-shelf="女团">
         <div class="celebrity-shelf__heading">
@@ -1095,6 +814,7 @@
         </div>
       </section>
     </div>
+  </div>
   </main>
 
   <script src="archive-nav-config.js"></script>
@@ -1116,7 +836,7 @@
       });
       const targetShelf = document.querySelector('[data-celebrity-shelf="' + group + '"]');
       if (targetShelf) {
-        targetShelf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        targetShelf.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
       }
     }
 
@@ -1136,17 +856,103 @@
     // ==========================================
     // 01 摇签抽卡 (LUCKY DRAW)
     // ==========================================
-    const fortuneQuotes = [
-      '「宿命的红线系紧在此刻，今夜宜翻阅。」',
-      '「抽中了上上签！故事里的心跳正在等候共鸣。」',
-      '「星河璀璨，此篇正是你此刻的心之所向。」',
-      '「微风翻开这一页，愿你在平行时空遇见浪漫。」',
-      '「小兔摇签指南：放下烦恼，沉浸于这场冒险吧。」',
-      '「命中注定的相遇，在下一行文字里悄然绽放。」',
-      '「灯火与夜色交织，适合细读一段旧日温柔。」'
-    ];
-
     let currentDrawnCard = null;
+    let lastDrawnId = null;
+    let fortuneFilter = 'all';
+    let fortuneDrawTimer = null;
+
+    // 今日签数（按日期本地记忆）
+    const FORTUNE_COUNT_KEY = 'archive_fortune_count';
+    function bumpTodayCount() {
+      const today = new Date().toISOString().slice(0, 10);
+      let count = 0;
+      try {
+        const raw = JSON.parse(localStorage.getItem(FORTUNE_COUNT_KEY) || '{}');
+        count = raw.date === today ? (raw.count || 0) : 0;
+      } catch (e) { count = 0; }
+      count += 1;
+      try { localStorage.setItem(FORTUNE_COUNT_KEY, JSON.stringify({ date: today, count })); } catch (e) {}
+      return count;
+    }
+
+    function workIdOf(card) {
+      if (!card) return null;
+      const link = card.querySelector('a[href*="work-"]');
+      const m = link && link.getAttribute('href')?.match(/work-(\d+)\.html/i);
+      return m ? 'work-' + m[1] : null;
+    }
+
+    function fortuneCandidates(allCards) {
+      if (fortuneFilter === 'complete') {
+        return allCards.filter(c => (c.querySelector('.eyebrow')?.textContent || '').includes('完结'));
+      }
+      if (fortuneFilter === 'five') {
+        return allCards.filter(c => {
+          const s = (c.querySelector('.stars')?.textContent || '').trim();
+          return s && !s.includes('☆');
+        });
+      }
+      return allCards;
+    }
+
+    function showFortuneBackdrop(show) {
+      const bd = document.getElementById('paletasFortuneBackdrop');
+      if (bd) bd.hidden = !show;
+    }
+
+    function syncFortuneBookmark(card) {
+      const btn = document.getElementById('fortuneBookmarkBtn');
+      if (!btn) return;
+      const id = workIdOf(card);
+      const fav = id && window.ArchiveFavorites ? window.ArchiveFavorites.isFavorited(id) : false;
+      btn.dataset.workId = id || '';
+      btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      btn.textContent = fav ? '♥' : '♡';
+    }
+
+    function renderFortuneCard(chosenCard) {
+      currentDrawnCard = chosenCard;
+      const title = chosenCard.querySelector('h3')?.textContent.trim() || '精彩作品';
+      const imgEl = chosenCard.querySelector('.cover img');
+      const imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : 'assets/covers/work-007.jpg';
+      const eyebrow = chosenCard.querySelector('.eyebrow')?.textContent.trim() || '真人区专栏';
+      const stars = chosenCard.querySelector('.stars')?.textContent.trim() || '★★★★★';
+
+      const fortuneTitle = document.getElementById('fortuneTitle');
+      const fortuneCoverImg = document.getElementById('fortuneCoverImg');
+      const fortuneEyebrow = document.getElementById('fortuneEyebrow');
+      const fortuneStars = document.getElementById('fortuneStars');
+      const fortuneTags = document.getElementById('fortuneTags');
+
+      if (fortuneTitle) fortuneTitle.textContent = title;
+      if (fortuneCoverImg) fortuneCoverImg.src = imgSrc;
+      if (fortuneEyebrow) fortuneEyebrow.textContent = eyebrow;
+      if (fortuneStars) fortuneStars.textContent = stars.includes('★') ? stars : '★★★★★';
+      if (fortuneTags) {
+        fortuneTags.querySelectorAll('.paletas-fortune-tag').forEach(tag => tag.remove());
+        const tags = Array.from(chosenCard.querySelectorAll('.chips span'))
+          .map(span => span.textContent.trim())
+          .filter(Boolean)
+          .slice(0, 3);
+        tags.forEach(text => {
+          const tag = document.createElement('span');
+          tag.className = 'paletas-fortune-tag';
+          tag.textContent = text;
+          fortuneTags.appendChild(tag);
+        });
+        fortuneTags.hidden = tags.length === 0;
+      }
+
+      const countEl = document.getElementById('fortuneCount');
+      if (countEl) countEl.textContent = '今日第 ' + bumpTodayCount() + ' 签';
+      syncFortuneBookmark(chosenCard);
+    }
+
+    function closeFortuneCard() {
+      const fortuneCard = document.getElementById('paletasFortuneCard');
+      if (fortuneCard) fortuneCard.hidden = true;
+      showFortuneBackdrop(false);
+    }
 
     function triggerLuckyDraw() {
       const btn01 = document.getElementById('bunnyTab01');
@@ -1157,34 +963,44 @@
         setTimeout(() => btn01.classList.remove('paletas-bunny-shake'), 450);
       }
 
-      const allCards = Array.from(document.querySelectorAll('.celebrity-shelves .card'));
+      const allCards = Array.from(document.querySelectorAll('.celebrity-shelves .card'))
+        .filter(c => !c.closest('[data-celebrity-shelf]')?.hidden);
       if (!allCards.length) return;
 
-      const chosenCard = allCards[Math.floor(Math.random() * allCards.length)];
-      currentDrawnCard = chosenCard;
+      const candidates = fortuneCandidates(allCards);
+      if (!candidates.length) {
+        showCardToast('该筛选下暂时没有匹配的作品，换个筛试试～');
+        return;
+      }
 
-      const title = chosenCard.querySelector('h3')?.textContent.trim() || '精彩作品';
-      const imgEl = chosenCard.querySelector('.cover img');
-      const imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : 'assets/covers/work-007.jpg';
-      const eyebrow = chosenCard.querySelector('.eyebrow')?.textContent.trim() || '真人区专栏';
-      const stars = chosenCard.querySelector('.stars')?.textContent.trim() || '★★★★★';
-      const quote = fortuneQuotes[Math.floor(Math.random() * fortuneQuotes.length)];
+      // 防重复：优先排除上一轮抽到的作品
+      let pool = candidates;
+      if (candidates.length > 1 && lastDrawnId) {
+        const filtered = candidates.filter(c => workIdOf(c) !== lastDrawnId);
+        if (filtered.length) pool = filtered;
+      }
+      const chosenCard = pool[Math.floor(Math.random() * pool.length)];
+      lastDrawnId = workIdOf(chosenCard);
 
       const fortuneCard = document.getElementById('paletasFortuneCard');
-      const fortuneTitle = document.getElementById('fortuneTitle');
-      const fortuneCoverImg = document.getElementById('fortuneCoverImg');
-      const fortuneEyebrow = document.getElementById('fortuneEyebrow');
-      const fortuneStars = document.getElementById('fortuneStars');
-      const fortuneQuote = document.getElementById('fortuneQuote');
-
-      if (fortuneTitle) fortuneTitle.textContent = title;
-      if (fortuneCoverImg) fortuneCoverImg.src = imgSrc;
-      if (fortuneEyebrow) fortuneEyebrow.textContent = eyebrow;
-      if (fortuneStars) fortuneStars.textContent = stars.includes('★') ? stars : '★★★★★';
-      if (fortuneQuote) fortuneQuote.textContent = quote;
-
+      showFortuneBackdrop(true);
       if (fortuneCard) fortuneCard.hidden = false;
-      showCardToast('✿ 摇得一签！今日命定佳作已送达');
+
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !fortuneCard) {
+        renderFortuneCard(chosenCard);
+        showCardToast('✿ 摇得一签！今日命定佳作已送达');
+        return;
+      }
+
+      // 翻牌开奖动画后再填充新作品
+      fortuneCard.classList.add('is-drawing');
+      clearTimeout(fortuneDrawTimer);
+      fortuneDrawTimer = setTimeout(() => {
+        renderFortuneCard(chosenCard);
+        fortuneCard.classList.remove('is-drawing');
+        showCardToast('✿ 摇得一签！今日命定佳作已送达');
+      }, 220);
     }
 
     const fortuneJumpBtn = document.getElementById('fortuneJumpBtn');
@@ -1199,10 +1015,9 @@
 
         document.querySelectorAll('.card.card-lucky-glow').forEach(c => c.classList.remove('card-lucky-glow'));
         currentDrawnCard.classList.add('card-lucky-glow');
-        currentDrawnCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        currentDrawnCard.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
 
-        const fortuneCard = document.getElementById('paletasFortuneCard');
-        if (fortuneCard) fortuneCard.hidden = true;
+        closeFortuneCard();
 
         showCardToast('✦ 已为您定位至该篇！');
         setTimeout(() => {
@@ -1223,8 +1038,7 @@
     if (fortuneCloseBtn) {
       fortuneCloseBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const fortuneCard = document.getElementById('paletasFortuneCard');
-        if (fortuneCard) fortuneCard.hidden = true;
+        closeFortuneCard();
       });
     }
 
@@ -1232,6 +1046,45 @@
     if (fortuneCardEl) {
       fortuneCardEl.addEventListener('click', (e) => e.stopPropagation());
     }
+
+    const fortuneBackdropEl = document.getElementById('paletasFortuneBackdrop');
+    if (fortuneBackdropEl) {
+      fortuneBackdropEl.addEventListener('click', closeFortuneCard);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && fortuneCardEl && !fortuneCardEl.hidden) closeFortuneCard();
+    });
+
+    // 弹窗内一键收藏书签
+    const fortuneBookmarkBtn = document.getElementById('fortuneBookmarkBtn');
+    if (fortuneBookmarkBtn) {
+      fortuneBookmarkBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!currentDrawnCard || !window.ArchiveFavorites) return;
+        const id = workIdOf(currentDrawnCard);
+        if (!id) return;
+        const eyebrow = currentDrawnCard.querySelector('.eyebrow')?.textContent.trim() || '';
+        const active = window.ArchiveFavorites.toggleFavorite(id, {
+          name: currentDrawnCard.querySelector('h3')?.textContent.trim() || '',
+          platform: eyebrow.split('·')[0]?.trim() || '',
+          status: eyebrow.split('·')[1]?.trim() || '',
+          rating: currentDrawnCard.querySelector('.stars')?.textContent.trim() || '',
+          tags: Array.from(currentDrawnCard.querySelectorAll('.chips span')).map(s => s.textContent.trim())
+        });
+        fortuneBookmarkBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        fortuneBookmarkBtn.textContent = active ? '♥' : '♡';
+      });
+    }
+
+    // 轻量筛选切换：全部 / 仅看完结 / 仅看五星
+    document.querySelectorAll('.paletas-fortune-filters button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.paletas-fortune-filters button').forEach(b => b.classList.toggle('is-active', b === btn));
+        fortuneFilter = btn.dataset.fortuneFilter || 'all';
+        triggerLuckyDraw();
+      });
+    });
 
     // ==========================================
     // 02 镇圈高分 (TOP RATED) & 03 最新收录 (RECENT)
@@ -1241,6 +1094,9 @@
     const shelfOriginalCards = new Map();
 
     function resetAllShelves(silent) {
+      document.getElementById('desk-empty').hidden = true;
+      document.getElementById('paletasSearchInput').value = '';
+      selectCelebrityGroup('ALL');
       topRatedActive = false;
       recentActive = false;
 
@@ -1262,6 +1118,8 @@
     }
 
     function toggleTopRated() {
+      if(document.getElementById('paletasSearchInput').value)resetAllShelves(true);
+      selectCelebrityGroup('ALL');
       topRatedActive = !topRatedActive;
       const btn = document.getElementById('bunnyTab02');
 
@@ -1306,13 +1164,15 @@
         }
 
         showCardToast(`★ 已开启【镇圈高分】精选 (${highCount} 部)`);
-        document.getElementById('celebrityShelves')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('celebrityShelves')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       } else {
         resetAllShelves();
       }
     }
 
     function toggleRecent() {
+      if(document.getElementById('paletasSearchInput').value)resetAllShelves(true);
+      selectCelebrityGroup('ALL');
       recentActive = !recentActive;
       const btn = document.getElementById('bunnyTab03');
 
@@ -1369,7 +1229,7 @@
         }
 
         showCardToast('✿ 已开启【最新收录】倒序排列');
-        document.getElementById('celebrityShelves')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('celebrityShelves')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       } else {
         shelfOriginalCards.forEach((cards, grid) => {
           cards.forEach(c => grid.appendChild(c));
@@ -1439,40 +1299,24 @@
       }
     ];
 
-    let currentStampIndex = 0;
-    function cycleStampAndFilter() {
-      currentStampIndex = (currentStampIndex + 1) % stampThemes.length;
-      const theme = stampThemes[currentStampIndex];
-
-      const stampContainer = document.getElementById('paletasActiveStamp');
-      if (stampContainer) {
-        stampContainer.innerHTML = theme.svg;
-        stampContainer.classList.remove('stamp-press');
-        void stampContainer.offsetWidth;
-        stampContainer.classList.add('stamp-press');
-      }
-
-      const heroImg = document.getElementById('celebrityHeroBanner');
-      if (heroImg) {
-        heroImg.className = 'paletas-notebook-photo-img ' + theme.filterClass;
-      }
-
-      const btn04 = document.getElementById('bunnyTab04');
-      if (btn04) {
-        btn04.classList.remove('paletas-bunny-shake');
-        void btn04.offsetWidth;
-        btn04.classList.add('paletas-bunny-shake');
-        setTimeout(() => btn04.classList.remove('paletas-bunny-shake'), 450);
-      }
-
-      showCardToast(`✿ 贴纸变装：${theme.name}`);
+    const stickerGroups = {
+      pink:['磁带','玫瑰','羽毛笔','心形镜','香水瓶','花束','小兔','缎带','气球','回形针'],
+      ballet:['蕾丝爱心','玫瑰蝴蝶结','邮票','小礼物','舞鞋','丝带','草莓蛋糕','双兔','情书','奶油蛋糕','花茶','火漆信'],
+      journal:['相框','星星','心形挂件','缎带卡','吊牌','复古磁带','唱片','耳机','挂坠','兔子卡','胶卷','花束','花心','票根'],
+      polaroid:['牵手','玫瑰花束','草莓蛋糕与磁带','粉色魔法棒']
+    };
+    for (const [prefix,labels] of Object.entries(stickerGroups)) {
+      labels.forEach((name,i)=>{
+        const src='assets/stickers/celebrity/'+prefix+'_'+String(i+1).padStart(2,'0')+'.png';
+        stampThemes.push({name,filterClass:['filter-rose','filter-amber','filter-mono'][i%3],
+          svg:'<img class="art-sticker wearable" src="'+src+'" alt="">'});
+      });
     }
-
-    // Attach Click Handlers to 4 Bunny Buttons
+        // Desk shortcuts
     document.getElementById('bunnyTab01')?.addEventListener('click', triggerLuckyDraw);
     document.getElementById('bunnyTab02')?.addEventListener('click', toggleTopRated);
     document.getElementById('bunnyTab03')?.addEventListener('click', toggleRecent);
-    document.getElementById('bunnyTab04')?.addEventListener('click', cycleStampAndFilter);
+
 
     // Lower category list buttons
     document.querySelectorAll('[data-celebrity-group]').forEach(button => {
@@ -1487,15 +1331,25 @@
     const searchInput = document.getElementById('paletasSearchInput');
     const searchBtn = document.getElementById('paletasSearchBtn');
     function executeFilter(term) {
+      if(topRatedActive || recentActive) {
+        resetAllShelves(true);
+        searchInput.value = term;
+      }
+      selectCelebrityGroup('ALL');
+      let hits=0;
       const q = (term || '').trim().toLowerCase();
       document.querySelectorAll('.celebrity-shelves .card').forEach(card => {
         if (!q) {
           card.style.display = '';
           return;
         }
-        const text = card.textContent.toLowerCase();
-        card.style.display = text.includes(q) ? '' : 'none';
+        const id=card.querySelector('a')?.href.match(/work-\d+/)?.[0];
+        const text=(card.textContent+' '+(window.WORKS?.find(w=>w.id===id)?.characters||'')).toLowerCase();
+        const matches = text.includes(q) || card.closest('[data-celebrity-shelf]').dataset.celebrityShelf.toLowerCase().includes(q);
+          card.style.display = matches ? '' : 'none';
+          if(matches) hits++;
       });
+      document.getElementById('desk-empty').hidden = !q || hits>0;
     }
     if (searchInput) {
       searchInput.addEventListener('input', (e) => executeFilter(e.target.value));
@@ -1507,65 +1361,72 @@
       searchBtn.addEventListener('click', () => executeFilter(searchInput.value));
     }
 
-    // Hero Photocard Uploader & Drag-and-Drop
+    // ---- 04 贴纸变装：本地记忆（贴纸 / 拍立得 / 色调）----
+    const DESK_STATE_KEY = 'archive_celebrity_desk';
+    window.celebrityDeskState = {
+      read() {
+        try { return JSON.parse(localStorage.getItem(DESK_STATE_KEY) || '{}') || {}; }
+        catch (e) { return {}; }
+      },
+      write(patch) {
+        const next = Object.assign(this.read(), patch);
+        try { localStorage.setItem(DESK_STATE_KEY, JSON.stringify(next)); } catch (e) {}
+        return next;
+      }
+    };
+    const deskState = window.celebrityDeskState.read();
+
+    // Hero Polaroid: click to cycle through 4 scrapbook photos
     const photoTrigger = document.getElementById('celebrityBannerTrigger');
-    const photoInput = document.getElementById('heroPhotoFileInput');
     const heroImg = document.getElementById('celebrityHeroBanner');
+    const polaroidFrames = [
+      'assets/stickers/celebrity/polaroid_01.png',
+      'assets/stickers/celebrity/polaroid_02.png',
+      'assets/stickers/celebrity/polaroid_03.png',
+      'assets/stickers/celebrity/polaroid_04.png'
+    ];
+    let polaroidIndex = Number.isInteger(deskState.polaroid) ? deskState.polaroid : 0;
 
-    // Load saved image from localStorage if available
-    const savedCustomPhoto = localStorage.getItem('celebrity_hero_photo_custom');
-    if (savedCustomPhoto && heroImg) {
-      heroImg.src = savedCustomPhoto;
+    if (photoTrigger && heroImg) {
+      polaroidFrames.forEach((src) => { new Image().src = src; });
+      heroImg.src = polaroidFrames[polaroidIndex];
+      photoTrigger.addEventListener('click', () => {
+        polaroidIndex = (polaroidIndex + 1) % polaroidFrames.length;
+        const src = polaroidFrames[polaroidIndex];
+        const next = new Image();
+        next.onload = () => {
+          heroImg.classList.add('is-switching');
+          setTimeout(() => {
+            heroImg.src = src;
+            heroImg.classList.remove('is-switching');
+          }, 160);
+        };
+        next.src = src;
+        window.celebrityDeskState.write({ polaroid: polaroidIndex });
+      });
     }
 
-    function handleImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const dataUrl = e.target.result;
-        if (heroImg) heroImg.src = dataUrl;
-        try {
-          localStorage.setItem('celebrity_hero_photo_custom', dataUrl);
-        } catch (err) {
-          console.warn('LocalStorage limit reached for custom image', err);
-        }
-        fetch('/api/upload-hero-image', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: dataUrl })
-        }).catch(err => console.warn('Hero image server save optional:', err));
-      };
-      reader.readAsDataURL(file);
+    // 索引条滚动联动：滚动时自动高亮当前所在分类
+    const indexItems = Array.from(document.querySelectorAll('[data-celebrity-group]'));
+    const indexShelves = Array.from(document.querySelectorAll('[data-celebrity-shelf]'));
+    let indexTicking = false;
+    function syncIndexHighlight() {
+      indexTicking = false;
+      const visible = indexShelves.filter(s => !s.hidden && s.offsetParent !== null);
+      if (!visible.length) return;
+      let current = visible[0];
+      for (const shelf of visible) {
+        if (shelf.getBoundingClientRect().top <= 130) current = shelf;
+      }
+      const name = current.dataset.celebrityShelf;
+      indexItems.forEach(item => item.classList.toggle('is-current', item.dataset.celebrityGroup === name));
     }
-
-    if (photoTrigger && photoInput) {
-      photoTrigger.addEventListener('click', (e) => {
-        // Only trigger file picker if not clicking fortune card or its children
-        if (e.target.closest('#paletasFortuneCard')) return;
-        photoInput.click();
-      });
-      photoInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleImageFile(e.target.files[0]);
-        }
-      });
-
-      photoTrigger.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        photoTrigger.classList.add('is-dragover');
-      });
-      photoTrigger.addEventListener('dragleave', () => {
-        photoTrigger.classList.remove('is-dragover');
-      });
-      photoTrigger.addEventListener('drop', (e) => {
-        e.preventDefault();
-        photoTrigger.classList.remove('is-dragover');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleImageFile(e.dataTransfer.files[0]);
-        }
-      });
-    }
+    window.addEventListener('scroll', () => {
+      if (indexTicking) return;
+      indexTicking = true;
+      requestAnimationFrame(syncIndexHighlight);
+    }, { passive: true });
   </script>
-  <script src="cover-mapping.js?v=repo-20260906"></script>
-<script src="random-draw-modal.js"></script><script src="favorites.js"></script></body>
+  <script src="garden-covers.js"></script><script src="cover-mapping.js?v=repo-20260906"></script>
+<script src="random-draw-modal.js"></script><script src="favorites.js"></script><script src="works-data.js"></script><script src="garden-site.js"></script><script src="celebrity-desk.js"></script></body>
 </html>

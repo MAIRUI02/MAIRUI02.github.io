@@ -93,7 +93,7 @@
           </article>
         </div>
 
-        <div class="random-draw-modal__footer">
+        <div class="random-draw-modal__footer"><div class="draw-options"><label><input id="draw-complete" type="checkbox"> 只抽完结</label><label><input id="draw-unseen" type="checkbox"> 排除已收藏</label><span id="draw-note" role="status"></span></div>
           <div class="random-draw-modal__actions-row">
             <button type="button" class="random-draw-btn random-draw-btn--poster" id="randomDrawGenPoster">
               生成手账长图
@@ -104,7 +104,7 @@
           </div>
           <div class="random-draw-modal__actions-row">
             <button type="button" class="random-draw-btn random-draw-btn--fav" id="randomDrawFavBtn">
-              加入心选
+              加入书签
             </button>
             <a href="#" class="random-draw-btn random-draw-btn--repo" id="randomDrawRepoLink">
               查看作品档案 →
@@ -155,10 +155,10 @@
     const isFav = window.ArchiveFavorites ? window.ArchiveFavorites.isFavorited(currentWork.id) : false;
     if (isFav) {
       favBtn.classList.add('is-favorited');
-      favBtn.innerHTML = '已在心选';
+      favBtn.innerHTML = '已加书签';
     } else {
       favBtn.classList.remove('is-favorited');
-      favBtn.innerHTML = '加入心选';
+      favBtn.innerHTML = '加入书签';
     }
   }
 
@@ -167,10 +167,15 @@
     currentWork = w;
     const modal = ensureRandomModal();
 
+    let art=modal.querySelector('.draw-art');
+    if(!art){art=document.createElement('div');art.className='cover draw-art';modal.querySelector('.random-draw-modal__body').prepend(art)}
+    const src=window.gardenCover?.(w.id);
+    art.hidden=!src;art.replaceChildren();art.classList.remove('phone-banner');
+    if(src){const image=new Image();image.alt='';image.src=src;art.append(image)}
     modal.querySelector('#randomWorkPill').textContent = [w.platform || '同人', w.status].filter(Boolean).join(' · ');
     modal.querySelector('#randomWorkDate').textContent = w.updated ? `更新于 ${w.updated.split(' ')[0]}` : '馆主珍藏';
     modal.querySelector('#randomWorkTitle').textContent = w.name;
-    modal.querySelector('#randomWorkStars').textContent = w.rating || '★★★★☆';
+    modal.querySelector('#randomWorkStars').textContent = w.rating || '暂未评分';
 
     // 标签
     const chipsEl = modal.querySelector('#randomWorkChips');
@@ -201,7 +206,12 @@
   }
 
   function rollRandomWork() {
-    const list = getAllWorks();
+    const complete = document.getElementById('draw-complete')?.checked;
+    const unseen = document.getElementById('draw-unseen')?.checked;
+    let list = getAllWorks().filter(w=>(!complete||w.status==='完结')&&(!unseen||!window.ArchiveFavorites?.isFavorited(w.id)));
+    if (!list.length) {document.getElementById('draw-note').textContent='没有符合条件的作品，请放宽条件';return}
+    if (list.length>1)list=list.filter(w=>w.id!==currentWork?.id);
+    const note=document.getElementById('draw-note');if(note)note.textContent='';
     if (!list.length) return;
     const randomIndex = Math.floor(Math.random() * list.length);
     const selected = list[randomIndex];
@@ -471,13 +481,13 @@
 
     const randomBtn = document.getElementById('random');
     if (randomBtn) {
-      randomBtn.addEventListener('click', handleRandomClick);
+
       // 覆盖 inline 或旧 onclick
       randomBtn.onclick = handleRandomClick;
     }
 
     document.querySelectorAll('[data-archive-draw]').forEach(el => {
-      el.addEventListener('click', handleRandomClick);
+
       el.onclick = handleRandomClick;
     });
 
