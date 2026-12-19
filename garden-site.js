@@ -56,11 +56,13 @@
   if(!body.id)body.id='top';
   if(page==='hogwarts'){
     const choices=all('[data-house]');
+    const hpRoles = work => Array.isArray(work?.hpCharacters) ? work.hpCharacters : [];
+    const houseIds = new Set(all('[data-house-results] .card-link').map(link => link.href.match(/work-\d+/)?.[0]));
     const fields=el('div','','gn-filters');
     const controls=['世代','作品状态','角色'].map((name,i)=>{
       const input=el('select','');input.setAttribute('aria-label',name);
       const values=i===0?['亲世代','子世代']:i===1?['完结','连载中','断更']:
-        [...new Set(works.filter(w=>w.tags?.includes('HP')).flatMap(w=>(w.characters||'').split(/[,，、]/)).map(t=>t.trim()).filter(t=>t&&t!=='暂无'))];
+        [...new Set(works.filter(w=>houseIds.has(w.id)).flatMap(hpRoles))];
       input.add(new Option('全部'+name,''));values.forEach(v=>input.add(new Option(v,v)));fields.append(input);return input;
     });
     const feedback=el('span','');fields.append(feedback);
@@ -73,7 +75,7 @@
       let n=0;
       for(const card of current.querySelectorAll('.card')){
         const work=meta.get(card.querySelector('a').href.match(/work-\d+/)?.[0]);
-        card.hidden=Boolean((era&&!work?.tags?.includes(era))||(status&&work?.status!==status)||(character&&!work?.characters?.includes(character)));
+        card.hidden=Boolean((era&&!work?.tags?.includes(era))||(status&&work?.status!==status)||(character&&!hpRoles(work).includes(character)));
         if(!card.hidden)n++;
       }
       feedback.textContent=n?'共 '+n+' 部':'暂无匹配，请放宽筛选';

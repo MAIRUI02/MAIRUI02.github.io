@@ -817,7 +817,7 @@
   </div>
   </main>
 
-  <script src="works-data.js"></script><script src="archive-nav-config.js"></script>
+  <script src="works-data.js?v=roles-1"></script><script src="archive-nav-config.js"></script>
   <script src="archive-nav.js"></script>
   <script>
     // Group shelf filtering logic
@@ -1344,7 +1344,9 @@
           return;
         }
         const id=card.querySelector('a')?.href.match(/work-\d+/)?.[0];
-        const text=(card.textContent+' '+(window.WORKS?.find(w=>w.id===id)?.characters||'')).toLowerCase();
+        const work = window.WORKS?.find(w=>w.id===id);
+        const people = Array.isArray(work?.celebrityPeople) ? work.celebrityPeople : [];
+        const text = [work?.name || card.querySelector('h3')?.textContent, ...people].join(' ').toLowerCase();
         const matches = text.includes(q) || card.closest('[data-celebrity-shelf]').dataset.celebrityShelf.toLowerCase().includes(q);
           card.style.display = matches ? '' : 'none';
           if(matches) hits++;
@@ -1428,5 +1430,5 @@
     }, { passive: true });
   </script>
   <script src="garden-covers.js"></script><script src="cover-mapping.js?v=repo-20260906"></script>
-<script src="random-draw-modal.js"></script><script src="favorites.js"></script><script src="garden-site.js"></script><script src="celebrity-desk.js"></script><script>document.addEventListener("DOMContentLoaded",()=>document.documentElement.classList.remove("garden-loading"),{once:true})</script></body>
+<script src="random-draw-modal.js"></script><script src="favorites.js"></script><script src="garden-site.js?v=roles-1"></script><script src="celebrity-desk.js"></script><script>document.addEventListener("DOMContentLoaded",()=>document.documentElement.classList.remove("garden-loading"),{once:true})</script></body>
 </html>
