@@ -578,22 +578,21 @@
   <div id="progress" role="status" hidden><span></span><button aria-label="关闭提示" onclick="this.parentElement.hidden=true">✕</button></div>
   <dialog id="pagePreview"><header>详情页预览<button class="studio-btn" onclick="this.closest('dialog').close()">返回编辑</button></header><iframe title="详情页预览" sandbox="allow-same-origin"></iframe></dialog>
   <main class="studio-container">
+    <nav class="studio-tabs" aria-label="工作台导航"><button class="studio-tab-btn" data-tab="home">工作台首页</button><strong>作品管理</strong><button class="studio-tab-btn" data-tab="manage">全部作品 (<span id="totalWorksCount">…</span>)</button><button class="studio-tab-btn" data-tab="create">新增作品</button><button class="studio-tab-btn" data-tab="drafts">草稿箱</button><button class="studio-tab-btn" data-tab="gallery">封面与图库</button><button class="studio-tab-btn" data-tab="profile">馆主介绍</button><button class="studio-tab-btn" data-tab="settings">网站设置与备份</button></nav>
+    <select id="navPicker" aria-label="切换栏目"><option value="home">工作台首页</option><option value="manage">全部作品</option><option value="create">新增作品</option><option value="drafts">草稿箱</option><option value="gallery">封面与图库</option><option value="profile">馆主介绍</option><option value="settings">网站设置与备份</option></select>
     <div class="studio-header">
-      <p class="studio-kicker">ARCHIVIST WORKBENCH · 作品管理与发布</p>
-      <h1 class="studio-title">作品录入与内容控制台</h1>
-      <p class="studio-subtitle">在这里提交的新作品将自动入库、生成独立详情页并在全站（首页、检索、抽卡、心选）同步呈现。</p>
+      <h1 class="studio-title" id="deskTitle">工作台首页</h1>
+      <p class="studio-subtitle">保存至本机，上传后公开显示。</p>
     </div>
-
-    <!-- 选项卡切换 -->
-    <div class="studio-tabs">
-      <button type="button" class="studio-tab-btn is-active" data-tab="create">录入新作品</button>
-      <button type="button" class="studio-tab-btn" data-tab="manage">已收录作品库 (<span id="totalWorksCount">137</span>)</button>
-      <button type="button" class="studio-tab-btn" data-tab="profile">馆主介绍</button>
-      <button type="button" class="studio-tab-btn" data-tab="settings">数据备份与设置</button>
-    </div>
-
-    <!-- Tab 1: 录入新作品 -->
-    <section id="tab-create" class="studio-tab-pane">
+    <section id="tab-home" class="studio-tab-pane">
+      <div id="stats"></div>
+      <div class="home-columns"><div class="studio-card"><h2>最近编辑</h2><div id="recent"></div></div>
+      <div class="studio-card"><h2>待补充资料</h2><div id="pending"></div></div></div>
+    </section>
+    <section id="tab-drafts" class="studio-tab-pane studio-card" hidden><h2>本机草稿</h2><div id="draftList"></div></section>
+    <section id="tab-gallery" class="studio-tab-pane studio-card" hidden><p>选择作品可更换封面、调整裁剪或管理手记配图。</p><div id="gallery"></div></section>
+    <dialog id="versions"><button class="studio-btn" onclick="this.closest('dialog').close()">关闭</button><h2>本机历史版本</h2><div id="snapshots"></div></dialog>
+    <section id="tab-create" class="studio-tab-pane" hidden>
       <form id="createWorkForm">
         <!-- 1. 基础信息卡片 -->
         <div class="studio-card">
@@ -822,6 +821,9 @@
 
           <div class="studio-field">
             <label id="notesLabel">安利寄语与评述正文 <small>空行键入 / 插入内容块 · Ctrl + Enter 退出当前块</small></label>
+            <details id="photoPanel"><summary>手记图库 · 多图上传与排序</summary>
+            <p>自动压缩至最长边 1920 像素，GIF 保留原图。可拖动排序或点前移、后移。</p>
+            <input id="multiPhotos" type="file" multiple accept="image/*"><div id="imageList"></div></details>
             <div id="notes"></div>
           </div>
         </div>
@@ -847,6 +849,7 @@
           <input type="search" id="manageSearchInput" class="studio-input" placeholder="搜索书名、标签、角色…" style="max-width:280px;font-size:12.5px;padding:5px 10px;">
         </div>
 
+        <div class="desk-line"><label for="order">排列方式</label><select id="order"><option value="">档案编号</option><option value="recent">最近编辑</option><option value="added">最近录入</option><option value="high">评分从高到低</option><option value="low">评分从低到高</option><option value="title">作品名称</option></select></div>
         <div id="filters">
           <select id="filter-platform" aria-label="平台"></select><select id="filter-status" aria-label="作品状态"></select>
           <select id="filter-playStatus" aria-label="游玩状态"></select><select id="filter-rating" aria-label="评分"></select>
@@ -927,6 +930,7 @@
   <script src="studio-online.js?v=desk1"></script>
   <script src="play-notes.js?v=desk1"></script>
   <script src="studio-core.js"></script>
+  <script src="studio-library.js"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -1080,6 +1084,8 @@
           const tabId = btn.dataset.tab;
           document.getElementById('tab-' + tabId).hidden = false;
 
+          if(tabId!=='create') drafts.flush();
+          library.enter(tabId);
           if (tabId === 'profile') loadProfile();
           if (tabId === 'manage') {
             redraw();
@@ -1265,7 +1271,7 @@
             data.crops || readMap('cover-overrides.json')
           ]);
           allWorksData = data.works.map(w=>({...w,...data.index?.[w.id]}));
-          desk.filters(allWorksData);
+          desk.filters(allWorksData);library.home();
           loadWorksTable(document.getElementById('manageSearchInput').value.trim());
           await loadTagLibrary();
           document.getElementById('totalWorksCount').textContent = allWorksData.length;
@@ -1330,12 +1336,19 @@
         }
 
         const button = e.target.closest('[data-edit-work]');
-        if (!button) return;
+        if (button) openWork(button.dataset.editWork);
+      });
+      async function openWork(id,draft,version){
+        if(id==='new'){
+          await drafts.flush(); finishEditing(); go('create');
+          if(draft)restoreDraft(draft);
+          return;
+        }
         try {
-          const res = await fetch('/api/admin/works/' + encodeURIComponent(button.dataset.editWork), { headers: { Authorization: `Bearer ${currentToken}` } });
+          const res = await fetch('/api/admin/works/' + encodeURIComponent(id), { headers: { Authorization: `Bearer ${currentToken}` } });
           const result = await res.json();
           if (!res.ok) throw new Error(result.error || '读取作品失败');
-          const w = result.work;
+          const w = version || result.work;
           await drafts.flush();
           editingId = w.id;
           const ids = {name:'workName',platform:'workPlatform',status:'workStatus',rating:'workRating',playStatus:'workPlayStatus',house:'workHouse',sexuality:'workSexuality',playTime:'workPlayTime',characters:'workCharacters',cropX:'cropX',cropY:'cropY',zoom:'cropZoom'};
@@ -1348,15 +1361,22 @@
           selectedTags = [...(w.tags || [])]; renderSelectedTags();
           coverBase64 = null; fileInput.value = '';
           preview(studioCover(w.id,w.coverUrl)); updatePreviewTransform();
-          notes.open(w.id, w.repoHtml || ''); drafts.offer();
+          notes.open(w.id, result.work.repoHtml || '');
+          if(version){
+            coverBase64=version.coverData||null;
+            if(coverBase64)preview(coverBase64);
+            notes.restoreVersion(version.repoHtml); drafts.mark();
+          }else if(draft)restoreDraft(draft);
+          else drafts.offer();
+          library.images();
           document.getElementById('cancelEditBtn').hidden = false;
           document.getElementById('resetBtn').hidden = true;
           document.getElementById('publishBtn').textContent = (online ? '保存并发布修改' : '保存修改到本机');
           document.getElementById('nextIdBadge').textContent = '正在编辑：' + w.id;
           document.querySelector('[data-tab="create"]').click();
-          createForm.scrollIntoView({behavior:'smooth'});
+          $id('deskTitle').textContent='编辑作品';
         } catch(err) { alert(err.message); }
-      });
+      }
       createForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -1411,7 +1431,7 @@
           ? allWorksData.filter(w => [w.name, w.platform, w.status, w.rating, ...(w.tags||[]), w.characters].join(' ').toLowerCase().includes(filter.toLowerCase()))
           : allWorksData;
 
-        const list=desk.filter(matches,studioCover);
+        const list=library.sort(desk.filter(matches,studioCover));
         $id('matched').textContent=list.length+' 部';
         if (list.length === 0) {
           tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--studio-muted);">未找到符合条件的作品记录</td></tr>`;
@@ -1422,7 +1442,7 @@
           <tr>
             <td><code>${w.id}</code></td>
             <td><span class="table-thumb">待补封面</span></td>
-            <td><strong>${escapeStudio(w.name)}</strong></td>
+            <td><strong>${escapeStudio(w.name)}</strong><br><button class="text-btn" data-history="${w.id}">历史版本</button></td>
             <td>${escapeStudio(w.platform || '-')}</td>
             <td><span style="font-size:11px;background:#f2ede4;padding:2px 6px;border-radius:2px;">${escapeStudio(w.status || '-')}</span></td>
             <td class="quick-fields"></td>
@@ -1586,6 +1606,9 @@
           dialog.showModal();
         }catch(e){alert(e.message)}
       };
+      const go=tab=>document.querySelector('[data-tab="'+tab+'"]').click();
+      const library=archiveDesk({works:()=>allWorksData,cover:studioCover,go,edit:openWork,redraw,escape:escapeStudio,notes,refresh:loadInitialData});
+      go('home');
       drafts.offer();
       // 初始化检查认证
       checkAuth();

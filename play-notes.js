@@ -292,7 +292,7 @@ function mountNotes(host, profile=false) {
     figure.querySelector('img').onload=()=>{
       if(current===figure)figure.scrollIntoView({block:'nearest'});
     };
-    focus(figure);change();
+    focus(figure);change();return figure;
   }
   function upload(f,b){
     if(!f)return;
@@ -466,6 +466,53 @@ function mountNotes(host, profile=false) {
     if(b&&dragging){b[b.dataset.drop](dragging);show(dragging);}
     clearDrop();dragging=null;change();
   };
+  async function compressed(f){
+    if(!/^image\/(jpeg|png|gif|webp|avif)$/.test(f.type))throw Error('图片格式不支持')
+    const raw=await new Promise((resolve,reject)=>{
+      const reader=new FileReader()
+      reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f)
+    })
+    if(f.type==='image/gif')return raw
+    const img=new Image();img.src=raw;await img.decode()
+    const canvas=document.createElement('canvas')
+    const scale=Math.min(1,1920/Math.max(img.width,img.height))
+    canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale))
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+    const src=canvas.toDataURL('image/webp',.84)
+    return src.length<raw.length?src:raw
+  }
+  const photos=()=>[...body.querySelectorAll('img')]
+  const photoBlock=img=>img.closest('figure')||img
+  function movePhoto(i,j){
+    const items=photos().map(photoBlock)
+    if(!items[i]||!items[j]||i===j)return
+    items[j][i<j?'after':'before'](items[i]);change()
+  }
+  function deletePhoto(img){
+    photoBlock(img).remove()
+    if(!body.children.length)render(blank)
+    change()
+  }
+  async function replacePhoto(img,f){
+    const src=await compressed(f)
+    if(!body.contains(img))return
+    const link=img.closest('a')
+    if(link&&link.href===img.src){delete link.dataset.pnOriginal;link.href=src}
+    delete img.dataset.pnOriginal;img.src=src;change()
+  }
+  async function addPhotos(files){
+    let point=photoPosition()
+    for(const f of files){
+      const src=await compressed(f)
+      if(generation!==point.epoch)return
+      const figure=photo(src,point)
+      if(!figure)return
+      point={block:figure,range:null,epoch:generation}
+    }
+  }
   if(!profile) open('new');
-  return {open,value,saved,restore(html){render(html);change();},snapshot:serialize,reset(){saved();open('new');}};
+  return {restoreVersion(html){
+    const t=document.createElement('template');t.innerHTML=html.trim();
+    render(t.content.firstElementChild?.matches('.pn')?t.content.firstElementChild.innerHTML:html);change();
+  },photos,movePhoto,deletePhoto,replacePhoto,addPhotos,open,value,saved,restore(html){render(html);change();},snapshot:serialize,reset(){saved();open('new');}};
 }

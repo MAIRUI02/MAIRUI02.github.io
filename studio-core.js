@@ -94,6 +94,21 @@ const desk = (() => {
       const seq=++sequence
       report(online?'上传中…':'正在保存到本机…')
       try {
+        if(opt.method==='PUT' && /works\/work-\d+$/.test(url)){
+          const result=await (await request(url,{headers:opt.headers})).json()
+          if(!result.work)throw Error(result.error||'无法读取原版本')
+          const work=result.work,time=Date.now()
+          let coverData
+          if(work.coverUrl && JSON.parse(opt.body).coverImageBase64){
+            const response=await window.fetch(work.coverUrl)
+            if(response.ok)coverData=await new Promise(async(resolve,reject)=>{
+              const reader=new FileReader()
+              reader.onload=()=>resolve(reader.result);reader.onerror=reject
+              reader.readAsDataURL(await response.blob())
+            })
+          }
+          await put('version:'+work.id+':'+time,{work,time,coverData})
+        }
         const r=await request(url,opt), data=await r.clone().json()
         if(!r.ok||data.success===false)throw Error(data.error||'保存失败')
         if(data.release){
