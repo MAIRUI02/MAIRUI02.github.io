@@ -123,6 +123,7 @@ function mountNotes(host, profile=false) {
     schedule();
   }
   function schedule(){
+    host.dispatchEvent(new Event('notes-change',{bubbles:true}));
     count(); dirty=true; status.textContent='待暂存';
     clearTimeout(timer); timer=setTimeout(draft,3000);
   }
@@ -466,5 +467,5 @@ function mountNotes(host, profile=false) {
     clearDrop();dragging=null;change();
   };
   if(!profile) open('new');
-  return {open,value,saved,reset(){saved();open('new');}};
+  return {open,value,saved,restore(html){render(html);change();},snapshot:serialize,reset(){saved();open('new');}};
 }

@@ -575,6 +575,8 @@
     </div>
   </header>
 
+  <div id="progress" role="status" hidden><span></span><button aria-label="关闭提示" onclick="this.parentElement.hidden=true">✕</button></div>
+  <dialog id="pagePreview"><header>详情页预览<button class="studio-btn" onclick="this.closest('dialog').close()">返回编辑</button></header><iframe title="详情页预览" sandbox="allow-same-origin"></iframe></dialog>
   <main class="studio-container">
     <div class="studio-header">
       <p class="studio-kicker">ARCHIVIST WORKBENCH · 作品管理与发布</p>
@@ -826,6 +828,8 @@
 
         <!-- 提交发布条 -->
         <div class="submit-bar">
+          <span id="draftState"></span>
+          <button type="button" class="studio-btn" id="previewPage">预览详情</button>
           <button type="button" class="studio-btn" id="cancelEditBtn" hidden>取消编辑</button>
           <button type="reset" class="studio-btn" id="resetBtn">重置表单</button>
           <button type="submit" class="studio-btn studio-btn--primary" id="publishBtn" style="padding:10px 24px;font-size:15px;">
@@ -843,6 +847,13 @@
           <input type="search" id="manageSearchInput" class="studio-input" placeholder="搜索书名、标签、角色…" style="max-width:280px;font-size:12.5px;padding:5px 10px;">
         </div>
 
+        <div id="filters">
+          <select id="filter-platform" aria-label="平台"></select><select id="filter-status" aria-label="作品状态"></select>
+          <select id="filter-playStatus" aria-label="游玩状态"></select><select id="filter-rating" aria-label="评分"></select>
+          <select id="filter-tags" aria-label="标签"></select>
+          <select id="missing" aria-label="资料检查"><option value="">资料检查</option><option value="全部">全部待补</option><option value="封面">缺封面</option><option value="手记">缺手记</option><option value="评分">缺评分</option><option value="标签">缺标签</option><option value="已写">已写手记</option></select>
+          <button id="clearFilters" class="studio-btn">清空筛选</button><output id="matched"></output>
+        </div>
         <div style="overflow-x:auto;">
           <table class="works-table">
             <thead>
@@ -852,7 +863,7 @@
                 <th>作品名称</th>
                 <th style="width:80px;">平台</th>
                 <th style="width:80px;">状态</th>
-                <th style="width:100px;">评分</th>
+                <th style="width:100px;">评分与游玩状态</th>
                 <th>标签</th>
                 <th style="width:150px;text-align:center;">操作</th>
               </tr>
@@ -912,12 +923,15 @@
 
   <link rel="stylesheet" href="play-notes.css">
   <script src="garden-covers.js"></script>
-  <script src="studio-online.js?v=facts1"></script>
-  <script src="play-notes.js"></script>
+  <link rel="stylesheet" href="studio-desk.css">
+  <script src="studio-online.js?v=desk1"></script>
+  <script src="play-notes.js?v=desk1"></script>
+  <script src="studio-core.js"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-      const fetch = online ? (...args) => StudioOnline.request(...args) : window.fetch.bind(window);
+      const fetch = desk.client(online);
+      const $id=desk.el;
       if (online) {
         document.querySelector('.auth-modal h3').textContent = '馆主工作台';
         document.querySelector('.auth-modal p').innerHTML = '使用 GitHub 细粒度令牌登录，仅授权 MAIRUI02.github.io 仓库的 Contents 读写权限。令牌仅在本页使用。<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a> · <a href="profile.html">返回关于馆主</a>';
@@ -1068,7 +1082,7 @@
 
           if (tabId === 'profile') loadProfile();
           if (tabId === 'manage') {
-            loadWorksTable();
+            redraw();
           }
         });
       });
@@ -1096,7 +1110,7 @@
         selectedTagsBox.querySelectorAll('.tag-badge__remove').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = parseInt(btn.dataset.idx, 10);
-            selectedTags.splice(idx, 1);
+            selectedTags.splice(idx, 1); drafts.mark();
             renderSelectedTags();
           });
         });
@@ -1105,7 +1119,7 @@
       function addTag(tag) {
         const clean = tag.trim();
         if (!clean || selectedTags.includes(clean)) return;
-        selectedTags.push(clean);
+        selectedTags.push(clean); drafts.mark();
         renderSelectedTags();
       }
 
@@ -1151,7 +1165,7 @@
           const current = charsInput.value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
           if (!current.includes(char)) {
             current.push(char);
-            charsInput.value = current.join(', ');
+            drafts.mark(); charsInput.value = current.join(', ');
           }
         });
       });
@@ -1212,7 +1226,7 @@
         const reader = new FileReader();
         reader.onload = (e) => {
           coverBase64 = e.target.result;
-          preview(coverBase64);
+          preview(coverBase64); drafts.mark();
           showToast('封面已选定，可使用滑杆调整焦点');
         };
         reader.readAsDataURL(file);
@@ -1250,7 +1264,8 @@
             data.covers || readMap('new-cover-mapping.json'),
             data.crops || readMap('cover-overrides.json')
           ]);
-          allWorksData = data.works || [];
+          allWorksData = data.works.map(w=>({...w,...data.index?.[w.id]}));
+          desk.filters(allWorksData);
           loadWorksTable(document.getElementById('manageSearchInput').value.trim());
           await loadTagLibrary();
           document.getElementById('totalWorksCount').textContent = allWorksData.length;
@@ -1266,15 +1281,16 @@
       let editingId = null;
       const notes = mountNotes(document.getElementById('notes'));
       document.getElementById('resetBtn').addEventListener('click', () => {
-        notes.reset();
+        drafts.discard(); selectedTags=[]; renderSelectedTags(); notes.reset();
         coverBase64 = null;
         preview('', '选择图片后预览');
       });
       function finishEditing() {
+        drafts.flush();
         editingId = null;
         createForm.reset();
         selectedTags = []; renderSelectedTags(); coverBase64 = null;
-        notes.open('new');
+        notes.open('new'); drafts.offer();
         document.getElementById('cancelEditBtn').hidden = true;
         document.getElementById('resetBtn').hidden = false;
         document.getElementById('publishBtn').textContent = (online ? '发布新作品' : '保存新作品到本机');
@@ -1320,6 +1336,7 @@
           const result = await res.json();
           if (!res.ok) throw new Error(result.error || '读取作品失败');
           const w = result.work;
+          await drafts.flush();
           editingId = w.id;
           const ids = {name:'workName',platform:'workPlatform',status:'workStatus',rating:'workRating',playStatus:'workPlayStatus',house:'workHouse',sexuality:'workSexuality',playTime:'workPlayTime',characters:'workCharacters',cropX:'cropX',cropY:'cropY',zoom:'cropZoom'};
           for (const key of detailInputs) document.getElementById(key).value = w[key] ?? '';
@@ -1331,7 +1348,7 @@
           selectedTags = [...(w.tags || [])]; renderSelectedTags();
           coverBase64 = null; fileInput.value = '';
           preview(studioCover(w.id,w.coverUrl)); updatePreviewTransform();
-          notes.open(w.id, w.repoHtml || '');
+          notes.open(w.id, w.repoHtml || ''); drafts.offer();
           document.getElementById('cancelEditBtn').hidden = false;
           document.getElementById('resetBtn').hidden = true;
           document.getElementById('publishBtn').textContent = (online ? '保存并发布修改' : '保存修改到本机');
@@ -1353,25 +1370,8 @@
         publishBtn.disabled = true;
         publishBtn.textContent = (online ? '正在提交…' : '正在保存到本机…');
 
-        const payload = {
-          ...Object.fromEntries(detailInputs.map(key => [key, document.getElementById(key).value.trim()])),
-          name,
-          platform: document.getElementById('workPlatform').value,
-          status: document.getElementById('workStatus').value,
-          rating: document.getElementById('workRating').value,
-          playStatus: document.getElementById('workPlayStatus').value,
-          house: document.getElementById('workHouse').value.trim(),
-          sexuality: document.getElementById('workSexuality').value.trim(),
-          playTime: document.getElementById('workPlayTime').value.trim(),
-          tags: selectedTags,
-          characters: charsInput.value.trim(),
-          cropX: cropX.value,
-          cropY: cropY.value,
-          zoom: cropZoom.value,
-          coverImageBase64: coverBase64,
-          repoHtml: notes.value()
-        };
-
+        const payload = collect();
+        createForm.inert=true;
         try {
           if (new Blob([JSON.stringify(payload)]).size > 25 * 1024 * 1024) throw new Error('内容超过 25 MB，请缩小图片或使用网址。');
           const res = await fetch('/api/admin/works' + (editingId ? '/' + encodeURIComponent(editingId) : ''), {
@@ -1386,7 +1386,7 @@
 
           if (result.success) {
             if (payload.coverImageBase64) recentCovers.set(result.work.id, payload.coverImageBase64);
-            notes.saved();
+            await drafts.discard(); notes.saved();
             if (online) showToast('作品已提交，等待网站部署。');
             else showToast('已保存到本机，上传 GitHub 后网站才会更新。');
             if (!online && confirm(`作品已保存到本机（${result.work.id}）。上传 GitHub 后网站才会更新。\n\n是否立即打开该作品详情页进行查阅？`)) {
@@ -1399,7 +1399,7 @@
         } catch (err) {
           alert(err.message || '请求出错，请重试');
         } finally {
-          publishBtn.disabled = false;
+          createForm.inert=false; publishBtn.disabled = false;
           publishBtn.textContent = editingId ? (online ? '保存并发布修改' : '保存修改到本机') : (online ? '发布新作品' : '保存新作品到本机');
         }
       });
@@ -1407,10 +1407,12 @@
       // 8. 作品表格渲染
       function loadWorksTable(filter = '') {
         const tbody = document.getElementById('manageTableBody');
-        const list = filter
+        const matches = filter
           ? allWorksData.filter(w => [w.name, w.platform, w.status, w.rating, ...(w.tags||[]), w.characters].join(' ').toLowerCase().includes(filter.toLowerCase()))
           : allWorksData;
 
+        const list=desk.filter(matches,studioCover);
+        $id('matched').textContent=list.length+' 部';
         if (list.length === 0) {
           tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--studio-muted);">未找到符合条件的作品记录</td></tr>`;
           return;
@@ -1423,7 +1425,7 @@
             <td><strong>${escapeStudio(w.name)}</strong></td>
             <td>${escapeStudio(w.platform || '-')}</td>
             <td><span style="font-size:11px;background:#f2ede4;padding:2px 6px;border-radius:2px;">${escapeStudio(w.status || '-')}</span></td>
-            <td>${w.rating || '<span style="color:#aaa;">-</span>'}</td>
+            <td class="quick-fields"></td>
             <td style="max-width:200px;font-size:11px;color:#705e52;">${escapeStudio((w.tags||[]).slice(0,3).join(', '))}</td>
             <td style="text-align:center;">
               <button type="button" class="studio-btn" data-edit-work="${w.id}" style="padding:3px 8px;font-size:11.5px">编辑</button>
@@ -1432,6 +1434,10 @@
             </td>
           </tr>
         `).join('');
+        tbody.querySelectorAll('.quick-fields').forEach((frame,i)=>{
+          desk.quick(frame,list[i],'rating','workRating','评分',quickSave);
+          desk.quick(frame,list[i],'playStatus','workPlayStatus','游玩状态',quickSave);
+        });
         tbody.querySelectorAll('.table-thumb').forEach((frame,index) => {
           const {id} = list[index];
           const src = studioCover(id);
@@ -1519,6 +1525,68 @@
         }
       });
 
+      function collect(){
+        return {
+          ...Object.fromEntries(detailInputs.map(key => [key, document.getElementById(key).value.trim()])),
+          name:$id('workName').value.trim(),
+          platform: document.getElementById('workPlatform').value,
+          status: document.getElementById('workStatus').value,
+          rating: document.getElementById('workRating').value,
+          playStatus: document.getElementById('workPlayStatus').value,
+          house: document.getElementById('workHouse').value.trim(),
+          sexuality: document.getElementById('workSexuality').value.trim(),
+          playTime: document.getElementById('workPlayTime').value.trim(),
+          tags: selectedTags,
+          characters: charsInput.value.trim(),
+          cropX: cropX.value,
+          cropY: cropY.value,
+          zoom: cropZoom.value,
+          coverImageBase64: coverBase64,
+          repoHtml: notes.value()
+        };
+
+      }
+      const fieldIds=['workName','workPlatform','workStatus','workRating','workPlayStatus','workHouse','workSexuality','workPlayTime','workCharacters','cropX','cropY','cropZoom',...detailInputs];
+      const drafts=desk.drafts(createForm,()=>({
+        fields:Object.fromEntries(fieldIds.map(id=>[id,$id(id).value])),
+        tags:[...selectedTags],cover:coverBase64,html:notes.snapshot()
+      }),()=>editingId||'new',restoreDraft);
+      function restoreDraft(d){
+        for(const id of fieldIds) $id(id).value=d.fields[id]??'';
+        selectedTags=d.tags; renderSelectedTags();coverBase64=d.cover;
+        preview(d.cover||studioCover(editingId));updatePreviewTransform();notes.restore(d.html);
+      }
+      function redraw(){loadWorksTable($id('manageSearchInput').value.trim())}
+      $id('filters').onchange=redraw;
+      $id('clearFilters').onclick=()=>{
+        $id('manageSearchInput').value='';
+        $id('filters').querySelectorAll('select').forEach(n=>n.selectedIndex=0);redraw();
+      };
+      async function admin(path,method='GET',body){
+        const r=await fetch('/api/admin/'+path,{method,headers:{Authorization:'Bearer '+currentToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+        const data=await r.json();
+        if(!r.ok||data.success===false)throw Error(data.error||'请求失败');
+        return data;
+      }
+      async function quickSave(w,patch){
+        await admin('works/'+w.id,'PUT',patch);
+        if(editingId===w.id){
+          if('rating' in patch)$id('workRating').value=patch.rating;
+          if('playStatus' in patch)$id('workPlayStatus').value=patch.playStatus;
+          drafts.mark();
+        }
+        await loadInitialData();
+      }
+      $id('previewPage').onclick=async()=>{
+        try{
+          const data=collect();
+          const html=editingId?(online?StudioOnline.source(editingId):await window.fetch('works/'+editingId+'.html',{cache:'no-store'}).then(r=>r.text())):null;
+          const dialog=$id('pagePreview');
+          dialog.querySelector('iframe').srcdoc=StudioOnline.preview(data,html,previewImg.hidden?'':previewImg.src);
+          dialog.showModal();
+        }catch(e){alert(e.message)}
+      };
+      drafts.offer();
       // 初始化检查认证
       checkAuth();
     })();

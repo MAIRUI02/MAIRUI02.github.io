@@ -82,33 +82,9 @@ export function editExistingWork(id, input) {
   const overrides = readMap('cover-overrides.json');
   overrides[id] = { x:Number(data.cropX), y:Number(data.cropY), zoom:Number(data.zoom) };
   const detailPath = path.join(root, 'works', id + '.html');
-  const $ = load(fs.readFileSync(detailPath, 'utf8'));
-  $('title').text(work.name + '｜閲読器作品記録');
-  $('.work-head h1').text(work.name);
-  $('.work-head .stars').text(work.rating || '').attr('aria-label', '推荐指数 ' + (work.rating || '暂无评分'));
-  $('.work-head .chips').html((work.tags || []).map(t => '<span>' + escape(t) + '</span>').join(''));
-  for (const [key, label] of Object.entries({...fields, tags:'游戏标签'})) {
-    const value = String(key === 'tags' ? (data.tags || []).join(', ') : (data[key] ?? '')).trim();
-    const dt = $('.facts dt').filter((i, el) => $(el).text().trim() === label).first();
-    if (!value) {
-      dt.next('dd').remove();
-      dt.remove();
-    } else if (dt.length) dt.next('dd').text(value);
-    else if (value) $('.facts').append('<dt>' + label + '</dt><dd>' + escape(value) + '</dd>');
-  }
-  const cropStyle = `object-position:${data.cropX}% ${data.cropY}%;transform-origin:${data.cropX}% ${data.cropY}%;transform:scale(${Number(data.zoom)/100});`;
-  if (data.coverUrl) {
-    const cover = $('.work-head .cover');
-    if (!cover.find('img').length) cover.empty().append('<img>');
-    cover.removeClass('fallback').addClass('verified').find('img').attr('src', '../' + data.coverUrl).attr('style', cropStyle);
-  }
-  // Leave the existing article untouched unless the editor changed its body.
-  if (input.repoHtml !== undefined && input.repoHtml !== original.repoHtml) {
-    if (!$('link[href="../play-notes.css"]').length) $('head').append('<link rel="stylesheet" href="../play-notes.css">');
-    $('article.repo').html('<p class="kicker">REPO / PLAY NOTES</p><h1>' + escape(work.name) + ' Repo</h1>' + safeRepo(input.repoHtml));
-  }
-  if (!$('script[src="../cover-mapping.js"]').length) $('body').append('<script src="../cover-mapping.js"></script>');
-  const writes = [[detailPath, $.html()]];
+  const cropStyle = coverStyle(data);
+  const detail = renderDetail(fs.readFileSync(detailPath,'utf8'),work,data,input,original);
+  const writes = [[detailPath, detail]];
   // Update existing placements without adding the work to unrelated categories.
   for (const filename of fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== 'studio.html')) {
     const file = path.join(root, filename), html = fs.readFileSync(file, 'utf8');
@@ -144,4 +120,38 @@ export function editExistingWork(id, input) {
   for (const [file, html] of writes) fs.writeFileSync(file, html);
   syncWorkToCelebrity(work, { cropX: data.cropX, cropY: data.cropY, zoom: data.zoom });
   return { success:true, work, detailUrl:'works/' + id + '.html' };
+}
+
+export function renderDetail(html,work,data,input,original) {
+  const $ = load(html);
+  $('title').text(work.name + '｜閲読器作品記録');
+  $('.work-head h1').text(work.name);
+  $('.work-head .stars').text(work.rating || '').attr('aria-label', '推荐指数 ' + (work.rating || '暂无评分'));
+  $('.work-head .chips').html((work.tags || []).map(t => '<span>' + escape(t) + '</span>').join(''));
+  for (const [key, label] of Object.entries({...fields, tags:'游戏标签'})) {
+    const value = String(key === 'tags' ? (data.tags || []).join(', ') : (data[key] ?? '')).trim();
+    const dt = $('.facts dt').filter((i, el) => $(el).text().trim() === label).first();
+    if (!value) {
+      dt.next('dd').remove();
+      dt.remove();
+    } else if (dt.length) dt.next('dd').text(value);
+    else if (value) $('.facts').append('<dt>' + label + '</dt><dd>' + escape(value) + '</dd>');
+  }
+  const cropStyle = coverStyle(data);
+  if (data.coverUrl) {
+    const cover = $('.work-head .cover');
+    if (!cover.find('img').length) cover.empty().append('<img>');
+    cover.removeClass('fallback').addClass('verified').find('img').attr('src', '../' + data.coverUrl).attr('style', cropStyle);
+  }
+  // Leave the existing article untouched unless the editor changed its body.
+  if (input.repoHtml !== undefined && input.repoHtml !== original.repoHtml) {
+    if (!$('link[href="../play-notes.css"]').length) $('head').append('<link rel="stylesheet" href="../play-notes.css">');
+    $('article.repo').html('<p class="kicker">REPO / PLAY NOTES</p><h1>' + escape(work.name) + ' Repo</h1>' + safeRepo(input.repoHtml));
+  }
+  if (!$('script[src="../cover-mapping.js"]').length) $('body').append('<script src="../cover-mapping.js"></script>');
+  return $.html();
+}
+
+function coverStyle(data){
+  return `object-position:${data.cropX}% ${data.cropY}%;transform-origin:${data.cropX}% ${data.cropY}%;transform:scale(${Number(data.zoom)/100});`;
 }

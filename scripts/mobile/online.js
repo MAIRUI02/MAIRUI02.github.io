@@ -1,3 +1,7 @@
+import {summarize} from '../../studio-index.js'
+import {load as parse} from 'cheerio'
+import {generateWorkDetailHtml} from '../../admin-service.js'
+import {renderDetail} from '../../studio-editor-service.js'
 import { files, changes } from './memory.js'
 import { readWorksArray, getNextWorkId, createNewWork, deleteExistingWork } from '../../admin-service.js'
 import { readEditableWork, editExistingWork, readTagLibrary, saveTag } from '../../studio-editor-service.js'
@@ -31,7 +35,7 @@ async function login(key) {
   tree = commit.commit.tree.sha
   const root = await api('/git/trees/' + tree)
   pages = root.tree.map(item => item.path).filter(n => n.endsWith('.html') && n !== 'studio.html')
-  await load(['works-data.js','studio-tags.json','new-cover-mapping.json','cover-overrides.json','repo-mapping.json'])
+  await load(['studio-index.json','works-data.js','studio-tags.json','new-cover-mapping.json','cover-overrides.json','repo-mapping.json'])
   if (!readWorksArray().length) throw Error('作品库读取失败，已停止编辑。')
   return {success:true, token:'online'}
 }
@@ -74,7 +78,7 @@ async function route(path,method,data) {
     return profile(method,data)
   }
   if (path === 'works' && method === 'GET') return {
-    works:readWorksArray(), nextId:getNextWorkId(),
+    index:JSON.parse(files.get('studio-index.json')), works:readWorksArray(), nextId:getNextWorkId(),
     covers:JSON.parse(files.get('new-cover-mapping.json')),
     crops:JSON.parse(files.get('cover-overrides.json'))
   }
@@ -94,7 +98,20 @@ export async function request(url, options={}) {
   busy = true
   try {
     const result = await route(url.slice('/api/admin/'.length),options.method || 'GET',JSON.parse(options.body || '{}'))
-    if (result.success !== false && changes.size) await publish()
+    if (result.success !== false && changes.size) {
+      const index=JSON.parse(files.get('studio-index.json'))
+      for(const [name,html] of changes){
+        const id=name.match(/^works\/(work-\d+)\.html$/)?.[1]
+        if(!id) continue
+        if(html===null) delete index[id]
+        else index[id]={...summarize(html),edited:Date.now()}
+      }
+      const version=crypto.randomUUID()
+      changes.set('studio-index.json',JSON.stringify(index,null,2))
+      changes.set('studio-release.json',JSON.stringify({version}))
+      await publish()
+      result.release={version,head}
+    }
     return Response.json(result,{status:result.success === false ? 400 : 200})
   } catch (err) {
     if (url.endsWith('/login')) token = ''
@@ -105,3 +122,21 @@ export async function request(url, options={}) {
   }
 }
 
+
+export function preview(data,html,cover) {
+  const work={...data,id:'preview',generalRoles:data.characters}
+  const page=html ? renderDetail(html,work,data,data,{}) : generateWorkDetailHtml(work,data)
+  const $=parse(page)
+  $('script,iframe,object,embed,base').remove()
+  $('head').prepend('<base href="./works/">')
+  $('link[href="retro.css"]').attr('href','../retro.css')
+  $('a').removeAttr('href')
+  const frame=$('.work-head .cover')
+  if(cover){
+    if(!frame.find('img').length) frame.empty().append('<img>')
+    frame.removeClass('fallback').addClass('verified').find('img').attr('src',cover).attr('style',
+      'object-position:'+data.cropX+'% '+data.cropY+'%;transform-origin:'+data.cropX+'% '+data.cropY+'%;transform:scale('+data.zoom/100+')')
+  }else frame.empty().text('待补封面')
+  return $.html()
+}
+export function source(id){return files.get('works/'+id+'.html')}

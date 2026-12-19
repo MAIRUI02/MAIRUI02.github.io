@@ -1,3 +1,4 @@
+import {localIndex} from './studio-index.js';
 import express from 'express';
 import { createHash } from 'node:crypto';
 import { safeRepo } from './repo-html.js';
@@ -132,7 +133,7 @@ app.post('/api/admin/change-passcode', requireAdminAuth, (req, res) => {
 // 4. 获取作品列表与下一个 ID
 app.get('/api/admin/works', (req, res) => {
   const works = readWorksArray();
-  return res.json({ works, total: works.length, nextId: getNextWorkId() });
+  return res.json({ works, index:localIndex(works), total: works.length, nextId: getNextWorkId() });
 });
 
 app.get('/api/admin/next-id', (req, res) => {
