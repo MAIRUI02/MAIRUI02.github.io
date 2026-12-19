@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script>document.documentElement.classList.add("garden-loading")</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>真人区专栏 · The Art of Loving · 閲読器作品記録</title>
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="celebrity-salon.css">
 <link rel="stylesheet" href="random-draw-modal.css"><link rel="stylesheet" href="favorites.css"><link rel="stylesheet" href="garden-site.css"><link rel="stylesheet" href="celebrity-desk.css">
 </head>
-<body data-archive-view="celebrity">
+<body data-garden="celebrity" data-archive-view="celebrity">
   <nav class="archive-nav" aria-label="网站导航">
     <a class="archive-nav__brand" href="index.html">閲読器作品記録</a>
     <a class="archive-nav__link" data-nav-key="profile" data-tooltip="馆主档案" aria-label="馆主档案" href="profile.html"><span class="archive-nav__label">馆主档案</span></a>
@@ -817,7 +817,7 @@
   </div>
   </main>
 
-  <script src="archive-nav-config.js"></script>
+  <script src="works-data.js"></script><script src="archive-nav-config.js"></script>
   <script src="archive-nav.js"></script>
   <script>
     // Group shelf filtering logic
@@ -1428,5 +1428,5 @@
     }, { passive: true });
   </script>
   <script src="garden-covers.js"></script><script src="cover-mapping.js?v=repo-20260906"></script>
-<script src="random-draw-modal.js"></script><script src="favorites.js"></script><script src="works-data.js"></script><script src="garden-site.js"></script><script src="celebrity-desk.js"></script></body>
+<script src="random-draw-modal.js"></script><script src="favorites.js"></script><script src="garden-site.js"></script><script src="celebrity-desk.js"></script><script>document.addEventListener("DOMContentLoaded",()=>document.documentElement.classList.remove("garden-loading"),{once:true})</script></body>
 </html>

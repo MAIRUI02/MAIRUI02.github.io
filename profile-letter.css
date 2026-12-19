@@ -81,8 +81,8 @@
 #profile .profile-facts {grid-template-columns:84px 1fr;border-top:1px solid #cbbb9b}
 #profile .profile-facts :is(dt,dd) {font:15px/1.8 var(--g-type);margin:0;padding:9px 0;border-bottom:1px solid #dbceb5}
 #profile .profile-facts dt {color:#865939}
-#profile .profile-studio-link {display:inline-block;color:#815936;font-size:14px;text-underline-offset:4px}
-#profile .profile-studio-link:hover {color:#254d34}
+
+
 #profile .profile-chips {gap:8px;margin-right:25px}
 #profile .profile-chips span {
   background:#f7efdf;border:1px solid #c4a581;border-radius:5px;box-shadow:none;
@@ -95,9 +95,9 @@
   content:"";display:block;height:65px;margin:0 auto 6px;
   background:url(assets/stickers/common/stationery_02.png) center/contain no-repeat;pointer-events:none;
 }
-@keyframes letterArrival {from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)}}
+
 @media(prefers-reduced-motion:no-preference){
-  #profile .profile-window {animation:letterArrival .7s ease}
+  
   #profile :is(.letter-seal,.letter-sprig) {animation-name:gentleFloat;animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
 }
 @media(max-width:768px){
@@ -120,4 +120,23 @@ body[data-garden=profile] #garden-foot {
 body[data-garden=profile] #garden-foot .art-sticker {display:none}
 @media(min-width:769px) and (max-width:1150px){
   #profile .profile-chips {margin-right:54px}
+}
+
+#profile .profile-window {margin-top:24px}
+#profile .letter-seal {top:-10px}
+#profile .profile-copy > p:not(.kicker) {text-wrap:balance}
+#profile .letter-wish {display:inline-block;max-width:100%}
+#profile .profile-inner > div:first-child::after {
+  content:"✧  磕研人士  ✧";display:block;margin-top:28px;text-align:center;
+  font:14px/1.6 KaiTi,STKaiti,serif;letter-spacing:.16em;color:#957455;
+}
+#profile .profile-studio-link {
+  display:inline-block;margin:14px 0;padding:6px 10px;border:1px solid #d5bfa1;
+  border-radius:5px;background:#fbf4e6;color:#755334;text-decoration:none;
+  font:13px/1.4 var(--g-type);letter-spacing:.04em;box-shadow:none;
+}
+#profile .profile-studio-link:is(:hover,:focus-visible){background:#274c36;color:white;border-color:#274c36}
+@media(max-width:768px){
+  #profile .letter-seal {top:-6px;right:0}
+  #profile .profile-inner > div:first-child::after {margin-top:18px}
 }

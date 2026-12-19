@@ -286,3 +286,19 @@ body[data-garden=hogwarts] #garden-foot {color:#f1d9ab;border-color:#b98c595e}
 }
 
 @media(max-width:350px){.garden-nav{gap:5px;padding-inline:2%}.garden-nav .gn-saved{padding-inline:4px}}
+
+/* Reserve the final navigation height while garden-site.js replaces the fallback. */
+.garden-loading body[data-garden] > :is(nav.archive-nav,.room-header) {
+  display:block!important; visibility:hidden; height:68px; min-height:0; padding:0; margin:0; border:0; overflow:hidden;
+}
+@media(max-width:955px){
+  .garden-loading body[data-garden] > :is(nav.archive-nav,.room-header){height:58px}
+}
+.garden-loading body[data-garden] > :is(main,footer){visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.garden-loading) body[data-garden] > :is(main,.archive-page) {animation:pageFadeIn .22s ease-out both}
+  @keyframes pageFadeIn {
+    from {opacity:0;transform:translateY(5px)}
+    to {opacity:1;transform:none}
+  }
+}
