@@ -1,0 +1,140 @@
+.celebrity-salon {max-width:none;width:100%;padding:0 0 70px;overflow:clip;color:#673c46}
+.desk {position:relative;isolation:isolate;z-index:5}
+.desk:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#ffefe566,#ffdfed66),url(assets/banners/celebrity/celebrity_banner.png) center 58%/cover;mask-image:linear-gradient(black 63%,transparent)}
+.desk-surface {width:min(100%,1200px);margin:auto;position:relative;min-height:clamp(480px,46vw,565px);padding-top:78px;text-align:center}
+.desk-note,.desk-stack,.desk-music {position:absolute;transition:translate .35s}
+.desk-note {left:50%;top:14%;width:36%;padding:36px 0 42px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(transparent 0 26px,#dcc3af45 26px 27px),#fffbef;box-shadow:0 5px 14px #69313233}
+.desk-note:before,#celebrityBannerTrigger:before {content:"";position:absolute;width:38%;height:26px;top:-10px;left:31%;background:repeating-linear-gradient(90deg,#eda5b84f 0 7px,#ffeff144 7px 14px),repeating-linear-gradient(#f7afbc88 0 7px,#fff6eb88 7px 14px);transform:rotate(6deg)}
+.desk-note img {position:absolute;width:28%;left:36%;top:-17%;transform:rotate(4deg)}
+.desk-note em {display:block;font:italic clamp(68px,8.3vw,104px)/1.05 Georgia,serif;letter-spacing:-.055em;color:#af435e}
+.desk-note h1 {font:600 clamp(24px,2.5vw,34px)/1.5 "Songti SC",SimSun,serif;letter-spacing:.18em;margin:4px 0;color:#653645}
+.desk-stack {width:19%;right:9%;top:10%;transform:rotate(9deg)}
+.desk-stack:before {content:"";position:absolute;inset:4% 4% 1% -8%;transform:rotate(-17deg);background:repeating-linear-gradient(transparent 0 17px,#be7f8729 17px 18px),#f2d5cf;box-shadow:0 5px 15px #573c3633}
+#celebrityBannerTrigger {position:relative;display:block;width:100%;padding:6% 6% 3%;background:#fffdf6;border:none;box-shadow:0 7px 19px #5633284d;cursor:pointer;color:#834653;font:italic clamp(11px,1.5vw,20px)/2 Georgia}
+#celebrityBannerTrigger:before {z-index:1;transform:rotate(-14deg)}
+.desk-photo {display:block;position:relative;aspect-ratio:1;overflow:hidden}
+#celebrityHeroBanner {width:100%;height:100%;object-fit:contain;transition:opacity .22s ease}
+#celebrityHeroBanner.is-switching {opacity:0}
+.desk-photo-hint {position:absolute;left:50%;bottom:5%;transform:translateX(-50%);padding:2px 8px;border-radius:99px;background:rgba(255,253,246,.88);color:#9c6678;font:600 clamp(8px,.85vw,11px)/1.6 ui-monospace,monospace;letter-spacing:.05em;white-space:nowrap;opacity:0;transition:opacity .25s ease;pointer-events:none}
+#celebrityBannerTrigger:hover .desk-photo-hint {opacity:1}
+#paletasActiveStamp {position:absolute;right:-23%;bottom:-9%;width:50%;aspect-ratio:1;pointer-events:none;transform:rotate(-18deg);filter:drop-shadow(0 4px 3px #56332829)}
+#paletasActiveStamp svg {width:100%;height:100%}
+.desk-music {width:24%;left:5%;top:12%;aspect-ratio:1}
+.desk-music img {position:absolute;filter:drop-shadow(0 6px 5px #54271d40)}
+.desk-music img:first-child {width:85%;left:19%;top:0;transform:rotate(18deg)}
+.desk-music img:nth-child(2) {width:78%;left:2%;top:46%;transform:rotate(-8deg)}
+.desk-music img:last-child {width:54%;left:-8%;top:-7%;transform:rotate(-22deg)}
+.desk-tools {position:absolute;top:62%;left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;width:min(67%,790px)}
+.desk-tools button {background:none;border:0;color:#713145;padding:0;cursor:pointer;transform:rotate(var(--tilt,-5deg))}
+.desk-tools button:nth-child(even){--tilt:4deg;translate:0 20px}
+.desk-tools button:nth-child(3){--tilt:-3deg;translate:0 5px}
+.desk-tools img {display:block;height:clamp(88px,8.5vw,110px);width:100%;object-fit:contain;filter:drop-shadow(0 4px 4px #67302135)}
+.desk-tools span {display:block;padding:5px 13px;background:#fffaf1;box-shadow:1px 3px 5px #642f321f;font:600 17px/1.5 serif;white-space:nowrap}
+.desk-tools b {font:italic 15px Georgia;color:#b4576a}
+.desk-tools :is(.is-active,[aria-expanded=true]) span {background:#f8c8d1}
+.desk-wall {width:min(89%,1090px);margin:auto;position:relative}
+.desk-index {display:flex;align-items:center;justify-content:space-between;margin:18px 0}
+.desk-index h2 {font:600 29px serif;margin:0}
+.desk-index i {font:italic 20px Georgia;color:#a75a69;margin-left:10px}
+.desk-index .paletas-search-pill {width:260px;max-width:49%;background:#fff;padding:9px 12px}
+.desk-index input {min-width:0;flex:1}
+.desk-wall .celebrity-menu,.desk-wall .celebrity-menu__panel {padding:0;margin:0;max-width:none;width:auto;border:none;background:none;box-shadow:none;transform:none}
+.desk-wall .celebrity-menu__panel:before,.desk-wall .celebrity-menu__panel:after {display:none}
+.desk-wall .celebrity-menu__list {display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:17px 7px;background:radial-gradient(circle at 50% 0,#fff8f6 4px,transparent 4.5px) top/13px 9px repeat-x,radial-gradient(circle at 50% 100%,#fff8f6 4px,transparent 4.5px) bottom/13px 9px repeat-x,#f9dce2;outline:1px dashed #fff;outline-offset:-9px}
+.desk-wall .celebrity-menu__item {display:flex;align-items:center;gap:4px;justify-content:center;background:none;border:0;border-radius:3px;box-shadow:none;min-height:0;min-width:0;width:auto;padding:6px;font:600 13px Georgia,serif;color:#693344}
+.desk-wall .celebrity-menu__item:is(:hover,.is-current) {background:#fffaf5;color:#952d49;box-shadow:0 2px 5px #70353924}
+.desk-wall .celebrity-menu__item b {padding:0;color:#ad5069;background:none;min-width:0}
+.desk-wall .celebrity-shelf__heading {background:none;box-shadow:none;border:none;padding:0;position:relative;margin:20px 0 28px;align-items:center;gap:0}
+.desk-wall .celebrity-shelf__heading p {display:none}
+.desk-wall .celebrity-shelf__heading:before {content:"";flex:none;width:clamp(24px,2.6vw,32px);height:clamp(24px,2.6vw,32px);margin-right:10px;background:url(assets/stickers/celebrity/pink_08.png) center/contain no-repeat;transform:rotate(-8deg)}
+.desk-wall .celebrity-shelf:nth-child(even) .celebrity-shelf__heading:before {background-image:url(assets/stickers/celebrity/journal_12.png);transform:rotate(7deg)}
+.celebrity-shelf,#celebrityShelves {scroll-margin-top:88px}
+.desk-wall .celebrity-grid {gap:42px 32px}
+.desk-wall .celebrity-grid .card {padding:10px 10px 16px;border-radius:4px;background:#fffefb!important;transform:rotate(-1.2deg);overflow:visible;box-shadow:0 5px 14px #c58f6f3d!important}
+.desk-wall .celebrity-grid .card:nth-child(even){transform:rotate(1deg)}
+.desk-wall .celebrity-grid .card:nth-child(3n){transform:rotate(-.5deg)}
+.desk-wall .celebrity-grid .card:before {content:"";display:none;position:absolute;z-index:2;top:var(--sticker-top,-12px);left:var(--sticker-left,auto);right:var(--sticker-right,auto);width:var(--sticker-size,32px);height:var(--sticker-size,32px);background:var(--sticker-src,none) center/contain no-repeat;transform:rotate(var(--sticker-rotate,-8deg));pointer-events:none;border:none;box-shadow:none}
+.desk-wall .celebrity-grid .card.has-sticker:before {display:block}
+.desk-wall .celebrity-grid .card:hover {transform:translateY(-6px) scale(1.025);z-index:3}
+body[data-garden] .desk-wall .card .cover {border-radius:0;box-shadow:none}
+.desk-wall .celebrity-grid .card .card-body {padding:14px 6px 2px}
+.desk-wall .celebrity-grid .card .archive-fav-btn {right:14px;top:14px}
+.desk-wall .celebrity-menu__item {padding-inline:10px}
+.desk-wall .celebrity-menu__item b {font:italic 12px Georgia}
+.desk-wall .celebrity-menu__item.is-current b {color:#933553}
+.desk-wall .celebrity-grid .card:hover {box-shadow:0 14px 24px #6e394133!important}
+.desk-wall {isolation:isolate}
+.desk-wall:has(.celebrity-grid) {overflow:clip;overflow-clip-margin:90px}
+.desk:has(#stamp-tray:not([hidden])) {margin-bottom:calc(28vh + 76px - min(18vw,195px))}
+#paletasActiveStamp {z-index:12}
+.desk:has(#stamp-tray:not([hidden])) .desk-stack {z-index:11;pointer-events:none}
+
+.desk-edge {width:min(5vw,78px);top:var(--y);left:-6%;animation:gentleFloat 6s ease-in-out infinite}
+.desk-edge:nth-child(even){right:-6%;left:auto;animation-delay:-3s}
+
+.desk .paletas-fortune-card {position:fixed;inset:50% auto auto 50%;translate:-50% -50%;width:min(90vw,380px);max-height:78vh;overflow:auto;padding:24px;gap:20px;z-index:20}
+.desk .paletas-card-toast {left:50%;top:5%;pointer-events:none}
+#stamp-tray {position:absolute;top:65%;width:min(90%,760px);left:50%;translate:-50% 0;background:#fff9f4;border:1px solid #e4c3b8;box-shadow:0 10px 30px #58353133;padding:14px;z-index:10;border-radius:12px}
+.tray-head {display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.tray-head strong {margin-right:auto}
+#stamp-tray button {color:#89364b;background:none;border:0;cursor:pointer}
+.tray-items {display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:4px;max-height:28vh;overflow:auto}
+.tray-items button {position:relative;aspect-ratio:1;border-radius:6px}
+#stamp-tray button:is(:hover,[aria-pressed=true]) {background:#f8dbe2}
+.tray-items svg {width:100%;height:100%}
+@keyframes deskWiggle {0%,100%{rotate:0deg}35%{rotate:-6deg}70%{rotate:5deg}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .desk-stack:hover,.desk-music:hover {translate:0 -6px}
+  .desk-tools button:hover img {animation:deskWiggle .55s ease}
+}
+@media(max-width:900px){
+  .desk-tools {width:80%}
+  .desk-stack {top:17%}
+  .desk-music {top:20%}
+  .desk-note {top:17%}
+}
+@media(max-width:768px){
+  .desk-edge {display:none}
+  .desk-surface {min-height:425px}
+  .desk-note {width:46%;top:13%;padding:26px 0}
+  .desk-note em {font-size:9vw}
+  .desk-note h1 {font-size:4vw}
+  .desk-music {left:2%;top:20%}
+  .desk-stack {width:21%;right:5%;top:16%}
+  .desk-tools {width:92%;top:58%}
+  .desk-tools span {padding:4px;font-size:14px}
+  .desk-tools img {height:76px}
+  .desk-wall .celebrity-grid {gap:35px 20px}
+  .desk-index h2 {font-size:23px}
+  .desk-index i {display:none}
+}
+@media(max-width:540px){
+  .desk-surface {min-height:398px}
+  .desk-note {width:60%;top:9%;left:45%;padding:24px 0}
+  .desk-note em {font-size:14vw}
+  .desk-note h1 {font-size:5vw}
+  .desk-music {top:33%;width:27%;left:4%}
+  .desk-stack {width:27%;top:28%;right:6%}
+  .desk-tools {top:63%;width:97%}
+  .desk-tools span {font-size:clamp(11px,3.3vw,15px);padding:4px 2px}
+  .desk-tools b {font-size:11px}
+  .desk-tools img {height:63px}
+  .desk-index .paletas-search-pill {max-width:60%}
+  .desk-wall .celebrity-menu__list {gap:1px}
+  .desk-wall .celebrity-menu__item {font-size:12px;padding:4px}
+  #stamp-tray {top:max(65%,calc(28% + 35vw))}
+  .tray-items {grid-template-columns:repeat(5,1fr)}
+}
+
+.desk:has(#stamp-tray:not([hidden])) .desk-tools {visibility:hidden}
+.desk-wall .celebrity-shelf:not(:has(.card:not([style*="display: none"]))) {display:none}
+#desk-empty {text-align:center;color:#8c445a;padding:2rem}
+@media(max-width:540px){
+  .desk-stack {width:min(27%,113px)}
+  .desk-music {width:min(27%,116px)}
+  .desk-tools {top:65%}
+  .desk-index .paletas-search-pill input {width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .desk-wall .celebrity-grid .card:hover {transform:none}
+}

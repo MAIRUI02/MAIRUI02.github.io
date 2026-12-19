@@ -1,0 +1,929 @@
+[
+  {
+    "kind": "banner",
+    "group": "celebrity",
+    "file": "celebrity_banner.png",
+    "path": "assets/banners/celebrity/celebrity_banner.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/celebrity/celebrity_banner.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_01.png",
+    "path": "assets/stickers/celebrity/pink_01.png",
+    "width": 258,
+    "height": 186,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_02.png",
+    "path": "assets/stickers/celebrity/pink_02.png",
+    "width": 187,
+    "height": 298,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_03.png",
+    "path": "assets/stickers/celebrity/pink_03.png",
+    "width": 200,
+    "height": 312,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_04.png",
+    "path": "assets/stickers/celebrity/pink_04.png",
+    "width": 183,
+    "height": 312,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_05.png",
+    "path": "assets/stickers/celebrity/pink_05.png",
+    "width": 145,
+    "height": 199,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_06.png",
+    "path": "assets/stickers/celebrity/pink_06.png",
+    "width": 203,
+    "height": 223,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_07.png",
+    "path": "assets/stickers/celebrity/pink_07.png",
+    "width": 196,
+    "height": 213,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_08.png",
+    "path": "assets/stickers/celebrity/pink_08.png",
+    "width": 275,
+    "height": 121,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_09.png",
+    "path": "assets/stickers/celebrity/pink_09.png",
+    "width": 160,
+    "height": 207,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "pink_10.png",
+    "path": "assets/stickers/celebrity/pink_10.png",
+    "width": 135,
+    "height": 122,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet1.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_01.png",
+    "path": "assets/stickers/celebrity/ballet_01.png",
+    "width": 312,
+    "height": 273,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_02.png",
+    "path": "assets/stickers/celebrity/ballet_02.png",
+    "width": 270,
+    "height": 253,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_03.png",
+    "path": "assets/stickers/celebrity/ballet_03.png",
+    "width": 234,
+    "height": 278,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_04.png",
+    "path": "assets/stickers/celebrity/ballet_04.png",
+    "width": 198,
+    "height": 197,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_05.png",
+    "path": "assets/stickers/celebrity/ballet_05.png",
+    "width": 284,
+    "height": 288,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_06.png",
+    "path": "assets/stickers/celebrity/ballet_06.png",
+    "width": 226,
+    "height": 214,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_07.png",
+    "path": "assets/stickers/celebrity/ballet_07.png",
+    "width": 285,
+    "height": 264,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_08.png",
+    "path": "assets/stickers/celebrity/ballet_08.png",
+    "width": 169,
+    "height": 180,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_09.png",
+    "path": "assets/stickers/celebrity/ballet_09.png",
+    "width": 270,
+    "height": 189,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_10.png",
+    "path": "assets/stickers/celebrity/ballet_10.png",
+    "width": 213,
+    "height": 214,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_11.png",
+    "path": "assets/stickers/celebrity/ballet_11.png",
+    "width": 263,
+    "height": 248,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "ballet_12.png",
+    "path": "assets/stickers/celebrity/ballet_12.png",
+    "width": 225,
+    "height": 278,
+    "source": "assets/raw/celebrity/celebrity_pink_sheet2.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_01.png",
+    "path": "assets/stickers/celebrity/journal_01.png",
+    "width": 237,
+    "height": 308,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_02.png",
+    "path": "assets/stickers/celebrity/journal_02.png",
+    "width": 186,
+    "height": 222,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_03.png",
+    "path": "assets/stickers/celebrity/journal_03.png",
+    "width": 221,
+    "height": 228,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_04.png",
+    "path": "assets/stickers/celebrity/journal_04.png",
+    "width": 236,
+    "height": 288,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_05.png",
+    "path": "assets/stickers/celebrity/journal_05.png",
+    "width": 252,
+    "height": 289,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_06.png",
+    "path": "assets/stickers/celebrity/journal_06.png",
+    "width": 230,
+    "height": 175,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_07.png",
+    "path": "assets/stickers/celebrity/journal_07.png",
+    "width": 215,
+    "height": 216,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_08.png",
+    "path": "assets/stickers/celebrity/journal_08.png",
+    "width": 201,
+    "height": 302,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_09.png",
+    "path": "assets/stickers/celebrity/journal_09.png",
+    "width": 160,
+    "height": 163,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_10.png",
+    "path": "assets/stickers/celebrity/journal_10.png",
+    "width": 219,
+    "height": 251,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_11.png",
+    "path": "assets/stickers/celebrity/journal_11.png",
+    "width": 178,
+    "height": 162,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_12.png",
+    "path": "assets/stickers/celebrity/journal_12.png",
+    "width": 213,
+    "height": 255,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_13.png",
+    "path": "assets/stickers/celebrity/journal_13.png",
+    "width": 270,
+    "height": 259,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "celebrity",
+    "file": "journal_14.png",
+    "path": "assets/stickers/celebrity/journal_14.png",
+    "width": 158,
+    "height": 141,
+    "source": "assets/raw/celebrity/well spaced, neatly arranged, sticker sheet, collection of small cute vintage-st s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "botanical_01.png",
+    "path": "assets/stickers/common/botanical_01.png",
+    "width": 214,
+    "height": 312,
+    "source": "assets/raw/common/collection of vintage botanical illustrations, isolated floral elements, multipl s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "botanical_02.png",
+    "path": "assets/stickers/common/botanical_02.png",
+    "width": 235,
+    "height": 312,
+    "source": "assets/raw/common/collection of vintage botanical illustrations, isolated floral elements, multipl s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "botanical_03.png",
+    "path": "assets/stickers/common/botanical_03.png",
+    "width": 205,
+    "height": 312,
+    "source": "assets/raw/common/collection of vintage botanical illustrations, isolated floral elements, multipl s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "botanical_04.png",
+    "path": "assets/stickers/common/botanical_04.png",
+    "width": 264,
+    "height": 200,
+    "source": "assets/raw/common/collection of vintage botanical illustrations, isolated floral elements, multipl s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "lotus_logo.png",
+    "path": "assets/stickers/common/lotus_logo.png",
+    "width": 145,
+    "height": 118,
+    "source": "assets/raw/common/collection of vintage botanical illustrations, isolated floral elements, multipl s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "botanical_06.png",
+    "path": "assets/stickers/common/botanical_06.png",
+    "width": 298,
+    "height": 210,
+    "source": "assets/raw/common/collection of vintage botanical illustrations, isolated floral elements, multipl s-259011347.png"
+  },
+  {
+    "kind": "banner",
+    "group": "common",
+    "file": "home_hero.png",
+    "path": "assets/banners/common/home_hero.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/common/home_hero.png"
+  },
+  {
+    "kind": "banner",
+    "group": "common",
+    "file": "library.png",
+    "path": "assets/banners/common/library.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/common/landscape composition, horizontal view, cozy antique personal library, sunlit re s-259011347.png"
+  },
+  {
+    "kind": "banner",
+    "group": "common",
+    "file": "salon.png",
+    "path": "assets/banners/common/salon.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/common/landscape composition, horizontal view, vintage salon writing table, handwritten s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "desk_01.png",
+    "path": "assets/stickers/common/desk_01.png",
+    "width": 312,
+    "height": 291,
+    "source": "assets/raw/common/sticker sheet, collection of small vintage stickers, catalog, multiple isolated  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "desk_02.png",
+    "path": "assets/stickers/common/desk_02.png",
+    "width": 307,
+    "height": 312,
+    "source": "assets/raw/common/sticker sheet, collection of small vintage stickers, catalog, multiple isolated  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "desk_03.png",
+    "path": "assets/stickers/common/desk_03.png",
+    "width": 277,
+    "height": 312,
+    "source": "assets/raw/common/sticker sheet, collection of small vintage stickers, catalog, multiple isolated  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "desk_04.png",
+    "path": "assets/stickers/common/desk_04.png",
+    "width": 297,
+    "height": 312,
+    "source": "assets/raw/common/sticker sheet, collection of small vintage stickers, catalog, multiple isolated  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "desk_05.png",
+    "path": "assets/stickers/common/desk_05.png",
+    "width": 312,
+    "height": 296,
+    "source": "assets/raw/common/sticker sheet, collection of small vintage stickers, catalog, multiple isolated  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "desk_06.png",
+    "path": "assets/stickers/common/desk_06.png",
+    "width": 289,
+    "height": 312,
+    "source": "assets/raw/common/sticker sheet, collection of small vintage stickers, catalog, multiple isolated  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_01.png",
+    "path": "assets/stickers/common/books_01.png",
+    "width": 312,
+    "height": 243,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_02.png",
+    "path": "assets/stickers/common/books_02.png",
+    "width": 312,
+    "height": 280,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_03.png",
+    "path": "assets/stickers/common/books_03.png",
+    "width": 293,
+    "height": 310,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_04.png",
+    "path": "assets/stickers/common/books_04.png",
+    "width": 185,
+    "height": 312,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_05.png",
+    "path": "assets/stickers/common/books_05.png",
+    "width": 94,
+    "height": 100,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_06.png",
+    "path": "assets/stickers/common/books_06.png",
+    "width": 312,
+    "height": 281,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_07.png",
+    "path": "assets/stickers/common/books_07.png",
+    "width": 301,
+    "height": 280,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "books_08.png",
+    "path": "assets/stickers/common/books_08.png",
+    "width": 138,
+    "height": 110,
+    "source": "assets/raw/common/sticker sheet, collection of vintage bookish illustrations, multiple items arran s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "stationery_01.png",
+    "path": "assets/stickers/common/stationery_01.png",
+    "width": 256,
+    "height": 312,
+    "source": "assets/raw/common/sticker sheet, collection of vintage decorative frames and stationery elements,  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "stationery_02.png",
+    "path": "assets/stickers/common/stationery_02.png",
+    "width": 312,
+    "height": 227,
+    "source": "assets/raw/common/sticker sheet, collection of vintage decorative frames and stationery elements,  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "stationery_03.png",
+    "path": "assets/stickers/common/stationery_03.png",
+    "width": 217,
+    "height": 312,
+    "source": "assets/raw/common/sticker sheet, collection of vintage decorative frames and stationery elements,  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "stationery_04.png",
+    "path": "assets/stickers/common/stationery_04.png",
+    "width": 247,
+    "height": 294,
+    "source": "assets/raw/common/sticker sheet, collection of vintage decorative frames and stationery elements,  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "stationery_05.png",
+    "path": "assets/stickers/common/stationery_05.png",
+    "width": 312,
+    "height": 288,
+    "source": "assets/raw/common/sticker sheet, collection of vintage decorative frames and stationery elements,  s-259011347.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "common",
+    "file": "stationery_06.png",
+    "path": "assets/stickers/common/stationery_06.png",
+    "width": 312,
+    "height": 261,
+    "source": "assets/raw/common/sticker sheet, collection of vintage decorative frames and stationery elements,  s-259011347.png"
+  },
+  {
+    "kind": "banner",
+    "group": "common",
+    "file": "writing_desk.png",
+    "path": "assets/banners/common/writing_desk.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/common/still life, antique wooden desk, stack of classic leatherbound books, open illus s-259011347.png"
+  },
+  {
+    "kind": "banner",
+    "group": "common",
+    "file": "reading_nook.png",
+    "path": "assets/banners/common/reading_nook.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/common/still life, cozy indoor reading nook, stacked vintage books, an open botanical b s-259011347.png"
+  },
+  {
+    "kind": "banner",
+    "group": "common",
+    "file": "pond.png",
+    "path": "assets/banners/common/pond.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/common/stone fountain with water lilies and ripples, tranquil botanical garden, weeping s-259011347.png"
+  },
+  {
+    "kind": "banner",
+    "group": "hogwarts",
+    "file": "hogwarts_banner.png",
+    "path": "assets/banners/hogwarts/hogwarts_banner.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/hogwarts/hogwarts_banner.png"
+  },
+  {
+    "kind": "crest",
+    "group": "hogwarts",
+    "file": "gryffindor.png",
+    "path": "assets/crests/gryffindor.png",
+    "width": 996,
+    "height": 996,
+    "source": "assets/raw/hogwarts/hogwarts_crests_sheet.png"
+  },
+  {
+    "kind": "crest",
+    "group": "hogwarts",
+    "file": "hufflepuff.png",
+    "path": "assets/crests/hufflepuff.png",
+    "width": 996,
+    "height": 996,
+    "source": "assets/raw/hogwarts/hogwarts_crests_sheet.png"
+  },
+  {
+    "kind": "crest",
+    "group": "hogwarts",
+    "file": "ravenclaw.png",
+    "path": "assets/crests/ravenclaw.png",
+    "width": 996,
+    "height": 996,
+    "source": "assets/raw/hogwarts/hogwarts_crests_sheet.png"
+  },
+  {
+    "kind": "crest",
+    "group": "hogwarts",
+    "file": "slytherin.png",
+    "path": "assets/crests/slytherin.png",
+    "width": 996,
+    "height": 996,
+    "source": "assets/raw/hogwarts/hogwarts_crests_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "magic_01.png",
+    "path": "assets/stickers/hogwarts/magic_01.png",
+    "width": 298,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet (2).png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "magic_02.png",
+    "path": "assets/stickers/hogwarts/magic_02.png",
+    "width": 175,
+    "height": 269,
+    "source": "assets/raw/hogwarts/hogwarts_sheet (2).png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "magic_03.png",
+    "path": "assets/stickers/hogwarts/magic_03.png",
+    "width": 298,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet (2).png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "magic_04.png",
+    "path": "assets/stickers/hogwarts/magic_04.png",
+    "width": 291,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet (2).png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "magic_05.png",
+    "path": "assets/stickers/hogwarts/magic_05.png",
+    "width": 294,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet (2).png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "magic_06.png",
+    "path": "assets/stickers/hogwarts/magic_06.png",
+    "width": 312,
+    "height": 263,
+    "source": "assets/raw/hogwarts/hogwarts_sheet (2).png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "express_01.png",
+    "path": "assets/stickers/hogwarts/express_01.png",
+    "width": 312,
+    "height": 282,
+    "source": "assets/raw/hogwarts/hogwarts_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "express_02.png",
+    "path": "assets/stickers/hogwarts/express_02.png",
+    "width": 276,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "express_03.png",
+    "path": "assets/stickers/hogwarts/express_03.png",
+    "width": 276,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "express_04.png",
+    "path": "assets/stickers/hogwarts/express_04.png",
+    "width": 162,
+    "height": 259,
+    "source": "assets/raw/hogwarts/hogwarts_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "express_05.png",
+    "path": "assets/stickers/hogwarts/express_05.png",
+    "width": 258,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "express_06.png",
+    "path": "assets/stickers/hogwarts/express_06.png",
+    "width": 312,
+    "height": 274,
+    "source": "assets/raw/hogwarts/hogwarts_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "hogwarts",
+    "file": "express_07.png",
+    "path": "assets/stickers/hogwarts/express_07.png",
+    "width": 228,
+    "height": 312,
+    "source": "assets/raw/hogwarts/hogwarts_sheet.png"
+  },
+  {
+    "kind": "banner",
+    "group": "masterworks",
+    "file": "masterworks_banner.png",
+    "path": "assets/banners/masterworks/masterworks_banner.png",
+    "width": 1216,
+    "height": 832,
+    "source": "assets/raw/masterworks/masterworks_banner.png"
+  },
+  {
+    "kind": "frame",
+    "group": "masterworks",
+    "file": "masterworks_frame_main.png",
+    "path": "assets/frames/masterworks_frame_main.png",
+    "width": 2432,
+    "height": 1662,
+    "source": "assets/raw/masterworks/masterworks_frame_main.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "mini_frame_01.png",
+    "path": "assets/stickers/masterworks/mini_frame_01.png",
+    "width": 260,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_frames_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "mini_frame_02.png",
+    "path": "assets/stickers/masterworks/mini_frame_02.png",
+    "width": 260,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_frames_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "mini_frame_03.png",
+    "path": "assets/stickers/masterworks/mini_frame_03.png",
+    "width": 261,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_frames_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "mini_frame_04.png",
+    "path": "assets/stickers/masterworks/mini_frame_04.png",
+    "width": 236,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_frames_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "mini_frame_05.png",
+    "path": "assets/stickers/masterworks/mini_frame_05.png",
+    "width": 207,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_frames_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "mini_frame_06.png",
+    "path": "assets/stickers/masterworks/mini_frame_06.png",
+    "width": 295,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_frames_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_01.png",
+    "path": "assets/stickers/masterworks/gallery_01.png",
+    "width": 287,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_02.png",
+    "path": "assets/stickers/masterworks/gallery_02.png",
+    "width": 196,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_03.png",
+    "path": "assets/stickers/masterworks/gallery_03.png",
+    "width": 166,
+    "height": 260,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_04.png",
+    "path": "assets/stickers/masterworks/gallery_04.png",
+    "width": 237,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_05.png",
+    "path": "assets/stickers/masterworks/gallery_05.png",
+    "width": 159,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_06.png",
+    "path": "assets/stickers/masterworks/gallery_06.png",
+    "width": 235,
+    "height": 312,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_07.png",
+    "path": "assets/stickers/masterworks/gallery_07.png",
+    "width": 158,
+    "height": 163,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  },
+  {
+    "kind": "sticker",
+    "group": "masterworks",
+    "file": "gallery_08.png",
+    "path": "assets/stickers/masterworks/gallery_08.png",
+    "width": 228,
+    "height": 231,
+    "source": "assets/raw/masterworks/masterworks_props_sheet.png"
+  }
+]

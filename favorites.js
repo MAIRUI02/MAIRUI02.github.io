@@ -1,5 +1,5 @@
 /**
- * VISITOR'S FAVORITES & KEEPSAKE MANAGER (访客心选清单系统)
+ * VISITOR'S FAVORITES & KEEPSAKE MANAGER (访客我的书签系统)
  * Pure Client-side LocalStorage Persistence + Slide Drawer + Standalone Page
  * 《閲読器作品記録》
  */
@@ -68,7 +68,7 @@
     if (map[id]) {
       delete map[id];
       nowFavorited = false;
-      showToast('已从心选清单中移除');
+      showToast('已从我的书签中移除');
     } else {
       const meta = findWorkMeta(id) || {};
       map[id] = {
@@ -82,7 +82,7 @@
         addedAt: Date.now()
       };
       nowFavorited = true;
-      showToast('已加入心选清单');
+      showToast('已加入我的书签');
     }
 
     saveFavoritesMap(map);
@@ -93,7 +93,7 @@
   function clearAllFavorites() {
     if (confirm('确定要清空这台设备上的所有收藏记录吗？此操作无法撤销。')) {
       saveFavoritesMap({});
-      showToast('已清空全部心选收藏');
+      showToast('已清空全部书签');
       updateAllUI();
     }
   }
@@ -166,7 +166,7 @@
       btn.className = 'archive-fav-btn';
       btn.dataset.workId = workId;
       btn.setAttribute('aria-label', '收藏此作品');
-      btn.setAttribute('title', '加入心选收藏');
+      btn.setAttribute('title', '加入书签');
       btn.innerHTML = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -176,7 +176,7 @@
       if (isFavorited(workId)) {
         btn.classList.add('is-favorited');
         btn.setAttribute('aria-pressed', 'true');
-        btn.setAttribute('title', '已在心选中，点击取消');
+        btn.setAttribute('title', '已有书签，点击取消');
       } else {
         btn.setAttribute('aria-pressed', 'false');
       }
@@ -191,12 +191,12 @@
         const platform = eyebrow.split('·')[0]?.trim() || '';
         const status = eyebrow.split('·')[1]?.trim() || '';
         const rating = card.querySelector('.stars')?.textContent?.trim() || '';
-        const tags = Array.from(card.querySelectorAll('.chips span')).map(s => s.textContent.trim());
+        const tags = Array.from(card.querySelectorAll('.chips span, .chips a')).map(s => s.textContent.trim());
 
         const active = toggleFavorite(workId, { name, platform, status, rating, tags });
         btn.classList.toggle('is-favorited', active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.setAttribute('title', active ? '已在心选中，点击取消' : '加入心选收藏');
+        btn.setAttribute('title', active ? '已有书签，点击取消' : '加入书签');
       });
 
       card.appendChild(btn);
@@ -220,7 +220,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            <span>${fav ? '已在心选清单' : '加入心选'}</span>
+            <span>${fav ? '已加书签' : '加入书签'}</span>
           `;
         };
         syncDetailBtn();
@@ -244,7 +244,7 @@
       const fav = isFavorited(id);
       btn.classList.toggle('is-favorited', fav);
       btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
-      btn.setAttribute('title', fav ? '已在心选中，点击取消' : '加入心选收藏');
+      btn.setAttribute('title', fav ? '已有书签，点击取消' : '加入书签');
     });
     const detailBtn = document.querySelector('.detail-fav-action');
     if (detailBtn) {
@@ -252,7 +252,7 @@
       const fav = isFavorited(id);
       detailBtn.classList.toggle('is-favorited', fav);
       const span = detailBtn.querySelector('span');
-      if (span) span.textContent = fav ? '已在心选清单 ♥' : '收藏此作品 ♡';
+      if (span) span.textContent = fav ? '已加书签 ♥' : '收藏此作品 ♡';
     }
   }
 
@@ -277,7 +277,7 @@
         <div class="fav-drawer__title-wrap">
           <p class="fav-drawer__kicker">VISITOR'S PRIVATE KEEPSAKE</p>
           <h2 class="fav-drawer__title">
-            <span>我的心选清单</span>
+            <span>我的我的书签</span>
             <span class="fav-drawer__pill" id="fav-drawer-pill">0</span>
           </h2>
         </div>
@@ -289,7 +289,7 @@
       <div class="fav-drawer__body" id="fav-drawer-body"></div>
       <div class="fav-drawer__footer">
         <div class="fav-drawer__btn-row">
-          <a href="${root}favorites.html" class="fav-drawer__full-btn">查看完整心选清单页 ↗</a>
+          <a href="${root}favorites.html" class="fav-drawer__full-btn">查看完整我的书签页 ↗</a>
         </div>
         <div class="fav-drawer__btn-row">
           <button type="button" class="fav-drawer__copy-btn" id="fav-drawer-poster" style="background:#fff2f5;color:#c8426a;border-color:#f19db7;font-weight:700;">生成手账海报</button>

@@ -1,0 +1,144 @@
+/* Work detail pages (works/work-*.html) — cream reading-room skin.
+   Loaded only by the work detail pages, so no other page is affected.
+   Overrides the old retro.css look (black "閲読器 OS" strip + blue-green top band). */
+
+:root {
+  --line: #e8dfd5;
+}
+
+/* 1. Drop the old black "閲読器 OS" strip and the blue-green top band. */
+body:before {
+  content: none !important;
+  display: none !important;
+}
+
+body {
+  background: #f7f1e5;
+  color: #4a3b32;
+}
+
+/* Cream-white top bar, matching the index.html reading-room navigation. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: #fffef9ed;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #e8dfd5 !important;
+  padding: 16px max(5vw,28px);
+  color: #4a3b32;
+  font: 16px/1.5 "Noto Serif SC","Songti SC","SimSun",serif;
+}
+
+.top a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.top a:hover {
+  color: #8d5262;
+}
+
+.top .logo {
+  font: 700 20px/1.5 "Noto Serif SC","Songti SC","SimSun",serif;
+  letter-spacing: .06em;
+}
+
+/* 2. Cream card: no heavy black border, soft warm shadow, hairline dashed inner frame. */
+.detail {
+  position: relative;
+  background: #FFFBF5;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(74,59,50,.10), 0 3px 10px rgba(74,59,50,.06);
+  color: #4a3b32;
+}
+
+.detail::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed #e8dfd5;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* 3. Parameter table: hairline light-brown dashed rules, warm dark-brown text. */
+.facts {
+  border-top: 1px dashed #e8dfd5;
+}
+
+.facts dt,
+.facts dd {
+  border-bottom: 1px dashed #e8dfd5;
+  color: #4a3b32;
+}
+
+/* 1. Cream-white framed cover, image cropped to fill the frame. */
+.detail .work-head .cover.verified {
+  border: 0;
+  border-radius: 12px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(80,60,40,.08);
+}
+
+.detail .work-head .cover.verified img {
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* 2. Reminder words (⚠️ / 🈲nzd …) rendered as a soft bean-paste pink pill. */
+.work-flag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  color: #8a5f63;
+  background: #f7e7e4;
+  border: 1px solid #ecd2d0;
+  border-radius: 999px;
+  font: 12px/1.6 "Noto Serif SC","Songti SC","SimSun",serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 3. Soft warm-brown previous / next links at the foot of the page. */
+.work-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 730px;
+  margin: 48px auto 8px;
+  padding-top: 24px;
+  border-top: 1px dashed #e8dfd5;
+}
+
+.work-nav__link {
+  padding: 8px 16px;
+  color: #7a5a3a;
+  background: #fffaf3;
+  border: 1px solid #e4d3c2;
+  border-radius: 999px;
+  font: 15px/1.6 "Noto Serif SC","Songti SC","SimSun",serif;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.work-nav__link:hover {
+  color: #5c4028;
+  background: #f6e7d8;
+  border-color: #d9b877;
+}
+
+.work-nav__spacer { flex: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-nav__link { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .work-nav { margin-top: 36px; }
+  .work-nav__link { font-size: 14px; padding: 7px 13px; }
+}

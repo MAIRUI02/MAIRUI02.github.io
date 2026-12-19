@@ -3,3 +3,87 @@
 .masterpiece-gallery > * { position:relative; z-index:1; max-width:1180px; margin-left:auto; margin-right:auto; }.masterpiece-gallery .section-heading { max-width:700px; margin-bottom:52px; text-align:center; }.masterpiece-gallery .kicker { color:#e8bf74; }.masterpiece-gallery .section-heading h2 { color:#fff0cc; font-family:"Noto Serif SC",serif; font-size:clamp(30px,4.3vw,54px); line-height:1.35; text-shadow:0 3px 0 #21140f; }.masterpiece-gallery .section-heading p { color:#d6bea0; }
 .masterpiece-gallery .featured { gap:38px; align-items:start; }.masterpiece-gallery .card { position:relative; overflow:visible; border:11px solid #b87a27!important; border-image:linear-gradient(135deg,#6f3e11,#ffdb78 22%,#92520c 46%,#f8cf62 70%,#64360f) 1!important; background:#201714!important; box-shadow:0 0 0 4px #4d2b11,0 0 0 7px #e2b75b,0 12px 20px #000a!important; transform:none!important; }.masterpiece-gallery .card::before { position:absolute; z-index:3; top:-24px; left:50%; width:70%; height:34px; transform:translateX(-50%); background:radial-gradient(ellipse,#fff6cd 0,rgba(255,221,138,.5) 24%,transparent 68%); content:""; filter:blur(4px); pointer-events:none; }.masterpiece-gallery .card:hover { transform:translateY(-7px) scale(1.015)!important; box-shadow:0 0 0 4px #59320e,0 0 0 7px #ffe08b,0 19px 28px #000c!important; }.masterpiece-gallery .cover { border-bottom:5px solid #8d5718; box-shadow:inset 0 0 0 3px #f4d281; }.masterpiece-gallery .card-body { padding:15px 16px 19px!important; background:linear-gradient(135deg,#241914,#322016); color:#f6e7c6; }.masterpiece-gallery .card h3 { color:#fff1cc; }.masterpiece-gallery .eyebrow,.masterpiece-gallery .stars { color:#e1b766; }.masterpiece-gallery .chips span { background:#4a3323!important; border-color:#8d6a43!important; color:#f5deb4; }.masterpiece-gallery::after { position:absolute; z-index:2; right:7%; bottom:0; left:7%; height:34px; border-top:8px solid #6c4024; background:repeating-linear-gradient(90deg,#3a2117 0 50px,#2c1a14 51px 60px); box-shadow:0 -5px 16px #0009; content:""; }
 @media(max-width:760px){.masterpiece-gallery{padding:52px 18px 83px!important}.masterpiece-gallery .featured{gap:24px}.masterpiece-gallery .card{border-width:8px!important}.masterpiece-gallery .section-heading{margin-bottom:38px}}
+
+/* ---- 项 4：美术馆射灯光影（金画框上方暖金色光晕，悬停略提亮） ---- */
+body[data-garden=masterworks] #masterworks .gilt::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:50%;
+  top:-12%;
+  width:100%;
+  height:56%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,229,162,.34),rgba(255,214,130,.11) 46%,transparent 72%);
+  filter:blur(10px);
+  opacity:.85;
+  transition:opacity .4s ease,filter .4s ease;
+  pointer-events:none;
+}
+@media(hover:hover){
+  body[data-garden=masterworks] #masterworks .card-link:hover .gilt::before {opacity:1;filter:blur(7px)}
+}
+
+/* ---- 修复：标签悬停/聚焦的文字对比度（琥珀棕半透明底 + 奶油白字 + 金色细边框） ---- */
+body[data-garden=masterworks] #masterworks .card .chips span:is(:hover,:focus-visible) {
+  background:rgba(212,175,110,.22)!important;
+  border-color:#d9b877!important;
+  color:#fff8ec!important;
+  outline-color:#e6c986;
+  text-shadow:0 1px 1px #00000059;
+}
+
+/* ---- 项 6：私藏仪式感小字 ---- */
+body[data-garden=masterworks] #masterworks .gn-keepsake {
+  display:block;
+  margin:-2px 0 12px;
+  color:#c8a765;
+  font:12px/1.6 var(--g-type);
+  letter-spacing:.28em;
+}
+body[data-garden=masterworks] #masterworks .gn-keepsake::before {content:"❦ ";letter-spacing:0}
+
+/* ---- 项 5：右侧快捷观展圆点导航 ---- */
+.gallery-dots {
+  position:fixed;
+  z-index:400;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  pointer-events:none;
+}
+.gallery-dots__dot {
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:2px;
+  border:0;
+  background:none;
+  color:#d2ad6c;
+  font:11px Georgia,serif;
+  letter-spacing:.08em;
+  cursor:pointer;
+  opacity:.5;
+  transition:opacity .25s ease,color .25s ease;
+}
+.gallery-dots__dot::after {
+  content:"";
+  width:7px;
+  height:7px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  transition:background .25s ease,transform .25s ease;
+}
+.gallery-dots__dot:hover {opacity:1}
+.gallery-dots__dot.is-current {opacity:1;color:#ffe6ad}
+.gallery-dots__dot.is-current::after {background:currentColor;transform:scale(1.3)}
+
+@media(max-width:768px){.gallery-dots{display:none}}
+@media (prefers-reduced-motion:reduce) {
+  .gallery-dots__dot,.gallery-dots__dot::after,
+  body[data-garden=masterworks] #masterworks .gilt::before {transition:none}
+}

@@ -1,0 +1,484 @@
+:root {
+  --paper:#fffefa; --white:#fff; --ink:#203f29; --line:#cdd8c3;
+  --green:#e6eddd; --muted:#586950;
+  --garden:url("assets/reading-room/conservatory.png");
+}
+.reading-home main {width:94%;max-width:1380px;margin:auto}
+.room-header {padding:10px max(3%, (100% - 1380px)/2);justify-content:space-between;background:white;font:17px var(--serif)}
+.room-brand {font-weight:bold;font-size:clamp(20px,2.1vw,32px);letter-spacing:.1em;gap:6px}
+.room-header nav {margin:0;font:inherit;gap:clamp(20px,4vw,70px)}
+.room-header nav button {font:inherit}
+.garden-saved {padding:7px 14px;border:1px solid;border-radius:8px;font-size:.9em}
+.room-header a:hover,.room-heading a:hover,.garden-draw:hover {color:var(--berry)}
+/* The small die remains in the existing illustration sheet. */
+.garden-lily {width:2.7em;aspect-ratio:94/56;background:var(--garden) 2.15% .62%/1634.04% auto no-repeat}
+.garden {display:grid;grid-template-columns:55% 45%;align-items:center;background:#fffef9;margin-inline:-3.19%}
+.garden-art {display:block;width:100%;height:auto;aspect-ratio:1216/832;object-fit:cover;object-position:center bottom;
+  --fade-x:linear-gradient(to right,#000 82%,transparent);
+  --fade-y:linear-gradient(to bottom,#000 88%,transparent);
+  -webkit-mask-image:var(--fade-x),var(--fade-y);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--fade-x),var(--fade-y);
+  mask-composite:intersect;
+}
+.garden-intro {text-align:center;padding:20px 8% 20px 3%;font:clamp(16px,1.55vw,24px)/1.5 var(--serif)}
+.garden-intro>span {font: .78em Georgia,serif;letter-spacing:.36em}
+.garden-intro h1 {font:bold clamp(42px,5.9vw,90px)/1.25 var(--serif);letter-spacing:.07em;margin:.1em 0}
+.garden-intro p {margin:.4em 0 1.3em;letter-spacing:.17em}
+#garden-search {display:flex;border:1px solid #547450;border-radius:4px;overflow:hidden;font-size:.9em}
+#garden-search input {min-width:0;flex:1;padding:.65em 1em;border:none;font:inherit}
+#garden-search button {background:#244b2d;color:white;padding:0 1.45em;border:none;font:inherit}
+#garden-search button:hover {background:#40623d}
+.garden-draw {display:inline-flex;align-items:center;gap:.45em;margin-top:1em;font:inherit;border:none;background:transparent;text-underline-offset:.45em;text-decoration:underline;text-decoration-thickness:1px}
+.garden-draw i {width:2.85em;aspect-ratio:68/60;background:var(--garden) 71.32% 47%/2258.82% auto no-repeat}
+.latest {margin-top:18px}
+.latest .room-heading {display:flex;flex-direction:row;align-items:center;gap:1em;margin-bottom:22px}
+.latest .room-heading:after {content:'';height:1px;background:#95ad8e;flex:1}
+.latest .room-heading a {order:1;font:16px var(--serif)}
+.latest em {font:italic clamp(15px,1.5vw,22px) Georgia,serif;letter-spacing:.05em}
+.latest h2,#rooms h2,.finder h2 {font:bold clamp(24px,2.6vw,40px)/1.3 var(--serif);letter-spacing:.08em}
+.latest h2 {margin:0}
+#room-updates {gap:1.7%;border:none}
+#room-updates a {overflow:hidden;border-radius:5px;box-shadow:1px 7px 11px #382c182b;background:var(--green)}
+#room-updates img {display:block;width:auto;max-width:none;height:100%;object-fit:contain}
+#room-updates a:hover {outline:2px solid #839c72;outline-offset:4px}
+#rooms {margin-top:48px}
+#rooms .room-ticket {min-height:136px;padding:22px;background:#e6ecda}
+#rooms .room-ticket.pink {background:#eeeaf3;border-color:#d4ccde}
+#rooms h3 {margin:0 0 6px}
+#topics {display:flex;align-items:center;gap:18px;margin-top:16px}
+#topics h2,#topics button {margin:0;font:14px var(--serif)}
+#topics button {border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.finder {margin-top:22px}
+.filters select,.filters .room-tag {font-size:13px}
+.room-searchbar .room-icon {display:none}
+.room-searchbar input {font-size:16px}
+@media(max-width:900px){
+  .room-header nav {font-size:14px;gap:14px}
+  .garden-intro {padding:14px 5% 14px 0}
+  .garden-intro p {margin:.3em 0 .8em}
+  .garden-draw {margin-top:.6em}
+}
+@media(max-width:760px){
+  .reading-home main {width:91%}
+  .room-header {padding:9px 4% 3px;gap:6px}
+  .room-header nav {gap:6px;font-size:13px}
+  .garden {margin-inline:-4.94%;grid-template-columns:1fr}
+  .garden-art {width:min(100%,420px);margin:auto}
+  .garden-intro {padding:6px 5% 14px}
+  .garden-intro h1 {font-size:36px}
+  .garden-intro>span {font-size:11px}
+  .garden-intro p {font-size:14px}
+  #garden-search input {font-size:16px;padding:10px}
+  #garden-search button {padding-inline:1em}
+  .latest em {display:none}
+  .latest .room-heading {margin-bottom:14px}
+  .latest .room-heading a {font-size:14px}
+  #room-updates {gap:10px}
+  #rooms {margin-top:30px}
+  #rooms .room-ticket {min-height:104px;padding:16px;gap:14px}
+  #rooms h3 {font-size:21px}
+  .room-columns {gap:12px}
+  .room-tags {gap:5px}
+  .filters .room-tag,.filters select {padding:7px;font-size:12px}
+  .room-searchbar {padding-left:8px;gap:4px}
+  .room-searchbar .room-btn {padding-inline:10px}
+}
+
+/* Recent covers: keep the static shelf scrollable until React takes over. */
+#room-updates {display:block}
+#room-updates:has(> a) {display:flex;overflow-x:auto;padding-block:12px}
+#room-updates > a {flex:none;height:clamp(138px,18vw,236px)}
+#room-updates .logoloop__item {display:flex}
+#room-updates .logoloop__content {display:flex;overflow:visible;box-shadow:none;background:none;aspect-ratio:auto;opacity:1}
+#room-updates .logoloop__content:hover {outline:none}
+#room-updates .logoloop__item img {
+  width:auto;
+  height:var(--logoloop-logoHeight);
+  border-radius:5px;
+  box-shadow:1px 6px 10px #382c182b;
+}
+
+.latest .room-heading {margin-bottom:0}
+.latest .room-heading:after {order:1}
+#garden-all {order:2}
+@media(max-width:760px){
+
+  .latest .room-heading {gap:6px}
+}
+
+
+/* Natural cover sizes with a CSS viewport for known app screenshots. */
+#catalog .cover {position:relative;overflow:hidden;border-radius:6px;background:var(--green)}
+#catalog .cover img {object-fit:contain;object-position:center!important;transform:none!important}
+#catalog:not(.room-list) .cover {width:100%;height:auto;aspect-ratio:auto;box-shadow:0 4px 10px #40331f17}
+#catalog:not(.room-list) .cover:not(:has(img)) {aspect-ratio:16/9;padding:12px}
+#catalog:not(.room-list) .cover img {height:auto;display:block}
+#catalog .cover.phone-banner, #room-updates .phone-banner {
+  aspect-ratio:var(--banner-ratio);
+  display:block;
+  position:relative;
+  overflow:hidden;
+}
+#catalog .cover.phone-banner {width:100%;height:auto;align-self:start;aspect-ratio:var(--banner-ratio)}
+#catalog:not(.room-list) .cover.phone-banner {aspect-ratio:var(--banner-ratio)}
+#room-updates .logoloop__item .phone-banner {
+  height:var(--logoloop-logoHeight);
+  border-radius:5px;
+  box-shadow:1px 6px 10px #382c182b;
+  transition:transform .3s ease;
+}
+#room-updates .phone-banner img, #catalog .cover.phone-banner img {
+  position:absolute;
+  top:var(--banner-offset);
+  left:0;
+  width:100%;
+  height:auto;
+  border-radius:0;
+  transform:none!important;
+  box-shadow:none;
+}
+#catalog {--columns:3;--gap:32px}
+#catalog:not(.room-list) {
+  display:grid;
+  grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+  align-items:start;
+  gap:44px var(--gap);
+}
+#catalog:not(.room-list) .card-link {display:flow-root}
+#catalog:not(.room-list) .card-body {padding-right:28px}
+#catalog:not(.room-list) .card h3 {margin-right:0}
+#catalog:not(.room-list) .card .archive-fav-btn {top:auto!important;bottom:0!important}
+@media (max-width:980px) {#catalog {--columns:3;--gap:20px}}
+@media (max-width:760px) {
+  #catalog {--columns:2;--gap:16px}
+  #catalog:not(.room-list) {row-gap:26px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #catalog:not(.room-list) .card {transition:transform .2s ease}
+  #catalog:not(.room-list) .card:hover {transform:translateY(-4px)}
+}
+
+/* Frosted sage tags, scoped to work cards. */
+#catalog .card > .chips {
+  gap:9px 10px;
+  align-items:center;
+  min-width:0;
+}
+#catalog:not(.room-list) .card > .chips {padding-right:34px}
+#catalog .chips :is(a,span) {
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  min-height:32px;
+  padding:5px 12px;
+  font-size:14px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  color:#254831;
+}
+#catalog .chips :is(a,span),
+.reading-home .archive-fav-toast {
+  background:
+    linear-gradient(180deg, #ffffff80, #ffffff2b 40%, #ffffff21 74%, #ffffff80),
+    linear-gradient(145deg,rgba(244,250,237,.83),rgba(192,213,181,.48));
+  -webkit-backdrop-filter:blur(12px) saturate(135%);
+  backdrop-filter:blur(12px) saturate(135%);
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:8px;
+  box-shadow:inset 0 1px 1px #fff, inset 1px 0 2px #ffffff99,
+    0 0 0 1px #2357360c, 2px 4px 9px #204d3826;
+}
+.reading-home .archive-fav-toast {
+  color:#254831;
+  font-size:14px;
+  padding:11px 20px;
+  width:max-content;
+  max-width:calc(100vw - 40px);
+  background-color:rgba(255,254,249,.56);
+}
+#catalog .chips a:is(:hover,:focus-visible) {
+  color:#183d27;
+  background-color:#c7dfbd;
+  border-color:white;
+  text-decoration:none;
+}
+@media(max-width:760px) {
+  #catalog .card > .chips {gap:8px}
+  #catalog .chips :is(a,span) {font-size:13px;padding:5px 9px}
+  #catalog:not(.room-list) .card > .chips {padding-right:29px}
+}
+
+/* Caption motion inspired by hexagoncircle's Card Hover Interactions. */
+#room-updates .recent-card {
+  position:relative;
+  display:block;
+  overflow:hidden;
+  border-radius:6px;
+  box-shadow:1px 6px 10px #382c182b;
+  isolation:isolate;
+}
+#room-updates .recent-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 0%,rgba(10,29,22,.13) 38%,rgba(9,26,20,.9) 100%);
+  transform-origin:bottom;
+  transform:scaleY(.57);
+  transition:transform .48s ease;
+}
+#room-updates .recent-caption {
+  position:absolute;
+  inset:auto 0 0;
+  z-index:1;
+  padding:0 5% clamp(12px,1.3vw,20px);
+  color:white;
+  font:14px/1.5 "Microsoft YaHei",sans-serif;
+  text-shadow:0 1px 4px #091d17a8;
+  pointer-events:none;
+}
+#room-updates .recent-caption strong {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font:600 clamp(16px,1.45vw,21px)/1.45 var(--serif);
+}
+#room-updates .recent-reveal {
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transform:translateY(9px);
+  transition:grid-template-rows .38s ease,opacity .22s,transform .38s ease;
+}
+#room-updates .recent-reveal > span {
+  min-height:0;
+  overflow:hidden;
+  line-height:1.65;
+  color:#f4f8e9;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+#room-updates a:is(:hover,:focus-visible) .recent-reveal {
+  grid-template-rows:1fr;
+  opacity:1;
+  transform:none;
+}
+#room-updates a:is(:hover,:focus-visible) .recent-card::after {transform:scaleY(1.16)}
+#room-updates a:is(:hover,:focus-visible) .recent-card > :is(img,.phone-banner) {transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce) {
+  #room-updates .recent-reveal,
+  #room-updates .recent-card::after,
+  #room-updates .recent-card > .phone-banner {transition:none}
+  #room-updates a:is(:hover,:focus-visible) .recent-card > :is(img,.phone-banner) {transform:none}
+}
+
+/* ---- 最近更新：极小的纸胶带 NEW 角标（半透明 + 暖色投影） ---- */
+#room-updates .recent-card.is-new::before {
+  content:"NEW";
+  position:absolute;
+  top:8px;
+  left:-26px;
+  z-index:2;
+  padding:3px 30px;
+  transform:rotate(-32deg);
+  background:rgba(233,176,190,.66);
+  color:#5c4340;
+  font:700 10px/1.2 Georgia,"Microsoft YaHei",sans-serif;
+  letter-spacing:.18em;
+  text-indent:.18em;
+  box-shadow:0 2px 6px rgba(120,80,84,.28);
+  pointer-events:none;
+}
+
+/* ---- 搜索无结果：治愈占位 ---- */
+#room-empty {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  margin:34px auto 12px;
+  padding:26px 20px;
+  max-width:520px;
+  border:1px dashed #cbbfae;
+  border-radius:14px;
+  background:rgba(255,253,246,.72);
+  color:#586950;
+  font:16px/1.7 var(--serif);
+  letter-spacing:.04em;
+  text-align:center;
+}
+#room-empty[hidden] {display:none}
+#room-empty .room-empty-sticker {
+  width:72px;
+  height:72px;
+  object-fit:contain;
+  opacity:.9;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 6px rgba(56,44,24,.16));
+}
+
+/* ---- 「随便翻一部」抽签预览彩蛋弹窗 ---- */
+.garden-egg {
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+.garden-egg[hidden] {display:none}
+.garden-egg__backdrop {
+  position:absolute;
+  inset:0;
+  background:rgba(255,244,238,.58);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  opacity:0;
+  transition:opacity .22s ease;
+}
+.garden-egg.is-open .garden-egg__backdrop {opacity:1}
+.garden-egg__card {
+  position:relative;
+  width:min(340px,88vw);
+  padding:22px 22px 20px;
+  border-radius:10px;
+  background:#fffbf5;
+  box-shadow:1px 10px 26px rgba(74,52,32,.28);
+  transform:rotate(-1.5deg);
+  text-align:center;
+  font-family:var(--serif);
+  opacity:0;
+  scale:.94;
+  transition:opacity .24s ease,scale .24s ease;
+}
+.garden-egg.is-open .garden-egg__card {opacity:1;scale:1}
+.garden-egg__card::before {
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px dashed #d9b8b4;
+  border-radius:6px;
+  pointer-events:none;
+}
+.garden-egg__card.is-draw {animation:eggDraw .44s cubic-bezier(.34,1.56,.64,1)}
+@keyframes eggDraw {
+  0% {transform:rotate(-1.5deg) scale(.94);opacity:.2}
+  55% {transform:rotate(1deg) scale(1.03)}
+  100% {transform:rotate(-1.5deg) scale(1);opacity:1}
+}
+.garden-egg__tape {
+  position:absolute;
+  top:-11px;
+  left:50%;
+  width:78px;
+  height:22px;
+  transform:translateX(-50%) rotate(-3deg);
+  background:rgba(233,176,190,.72);
+  box-shadow:0 2px 5px rgba(120,80,84,.22);
+  pointer-events:none;
+}
+.garden-egg__close {
+  position:absolute;
+  top:8px;
+  right:10px;
+  width:26px;
+  height:26px;
+  border:1px solid #d9b8b4;
+  border-radius:50%;
+  background:rgba(255,251,245,.9);
+  color:#8c6d66;
+  font-size:13px;
+  line-height:1;
+  cursor:pointer;
+  transition:transform .2s ease,color .2s ease;
+}
+.garden-egg__close:hover {transform:rotate(90deg);color:#b5565f}
+.garden-egg__photo {
+  width:150px;
+  margin:6px auto 12px;
+  padding:8px 8px 20px;
+  background:#fff;
+  box-shadow:0 4px 12px rgba(74,52,32,.2);
+  transform:rotate(-3deg);
+}
+.garden-egg__photo img {
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  background:#efe7dc;
+}
+.garden-egg__kicker {
+  margin:0;
+  color:#b0868c;
+  font:12px Georgia,var(--serif);
+  letter-spacing:.24em;
+}
+.garden-egg__title {
+  margin:6px 0 8px;
+  color:#39482f;
+  font:bold 21px/1.35 var(--serif);
+  letter-spacing:.06em;
+}
+.garden-egg__pitch {
+  margin:0 auto 16px;
+  max-width:250px;
+  color:#5c5347;
+  font:15px/1.7 var(--serif);
+  letter-spacing:.03em;
+}
+.garden-egg__actions {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+.garden-egg__go {
+  padding:8px 22px;
+  border-radius:999px;
+  background:#6f8c5c;
+  color:#fff;
+  font:15px var(--serif);
+  letter-spacing:.06em;
+  text-decoration:none;
+  transition:background .2s ease,transform .2s ease;
+}
+.garden-egg__go:hover {background:#5c7a4b;transform:translateY(-2px)}
+.garden-egg__again {
+  border:none;
+  background:none;
+  color:#8c6d66;
+  font:15px var(--serif);
+  letter-spacing:.04em;
+  text-decoration:underline;
+  text-underline-offset:.3em;
+  cursor:pointer;
+  transition:color .2s ease;
+}
+.garden-egg__again:hover {color:#b5565f}
+.garden-egg .garden-draw.is-rolling i,
+.garden-egg__again.is-rolling {animation:eggRoll .5s ease}
+.garden-draw.is-rolling i {animation:eggRoll .5s ease}
+@keyframes eggRoll {
+  0%,100% {transform:rotate(0)}
+  20% {transform:rotate(-16deg) scale(1.05)}
+  45% {transform:rotate(14deg) scale(1.05)}
+  70% {transform:rotate(-9deg)}
+}
+
+@media(max-width:768px) {
+  #room-updates .recent-card.is-new::before {font-size:9px;padding:2px 24px}
+  .garden-egg__card {width:min(300px,90vw);padding:20px 18px 18px}
+  .garden-egg__photo {width:126px}
+  .garden-egg__tape {width:64px;height:18px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .garden-egg__backdrop,
+  .garden-egg__card {transition:none}
+  .garden-egg__card.is-draw,
+  .garden-egg__again.is-rolling,
+  .garden-draw.is-rolling i {animation:none}
+}
