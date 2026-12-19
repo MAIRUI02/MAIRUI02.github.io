@@ -248,9 +248,50 @@ function mountNotes(host, profile=false) {
     const tags=parts.map(s=>{const tag=make('<span class="pn-tag"></span>');tag.textContent=s;return tag.outerHTML;});
     cmd('insertHTML',tags.join(' ')+'&nbsp;');
   }
-  function photo(src,b){
-    const img=new Image();img.src=src;img.alt='';
-    insert('<figure class="pn-photo" data-size="100" data-center="true">'+img.outerHTML+'<figcaption></figcaption></figure>',b);
+  // Freeze the caret before the native file picker or URL prompt takes focus.
+  function photoPosition(){
+    remember();
+    const block=current || body.firstElementChild;
+    const range=savedRange && block.contains(savedRange.startContainer)
+      ? savedRange.cloneRange() : null;
+    range?.collapse(true);
+    return {block,range,epoch:generation};
+  }
+  function photo(src,{block,range,epoch}){
+    if(epoch!==generation)return;
+    if(block.parentNode!==body || (range && !block.contains(range.startContainer))){
+      status.textContent='插入位置已变化，请重新选择位置';
+      return;
+    }
+    const figure=make('<figure class="pn-photo" data-size="100" data-center="true"><img alt=""><figcaption></figcaption></figure>');
+    figure.firstChild.src=src;
+    const plain=block.matches('p,h1,h2,h3,blockquote,div:not([class])');
+    if(plain && !block.textContent && !block.querySelector('img,hr,input,video') && block.querySelectorAll('br').length<=1){
+      block.replaceWith(figure);
+    } else if(plain && range){
+      const left=document.createRange(),right=document.createRange();
+      left.selectNodeContents(block);right.selectNodeContents(block);
+      left.setEnd(range.startContainer,range.startOffset);
+      right.setStart(range.startContainer,range.startOffset);
+      const hasContent=r=>r.toString().length || r.cloneContents().querySelector('img,br,hr,video,input');
+      if(!hasContent(left))block.before(figure);
+      else if(!hasContent(right))block.after(figure);
+      else {
+        const tail=block.cloneNode(false);
+        tail.removeAttribute('id');
+        tail.append(right.extractContents());
+        block.after(figure,tail);
+      }
+    } else block.after(figure);
+    hydrate(figure);
+    if(!figure.nextElementSibling){
+      const next=make(blank);figure.after(next);hydrate(next);
+    }
+    tools.style.display='none';
+    figure.querySelector('img').onload=()=>{
+      if(current===figure)figure.scrollIntoView({block:'nearest'});
+    };
+    focus(figure);change();
   }
   function upload(f,b){
     if(!f)return;
@@ -261,7 +302,7 @@ function mountNotes(host, profile=false) {
     reader.readAsDataURL(f);
   }
   function pictures(anchor){
-    const b=current;
+    const b=photoPosition();
     popup(anchor,['本地图片','图片网址'],i=>{
       if(!i){file.value='';file.onchange=()=>upload(file.files[0],b);file.click();return;}
       const url=prompt('输入图片网址（https://…）')?.trim();
@@ -291,7 +332,7 @@ function mountNotes(host, profile=false) {
   body.addEventListener('paste',e=>{
     e.preventDefault();remember();
     const img=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));
-    if(img)return upload(img,current);
+    if(img)return upload(img,photoPosition());
     cmd('insertText',e.clipboardData.getData('text/plain'));
   });
   body.addEventListener('input',e=>{
@@ -340,15 +381,25 @@ function mountNotes(host, profile=false) {
     if(b.matches('ul,ol')&&!b.children.length)b.replaceWith(next);else b.after(next);
     hydrate(next);focus(next);change();
   });
+  // Margins between old screenshot blocks are valid insertion points too.
+  function focusGap(y){
+    const next=[...body.children].find(el=>{
+      const rect=el.getBoundingClientRect();
+      return y<rect.top+rect.height/2;
+    });
+    const prev=next?next.previousElementSibling:body.lastElementChild;
+    const empty=[prev,next].find(el=>el?.matches('p') && !el.textContent && !el.querySelector('img,video'));
+    if(empty)return focus(empty);
+    const p=make(blank);
+    if(next)next.before(p);else body.append(p);
+    hydrate(p);focus(p);change();
+  }
   room.addEventListener('click',e=>{
-    if(e.target!==room)return;
-    const last=body.lastElementChild;
-    if(last.matches('p') && !last.textContent)focus(last);
-    else insert(blank,last);
+    if(e.target===room)focusGap(e.clientY);
   });
   body.addEventListener('click',e=>{
     const el=e.target,b=top(el);
-    if(!b){focus(body.lastElementChild,true);return;}
+    if(!b){focusGap(e.clientY);return;}
     if(el.matches('a,img'))e.preventDefault();
     if(el.matches('summary') && e.clientX < el.getBoundingClientRect().left + 22){
       e.preventDefault();b.open=!b.open;change();
@@ -359,7 +410,7 @@ function mountNotes(host, profile=false) {
         change();
       });
     }else if(el.matches('img')){
-      current=b;
+      selection().removeAllRanges();savedRange=null;current=b;
       const figure=el.closest('.pn-photo')||el;
       popup(el,['50%','75%','100%','居中 / 靠左'],i=>{
         if(i<3)figure.dataset.size=[50,75,100][i];
