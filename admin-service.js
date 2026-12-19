@@ -1,3 +1,4 @@
+import { safeRepo } from './repo-html.js';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -25,15 +26,16 @@ function getAdminConfig() {
     try {
       return JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
     } catch (e) {
-      console.error('Failed to parse admin config, using default', e);
+      throw new Error('Cannot read admin-config.json', {cause:e});
     }
   }
-  // 默认馆主通行口令：keyan2026
+  // Only initialize a password when no local configuration exists.
   const defaultConfig = {
-    passcode: 'keyan2026',
+    passcode: crypto.randomBytes(12).toString('hex'),
     jwtSecret: crypto.randomBytes(32).toString('hex')
   };
   fs.writeFileSync(CONFIG_FILE, JSON.stringify(defaultConfig, null, 2), 'utf8');
+  console.log('Initial Studio password (change in Settings):',defaultConfig.passcode);
   return defaultConfig;
 }
 
@@ -150,7 +152,8 @@ export function generateWorkDetailHtml(work, extra = {}) {
 
   // 格式化正文段落
   let repoBodyHtml = '';
-  if (repoContent && repoContent.trim()) {
+  if (extra.repoHtml) repoBodyHtml = safeRepo(extra.repoHtml);
+  else if (repoContent && repoContent.trim()) {
     const paragraphs = repoContent.trim().split(/\n\s*\n/).map(p => {
       const trimmed = p.trim();
       if (trimmed.startsWith('# ')) {
@@ -168,7 +171,7 @@ export function generateWorkDetailHtml(work, extra = {}) {
 
   const zoomScale = (zoom / 100).toFixed(2);
 
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(work.name)}｜閲読器作品記録</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="../repo-images.css"><link rel="stylesheet" href="../favorites.css"></head><body><nav class="top"><a href="../works.html">← 返回作品记录</a><a class="logo" href="../index.html">閲読器作品記録</a></nav><main class="detail"><section class="work-head"><div class="cover verified"><img src="../assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div><div><p class="kicker">WORK RECORD</p><h1>${escapeHtml(work.name)}</h1><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></section><dl class="facts"><dt>平台</dt><dd>${escapeHtml(work.platform || '橙光')}</dd><dt>作品状态</dt><dd>${escapeHtml(work.status || '连载中')}</dd><dt>游玩状态</dt><dd>${escapeHtml(playStatus)}</dd><dt>游戏标签</dt><dd>${escapeHtml(tagsText)}</dd><dt>攻略角色</dt><dd>${escapeHtml(work.characters || '暂无')}</dd><dt>性向</dt><dd>${escapeHtml(sexuality)}</dd><dt>主角学院</dt><dd>${escapeHtml(house)}</dd><dt>游玩时长</dt><dd>${escapeHtml(playTime)}</dd></dl><article class="repo"><p class="kicker">REPO / PLAY NOTES</p><h1>${escapeHtml(work.name)} 馆主手记</h1>${repoBodyHtml}</article></main><footer>閲読器作品記録</footer><script src="../cover-mapping.js"></script><script src="../favorites.js"></script></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(work.name)}｜閲読器作品記録</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="../repo-images.css"><link rel="stylesheet" href="../favorites.css"><link rel="stylesheet" href="../play-notes.css"></head><body><nav class="top"><a href="../works.html">← 返回作品记录</a><a class="logo" href="../index.html">閲読器作品記録</a></nav><main class="detail"><section class="work-head"><div class="cover verified"><img src="../assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div><div><p class="kicker">WORK RECORD</p><h1>${escapeHtml(work.name)}</h1><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></section><dl class="facts"><dt>平台</dt><dd>${escapeHtml(work.platform || '橙光')}</dd><dt>作品状态</dt><dd>${escapeHtml(work.status || '连载中')}</dd><dt>游玩状态</dt><dd>${escapeHtml(playStatus)}</dd><dt>游戏标签</dt><dd>${escapeHtml(tagsText)}</dd><dt>攻略角色</dt><dd>${escapeHtml(work.characters || '暂无')}</dd><dt>性向</dt><dd>${escapeHtml(sexuality)}</dd><dt>主角学院</dt><dd>${escapeHtml(house)}</dd><dt>游玩时长</dt><dd>${escapeHtml(playTime)}</dd></dl><article class="repo"><p class="kicker">REPO / PLAY NOTES</p><h1>${escapeHtml(work.name)} 馆主手记</h1>${repoBodyHtml}</article></main><footer>閲読器作品記録</footer><script src="../cover-mapping.js"></script><script src="../favorites.js"></script></body></html>`;
 }
 
 // 在 works.html / index.html 中同步插入新卡片与更新计数
@@ -312,6 +315,7 @@ export function createNewWork(inputData) {
     playTime: inputData.playTime || '未设定',
     house: inputData.house || '未设定',
     sexuality: inputData.sexuality || 'bg',
+    repoHtml: inputData.repoHtml,
     repoContent: inputData.repoContent || '',
     coverFileName,
     cropX,
@@ -455,6 +459,7 @@ export function updateExistingWork(workId, inputData) {
     playTime: inputData.playTime || '未设定',
     house: inputData.house || '未设定',
     sexuality: inputData.sexuality || 'bg',
+    repoHtml: inputData.repoHtml,
     repoContent: inputData.repoContent || '',
     coverFileName,
     cropX,

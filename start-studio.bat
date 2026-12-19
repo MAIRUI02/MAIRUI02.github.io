@@ -1,32 +1,37 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-where node >nul 2>nul
-if errorlevel 1 (
-  echo Please install Node.js first.
-  pause
-  exit /b 1
-)
 if not exist "node_modules\express\package.json" (
   call npm.cmd install --no-audit --no-fund
-  if errorlevel 1 (
-    pause
-    exit /b 1
-  )
+  if errorlevel 1 goto failed
 )
-
-rem Restart an existing Studio Node server so pulled backend changes take effect.
-for /f "tokens=5" %%P in ('netstat -ano ^| findstr /R /C:":3000 .*LISTENING"') do (
-  for /f "tokens=1" %%N in ('tasklist /FI "PID eq %%P" /NH') do (
-    if /I "%%N"=="node.exe" (
-      echo Restarting existing Studio server on port 3000...
-      taskkill /PID %%P /F >nul 2>nul
-      timeout /t 1 /nobreak >nul
-    )
-  )
+set "ENGINE="
+if exist "%~dp0..\.studio-runtime\node.exe" call :probe "%~dp0..\.studio-runtime\node.exe"
+if not defined ENGINE for /f "delims=" %%N in ('where node.exe 2^>nul') do call :probe "%%N"
+if not defined ENGINE for /d %%D in ("%ProgramFiles%\WindowsApps\OpenAI.CodexPrimaryRuntime.*") do call :probe "%%~fD\dependencies\node\bin\node.exe"
+if not defined ENGINE (
+  echo Cannot load the Studio dependencies. Please install Node.js 24.
+  goto failed
 )
+echo Using "%ENGINE%"
+if /i "%~1"=="--check" goto check
+echo Keep this window open while using Studio.
+"%ENGINE%" server.js --open-studio
+if errorlevel 1 goto failed
+exit /b 0
 
-start "" "http://127.0.0.1:3000/studio.html"
-echo Open http://127.0.0.1:3000/studio.html in your browser.
-echo Keep this window open while using Studio. Close it to stop.
-node server.js
+:probe
+if defined ENGINE exit /b 0
+if not exist "%~1" exit /b 0
+"%~1" -e "require('express');require('cheerio')" >nul 2>&1
+if "%errorlevel%"=="0" set "ENGINE=%~1"
+exit /b 0
+
+:check
+"%ENGINE%" --input-type=module -e "import './server.js';setTimeout(async()=>{for(const f of ['studio.html','play-notes.js','play-notes.css']){const r=await fetch('http://127.0.0.1:3000/'+f);const s=await r.text();if(!r.ok || !s.includes(f.endsWith('css')?'.pn-bar':'mountNotes'))process.exit(1);console.log(f,r.status)}process.exit(0)},300)"
+exit /b %errorlevel%
+
+:failed
+echo Studio could not start. Please keep this message for troubleshooting.
 pause
+exit /b 1

@@ -1,4 +1,6 @@
 import express from 'express';
+import { createHash } from 'node:crypto';
+import { safeRepo } from './repo-html.js';
 import { readEditableWork, editExistingWork, readTagLibrary, saveTag } from './studio-editor-service.js';
 import fs from 'fs';
 import path from 'path';
@@ -73,6 +75,32 @@ function requireAdminAuth(req, res, next) {
   }
   next();
 }
+
+// Keep the surrounding letter and navigation byte-for-byte intact.
+const profileFile = path.join(__dirname,'profile.html');
+const begin = '<!--curator-start-->', end = '<!--curator-end-->';
+function profileData(html) {
+  return {html, revision:createHash('sha256').update(html).digest('hex')};
+}
+app.all('/api/admin/profile',requireAdminAuth,(req,res)=>{
+  res.set('Cache-Control','no-store');
+  const page=fs.readFileSync(profileFile,'utf8');
+  const first=page.indexOf(begin), last=page.indexOf(end);
+  if(first<0 || last<first || first!==page.lastIndexOf(begin) || last!==page.lastIndexOf(end))
+    return res.status(409).json({error:'无法定位馆主介绍，未修改页面。'});
+  const start=first+begin.length;
+  const data=profileData(page.slice(start,last));
+  if(req.method==='GET')return res.json(data);
+  if(req.method!=='PUT')return res.sendStatus(405);
+  if(req.body?.revision!==data.revision)return res.status(409).json({error:'介绍已在其他窗口修改，请备份草稿并刷新。'});
+  if(typeof req.body.html!=='string')return res.status(400).json({error:'介绍格式有误'});
+  const html=safeRepo(req.body.html);
+  if(!html || html.includes(begin) || html.includes(end))return res.status(400).json({error:'介绍内容无效'});
+  const tmp=profileFile+'.tmp';
+  fs.writeFileSync(tmp,page.slice(0,start)+html+page.slice(last),'utf8');
+  fs.renameSync(tmp,profileFile);
+  return res.json(profileData(html));
+});
 
 // 1. 口令登录
 app.post('/api/admin/login', (req, res) => {
@@ -179,6 +207,7 @@ app.get(['/works', '/works/'], (req, res) => {
 // Keep local credentials out of static responses.
 app.get('/admin-config.json', (req, res) => res.sendStatus(404));
 
+app.use('/admin-config.json', (req,res)=>res.sendStatus(404));
 // Static assets serving with HTML extension support
 app.use(express.static(__dirname, {
   extensions: ['html'],
@@ -193,6 +222,27 @@ app.use((req, res, next) => {
   next();
 });
 
-app.listen(PORT, '127.0.0.1', () => {
+const openStudio = process.argv.includes('--open-studio') && process.platform === 'win32';
+function showStudio() {
+  import('node:child_process').then(({execFile}) => {
+    execFile('explorer.exe', ['http://127.0.0.1:3000/studio.html'], {windowsHide:true}, () => {});
+  });
+}
+const studioServer = app.listen(PORT, '127.0.0.1', () => {
+  if (openStudio) showStudio();
   console.log(`Studio: http://127.0.0.1:${PORT}/studio.html`);
+});
+
+studioServer.on('error', async error => {
+  if (openStudio && error.code === 'EADDRINUSE') {
+    try {
+      const response = await fetch('http://127.0.0.1:3000/studio.html', {signal:AbortSignal.timeout(3000),redirect:'error'});
+      if (response.ok && (await response.text()).includes('mountNotes(')) {
+        showStudio();
+        return;
+      }
+    } catch {}
+    console.error('Port 3000 is occupied. Close the previous Studio server window and try again.');
+  } else console.error(error);
+  process.exitCode = 1;
 });
