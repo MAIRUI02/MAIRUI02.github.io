@@ -542,7 +542,14 @@ const createEngine = (root, track, config, setLayout) => {
     }
     const travel = Math.sign(cfg.speed) || 1;
     const paused = st.focused || (st.hovered && cfg.hoverValue !== undefined);
-    const pausedSpeed = st.focused ? 0 : (cfg.hoverValue ?? 0);
+    let pausedSpeed = st.focused ? 0 : (cfg.hoverValue ?? 0);
+    if (cfg.edgeHover && st.pointerInside && st.pointer && !st.focused && !cfg.vertical) {
+      const x = st.pointer[0];
+      const edge = Math.min(100, st.length * 0.12);
+      const speed = Math.abs(cfg.speed) * 1.5;
+      if (x < edge) pausedSpeed = speed;
+      else if (x > st.length - edge) pausedSpeed = -speed;
+    }
     let target = st.reduced ? 0 : paused ? pausedSpeed * travel * cfg.dirSign : cfg.speed * cfg.dirSign;
     if (cfg.scrollBoost > 0 && !st.reduced) {
       st.scrollVel *= Math.exp(-dt / 0.18);
@@ -675,7 +682,7 @@ const createEngine = (root, track, config, setLayout) => {
           return wake();
         }
         d.active = true;
-        d.anchor = along;
+        d.anchor = e.pointerType === 'touch' ? 0 : along;
         d.offset = st.offset;
         st.move = null;
         st.seek = null;
@@ -729,6 +736,10 @@ const createEngine = (root, track, config, setLayout) => {
 
   const onUp = e => endDrag(e, false);
   const onCancel = e => endDrag(e, true);
+  // A card loses implicit touch capture when the loop takes over the drag.
+  const onLostCapture = e => {
+    if (e.target === root) endDrag(e, true);
+  };
 
   const onClick = e => {
     if (performance.now() < st.suppressUntil) {
@@ -794,7 +805,7 @@ const createEngine = (root, track, config, setLayout) => {
   root.addEventListener('pointermove', onMove);
   root.addEventListener('pointerup', onUp);
   root.addEventListener('pointercancel', onCancel);
-  root.addEventListener('lostpointercapture', onCancel);
+  root.addEventListener('lostpointercapture', onLostCapture);
   root.addEventListener('click', onClick, true);
   root.addEventListener('dragstart', onDragStart);
   root.addEventListener('focusin', onFocusIn);
@@ -860,7 +871,7 @@ const createEngine = (root, track, config, setLayout) => {
     root.removeEventListener('pointermove', onMove);
     root.removeEventListener('pointerup', onUp);
     root.removeEventListener('pointercancel', onCancel);
-    root.removeEventListener('lostpointercapture', onCancel);
+    root.removeEventListener('lostpointercapture', onLostCapture);
     root.removeEventListener('click', onClick, true);
     root.removeEventListener('dragstart', onDragStart);
     root.removeEventListener('focusin', onFocusIn);
@@ -887,6 +898,7 @@ export const LogoLoop = memo(
     gap = 32,
     pauseOnHover,
     hoverSpeed,
+    edgeHover = false,
     fadeOut = true,
     fadeOutWidth = 0.12,
     scaleOnHover = false,
@@ -918,6 +930,7 @@ export const LogoLoop = memo(
     config.current = {
       speed,
       dirSign: (vertical ? direction === 'up' : direction !== 'right') ? 1 : -1,
+      edgeHover,
       hoverValue: hoverSpeed !== undefined ? hoverSpeed : pauseOnHover === false ? undefined : 0,
       vertical,
       layout,

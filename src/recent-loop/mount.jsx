@@ -56,7 +56,7 @@ if (books.length && window.ResizeObserver) {
         }
       }}>
         <LogoLoop logos={books} speed={paused ? 0 : 50} direction="left"
-          logoHeight={height} gap={gap} hoverSpeed={0} scaleOnHover
+          logoHeight={height} gap={gap} hoverSpeed={0} edgeHover draggable scaleOnHover
           intro={false} fadeOutWidth={.035} ariaLabel="最近更新的作品"
           renderItem={renderCover} />
       </div>
