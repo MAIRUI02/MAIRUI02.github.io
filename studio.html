@@ -667,6 +667,24 @@
           </div>
         </div>
 
+        <div class="studio-card">
+          <div class="studio-card__title"><span>字数与章节进度</span></div>
+          <div class="studio-grid-3">
+            <div class="studio-field">
+              <label for="wordCount">字数</label>
+              <input type="text" id="wordCount" class="studio-input" placeholder="例如：75.4万字">
+            </div>
+            <div class="studio-field">
+              <label for="currentChapter">当前章节</label>
+              <input type="number" min="0" step="1" inputmode="numeric" id="currentChapter" class="studio-input" placeholder="已玩到第几章">
+            </div>
+            <div class="studio-field">
+              <label for="totalChapters">总章节</label>
+              <input type="number" min="0" step="1" inputmode="numeric" id="totalChapters" class="studio-input" placeholder="未知可留空">
+            </div>
+          </div>
+        </div>
+
         <!-- 2. 分类标签与角色 -->
         <div class="studio-card">
           <div class="studio-card__title">
@@ -716,8 +734,22 @@
             </div>
           </div>
 
-          <div class="studio-field" style="margin-top:20px;">
-            <label for="workCharacters">攻略对象 / 核心出场角色 <small>(多个角色请用逗号隔开)</small></label>
+          <div class="studio-grid-3">
+            <div class="studio-field">
+              <label for="era">年代背景</label>
+              <input type="text" id="era" class="studio-input" placeholder="例如：子世代">
+            </div>
+            <div class="studio-field">
+              <label for="originalRoles">可攻略原著角色</label>
+              <input type="text" id="originalRoles" class="studio-input" placeholder="例如：乔治, 弗雷德">
+            </div>
+            <div class="studio-field">
+              <label for="playablePeople">可攻略人物</label>
+              <input type="text" id="playablePeople" class="studio-input" placeholder="多个人物用逗号隔开">
+            </div>
+          </div>
+          <div class="studio-field">
+            <label for="workCharacters">攻略角色 <small>(多个角色请用逗号隔开)</small></label>
             <input type="text" id="workCharacters" class="studio-input" placeholder="例如：德拉科, 西奥多, 塞德里克">
             <div style="margin-top:8px;">
               <span style="font-size:11.5px;font-weight:600;color:var(--studio-muted);">常用角色快捷点选：</span>
@@ -880,7 +912,7 @@
 
   <link rel="stylesheet" href="play-notes.css">
   <script src="garden-covers.js"></script>
-  <script src="studio-online.js?v=covers1"></script>
+  <script src="studio-online.js?v=facts1"></script>
   <script src="play-notes.js"></script>
   <script>
     (() => {
@@ -1230,6 +1262,7 @@
 
       // 7. 表单提交发布
       const createForm = document.getElementById('createWorkForm');
+      const detailInputs = ['wordCount','currentChapter','totalChapters','era','originalRoles','playablePeople'];
       let editingId = null;
       const notes = mountNotes(document.getElementById('notes'));
       document.getElementById('resetBtn').addEventListener('click', () => {
@@ -1289,6 +1322,7 @@
           const w = result.work;
           editingId = w.id;
           const ids = {name:'workName',platform:'workPlatform',status:'workStatus',rating:'workRating',playStatus:'workPlayStatus',house:'workHouse',sexuality:'workSexuality',playTime:'workPlayTime',characters:'workCharacters',cropX:'cropX',cropY:'cropY',zoom:'cropZoom'};
+          for (const key of detailInputs) document.getElementById(key).value = w[key] ?? '';
           for (const [key,id] of Object.entries(ids)) {
             const el = document.getElementById(id), value = String(w[key] ?? '');
             if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === value)) el.add(new Option(value || '未设定',value));
@@ -1320,6 +1354,7 @@
         publishBtn.textContent = (online ? '正在提交…' : '正在保存到本机…');
 
         const payload = {
+          ...Object.fromEntries(detailInputs.map(key => [key, document.getElementById(key).value.trim()])),
           name,
           platform: document.getElementById('workPlatform').value,
           status: document.getElementById('workStatus').value,

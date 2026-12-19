@@ -3,13 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
-import { readWorksArray, writeWorksArray, saveCoverImage, syncWorkToCelebrity } from './admin-service.js';
+import { extraFacts, updateFacts, readWorksArray, writeWorksArray, saveCoverImage, syncWorkToCelebrity } from './admin-service.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const readMap = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
 const writeMap = (name, data) => fs.writeFileSync(path.join(root, name), JSON.stringify(data, null, 2) + '\n');
 export const playStatuses = ['待读清单', '在读', '追平', '通关单线但仍有心仪分线，等待下周目', '读完', '弃游'];
-const fields = { platform: '平台', status: '作品状态', playStatus: '游玩状态', characters: '攻略角色', sexuality: '性向', house: '主角学院', playTime: '游玩时长' };
+const fields = { platform: '平台', status: '作品状态', playStatus: '游玩状态', characters: '攻略角色', sexuality: '性向', house: '主角学院', playTime: '游玩时长', ...extraFacts };
 const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function readTagLibrary() {
@@ -35,6 +35,11 @@ export function readEditableWork(id) {
     const dt = $('.facts dt').filter((i, el) => $(el).text().trim() === label).first();
     result[key] = dt.length ? dt.next('dd').text() : (work[key] || '');
   }
+  const factValue = label => $('.facts dt').filter((_,el) => $(el).text().trim() === label).first().next('dd');
+  const tags = factValue('游戏标签');
+  if (tags.length) result.tags = tags.text().split(/[,，、]/).map(v => v.trim()).filter(v => v && v !== '暂无标签');
+  if (!factValue('攻略角色').length && (result.originalRoles || result.playablePeople || work.generalRoles !== undefined))
+    result.characters = work.generalRoles ?? '';
   const img = $('.work-head .cover img').first();
   const mapping = readMap('new-cover-mapping.json')[id];
   const style = img.attr('style') || '';
@@ -64,6 +69,8 @@ export function editExistingWork(id, input) {
   const works = readWorksArray();
   const work = works.find(w => w.id === id);
   for (const key of ['name','platform','status','rating','tags','characters','playStatus','playTime','house','sexuality']) if (data[key] !== undefined) work[key] = data[key];
+  const error = updateFacts(work, data, original);
+  if (error) return {success:false,error};
   work.updated = new Date().toLocaleDateString('zh-CN');
   const mapping = readMap('new-cover-mapping.json');
   if (input.coverImageBase64) {
@@ -81,9 +88,12 @@ export function editExistingWork(id, input) {
   $('.work-head .stars').text(work.rating || '').attr('aria-label', '推荐指数 ' + (work.rating || '暂无评分'));
   $('.work-head .chips').html((work.tags || []).map(t => '<span>' + escape(t) + '</span>').join(''));
   for (const [key, label] of Object.entries({...fields, tags:'游戏标签'})) {
-    const value = key === 'tags' ? (data.tags || []).join(', ') : data[key];
+    const value = String(key === 'tags' ? (data.tags || []).join(', ') : (data[key] ?? '')).trim();
     const dt = $('.facts dt').filter((i, el) => $(el).text().trim() === label).first();
-    if (dt.length) dt.next('dd').text(value || '');
+    if (!value) {
+      dt.next('dd').remove();
+      dt.remove();
+    } else if (dt.length) dt.next('dd').text(value);
     else if (value) $('.facts').append('<dt>' + label + '</dt><dd>' + escape(value) + '</dd>');
   }
   const cropStyle = `object-position:${data.cropX}% ${data.cropY}%;transform-origin:${data.cropX}% ${data.cropY}%;transform:scale(${Number(data.zoom)/100});`;

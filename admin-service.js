@@ -134,6 +134,25 @@ export function saveCoverImage(workId, base64Data) {
 }
 
 // 生成单个作品独立 HTML 详情页 (works/work-XXX.html)
+export const extraFacts = {
+  wordCount:'字数', currentChapter:'当前章节', totalChapters:'总章节',
+  era:'年代背景', originalRoles:'可攻略原著角色', playablePeople:'可攻略人物'
+};
+
+export function updateFacts(work, data, previous = {}) {
+  const values = {};
+  for (const key of Object.keys(extraFacts)) values[key] = String(data[key] ?? '').trim();
+  const {currentChapter, totalChapters} = values;
+  if ([currentChapter,totalChapters].some(v => v && !/^\d+$/.test(v))) return '章节请填写非负整数';
+  if (Number(totalChapters) > 0 && Number(currentChapter) > Number(totalChapters)) return '当前章节不能超过总章节';
+  Object.assign(work, values);
+  const names = text => String(text || '').split(/[,，、]/).map(v => v.trim()).filter(Boolean);
+  work.generalRoles = String(data.characters ?? '').trim();
+  work.characters = [...new Set([work.generalRoles,values.originalRoles,values.playablePeople].flatMap(names))].join(', ');
+  if (values.originalRoles !== String(previous.originalRoles ?? '')) work.hpCharacters = names(values.originalRoles);
+  if (values.playablePeople !== String(previous.playablePeople ?? '')) work.celebrityPeople = names(values.playablePeople);
+}
+
 export function generateWorkDetailHtml(work, extra = {}) {
   const {
     playStatus = '待读清单',
@@ -169,9 +188,16 @@ export function generateWorkDetailHtml(work, extra = {}) {
     repoBodyHtml = `<p>馆主正在整理这部作品的深度 Repo 游玩手记与角色分线评述，敬请期待更新…</p>`;
   }
 
+  const detailFacts = {
+    '攻略角色': work.generalRoles ?? work.characters,
+    '性向': sexuality, '主角学院':house, '游玩时长':playTime,
+    ...Object.fromEntries(Object.entries(extraFacts).map(([key,label]) => [label,work[key]]))
+  };
+  const factRows = Object.entries(detailFacts).filter(([,v]) => String(v ?? '').trim())
+    .map(([label,v]) => `<dt>${label}</dt><dd>${escapeHtml(String(v))}</dd>`).join('');
   const zoomScale = (zoom / 100).toFixed(2);
 
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(work.name)}｜閲読器作品記録</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="../repo-images.css"><link rel="stylesheet" href="../favorites.css"><link rel="stylesheet" href="../play-notes.css"></head><body><nav class="top"><a href="../works.html">← 返回作品记录</a><a class="logo" href="../index.html">閲読器作品記録</a></nav><main class="detail"><section class="work-head"><div class="cover verified"><img src="../assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div><div><p class="kicker">WORK RECORD</p><h1>${escapeHtml(work.name)}</h1><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></section><dl class="facts"><dt>平台</dt><dd>${escapeHtml(work.platform || '橙光')}</dd><dt>作品状态</dt><dd>${escapeHtml(work.status || '连载中')}</dd><dt>游玩状态</dt><dd>${escapeHtml(playStatus)}</dd><dt>游戏标签</dt><dd>${escapeHtml(tagsText)}</dd><dt>攻略角色</dt><dd>${escapeHtml(work.characters || '暂无')}</dd><dt>性向</dt><dd>${escapeHtml(sexuality)}</dd><dt>主角学院</dt><dd>${escapeHtml(house)}</dd><dt>游玩时长</dt><dd>${escapeHtml(playTime)}</dd></dl><article class="repo"><p class="kicker">REPO / PLAY NOTES</p><h1>${escapeHtml(work.name)} 馆主手记</h1>${repoBodyHtml}</article></main><footer>閲読器作品記録</footer><script src="../cover-mapping.js"></script><script src="../favorites.js"></script></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(work.name)}｜閲読器作品記録</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="../repo-images.css"><link rel="stylesheet" href="../favorites.css"><link rel="stylesheet" href="../play-notes.css"></head><body><nav class="top"><a href="../works.html">← 返回作品记录</a><a class="logo" href="../index.html">閲読器作品記録</a></nav><main class="detail"><section class="work-head"><div class="cover verified"><img src="../assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div><div><p class="kicker">WORK RECORD</p><h1>${escapeHtml(work.name)}</h1><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></section><dl class="facts"><dt>平台</dt><dd>${escapeHtml(work.platform || '橙光')}</dd><dt>作品状态</dt><dd>${escapeHtml(work.status || '连载中')}</dd><dt>游玩状态</dt><dd>${escapeHtml(playStatus)}</dd><dt>游戏标签</dt><dd>${escapeHtml(tagsText)}</dd>${factRows}</dl><article class="repo"><p class="kicker">REPO / PLAY NOTES</p><h1>${escapeHtml(work.name)} 馆主手记</h1>${repoBodyHtml}</article></main><footer>閲読器作品記録</footer><script src="../cover-mapping.js"></script><script src="../favorites.js"></script></body></html>`;
 }
 
 // 在 works.html / index.html 中同步插入新卡片与更新计数
@@ -278,6 +304,9 @@ export function createNewWork(inputData) {
     updated: inputData.updated || dateStr
   };
 
+  const error = updateFacts(workRecord, inputData);
+  if (error) return {success:false,error};
+
   // 1. 保存封面图片
   let coverFileName = `${newId}.png`;
   if (inputData.coverImageBase64) {
@@ -312,9 +341,9 @@ export function createNewWork(inputData) {
   // 6. 自动生成 works/work-XXX.html 详情页
   const detailHtml = generateWorkDetailHtml(workRecord, {
     playStatus: inputData.playStatus || '待读清单',
-    playTime: inputData.playTime || '未设定',
-    house: inputData.house || '未设定',
-    sexuality: inputData.sexuality || 'bg',
+    playTime: inputData.playTime ?? '',
+    house: inputData.house ?? '',
+    sexuality: inputData.sexuality ?? '',
     repoHtml: inputData.repoHtml,
     repoContent: inputData.repoContent || '',
     coverFileName,
