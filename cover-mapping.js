@@ -36,6 +36,10 @@
     }
     img.src = coverDir + encodeURIComponent(entry.file) + "?v=" + cacheKey;
     img.loading = "lazy";
+    // 映射封面为原图（如 66rpg 原封面），清除 HTML 中遗留的手机截图裁剪样式
+    img.style.objectPosition = "";
+    img.style.transformOrigin = "";
+    img.style.transform = "";
     applyCrop(img, override);
     cover.classList.remove("fallback");
     cover.classList.add("verified");

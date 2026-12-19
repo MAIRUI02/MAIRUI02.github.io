@@ -1,77 +1,368 @@
 {
   "work-027": {
-    "file": "work-027.png"
+    "file": "work-027-66rpg.jpg"
   },
   "work-009": {
-    "file": "work-009.webp"
+    "file": "work-009-66rpg.jpg"
   },
   "work-016": {
-    "file": "work-016.png"
+    "file": "work-016-66rpg.jpg"
   },
   "work-036": {
-    "file": "work-036.png"
+    "file": "work-036-66rpg.jpg"
   },
   "work-088": {
-    "file": "work-088.png"
+    "file": "work-088-66rpg.jpg"
   },
   "work-098": {
-    "file": "work-098.png"
+    "file": "work-098-66rpg.jpg"
   },
   "work-056": {
-    "file": "IMG_7544.webp"
+    "file": "work-056-66rpg.jpg"
   },
   "work-058": {
-    "file": "IMG_7575.webp"
+    "file": "work-058-66rpg.jpg"
   },
   "work-059": {
-    "file": "IMG_7534.webp"
+    "file": "work-059-66rpg.jpg"
   },
   "work-061": {
-    "file": "IMG_7531.webp"
+    "file": "work-061-66rpg.jpg"
   },
   "work-072": {
-    "file": "IMG_7542.webp"
+    "file": "work-072-66rpg.jpg"
   },
   "work-077": {
-    "file": "IMG_7532.webp"
+    "file": "work-077-66rpg.jpg"
   },
   "work-078": {
-    "file": "IMG_0065.webp"
+    "file": "work-078-66rpg.jpg"
   },
   "work-037": {
-    "file": "IMG_8604.webp"
+    "file": "work-037-66rpg.jpg"
   },
   "work-110": {
-    "file": "IMG_7537.webp"
+    "file": "work-110-66rpg.jpg"
   },
   "work-109": {
-    "file": "IMG_7543.webp"
+    "file": "work-109-66rpg.jpg"
   },
   "work-040": {
-    "file": "IMG_8609.webp"
+    "file": "work-040-66rpg.jpg"
   },
   "work-053": {
-    "file": "IMG_7541.webp"
+    "file": "work-053-66rpg.jpg"
   },
   "work-138": {
-    "file": "work-138.webp"
+    "file": "work-138-66rpg.jpg"
   },
   "work-139": {
-    "file": "work-139.webp"
+    "file": "work-139-66rpg.jpg"
   },
   "work-140": {
-    "file": "work-140.webp"
+    "file": "work-140-66rpg.jpg"
   },
   "work-132": {
-    "file": "work-132.webp"
+    "file": "work-132-66rpg.jpg"
   },
   "work-126": {
-    "file": "work-126.webp"
+    "file": "work-126-66rpg.jpg"
   },
   "work-125": {
-    "file": "work-125.webp"
+    "file": "work-125-66rpg.jpg"
   },
   "work-124": {
-    "file": "work-124.webp"
+    "file": "work-124-66rpg.jpg"
+  },
+  "work-002": {
+    "file": "work-002-66rpg.jpg"
+  },
+  "work-003": {
+    "file": "work-003-66rpg.jpg"
+  },
+  "work-004": {
+    "file": "work-004-66rpg.jpg"
+  },
+  "work-006": {
+    "file": "work-006-66rpg.jpg"
+  },
+  "work-007": {
+    "file": "work-007-66rpg.jpg"
+  },
+  "work-008": {
+    "file": "work-008-66rpg.jpg"
+  },
+  "work-010": {
+    "file": "work-010-66rpg.jpg"
+  },
+  "work-011": {
+    "file": "work-011-66rpg.jpg"
+  },
+  "work-012": {
+    "file": "work-012-66rpg.jpg"
+  },
+  "work-013": {
+    "file": "work-013-66rpg.jpg"
+  },
+  "work-014": {
+    "file": "work-014-66rpg.jpg"
+  },
+  "work-015": {
+    "file": "work-015-66rpg.jpg"
+  },
+  "work-017": {
+    "file": "work-017-66rpg.jpg"
+  },
+  "work-018": {
+    "file": "work-018-66rpg.jpg"
+  },
+  "work-019": {
+    "file": "work-019-66rpg.jpg"
+  },
+  "work-024": {
+    "file": "work-024-66rpg.jpg"
+  },
+  "work-025": {
+    "file": "work-025-66rpg.jpg"
+  },
+  "work-026": {
+    "file": "work-026-66rpg.jpg"
+  },
+  "work-028": {
+    "file": "work-028-66rpg.jpg"
+  },
+  "work-029": {
+    "file": "work-029-66rpg.jpg"
+  },
+  "work-031": {
+    "file": "work-031-66rpg.jpg"
+  },
+  "work-033": {
+    "file": "work-033-66rpg.jpg"
+  },
+  "work-034": {
+    "file": "work-034-66rpg.jpg"
+  },
+  "work-038": {
+    "file": "work-038-66rpg.jpg"
+  },
+  "work-039": {
+    "file": "work-039-66rpg.jpg"
+  },
+  "work-041": {
+    "file": "work-041-66rpg.jpg"
+  },
+  "work-042": {
+    "file": "work-042-66rpg.jpg"
+  },
+  "work-043": {
+    "file": "work-043-66rpg.jpg"
+  },
+  "work-044": {
+    "file": "work-044-66rpg.jpg"
+  },
+  "work-045": {
+    "file": "work-045-66rpg.jpg"
+  },
+  "work-046": {
+    "file": "work-046-66rpg.jpg"
+  },
+  "work-047": {
+    "file": "work-047-66rpg.jpg"
+  },
+  "work-048": {
+    "file": "work-048-66rpg.jpg"
+  },
+  "work-049": {
+    "file": "work-049-66rpg.jpg"
+  },
+  "work-050": {
+    "file": "work-050-66rpg.jpg"
+  },
+  "work-051": {
+    "file": "work-051-66rpg.jpg"
+  },
+  "work-052": {
+    "file": "work-052-66rpg.jpg"
+  },
+  "work-054": {
+    "file": "work-054-66rpg.jpg"
+  },
+  "work-055": {
+    "file": "work-055-66rpg.jpg"
+  },
+  "work-060": {
+    "file": "work-060-66rpg.jpg"
+  },
+  "work-062": {
+    "file": "work-062-66rpg.jpg"
+  },
+  "work-063": {
+    "file": "work-063-66rpg.jpg"
+  },
+  "work-064": {
+    "file": "work-064-66rpg.jpg"
+  },
+  "work-065": {
+    "file": "work-065-66rpg.jpg"
+  },
+  "work-066": {
+    "file": "work-066-66rpg.jpg"
+  },
+  "work-068": {
+    "file": "work-068-66rpg.jpg"
+  },
+  "work-069": {
+    "file": "work-069-66rpg.jpg"
+  },
+  "work-071": {
+    "file": "work-071-66rpg.jpg"
+  },
+  "work-073": {
+    "file": "work-073-66rpg.jpg"
+  },
+  "work-075": {
+    "file": "work-075-66rpg.jpg"
+  },
+  "work-076": {
+    "file": "work-076-66rpg.jpg"
+  },
+  "work-079": {
+    "file": "work-079-66rpg.jpg"
+  },
+  "work-080": {
+    "file": "work-080-66rpg.jpg"
+  },
+  "work-081": {
+    "file": "work-081-66rpg.jpg"
+  },
+  "work-083": {
+    "file": "work-083-66rpg.jpg"
+  },
+  "work-084": {
+    "file": "work-084-66rpg.jpg"
+  },
+  "work-085": {
+    "file": "work-085-66rpg.jpg"
+  },
+  "work-086": {
+    "file": "work-086-66rpg.jpg"
+  },
+  "work-087": {
+    "file": "work-087-66rpg.jpg"
+  },
+  "work-089": {
+    "file": "work-089-66rpg.jpg"
+  },
+  "work-090": {
+    "file": "work-090-66rpg.jpg"
+  },
+  "work-091": {
+    "file": "work-091-66rpg.jpg"
+  },
+  "work-092": {
+    "file": "work-092-66rpg.jpg"
+  },
+  "work-093": {
+    "file": "work-093-66rpg.jpg"
+  },
+  "work-094": {
+    "file": "work-094-66rpg.jpg"
+  },
+  "work-095": {
+    "file": "work-095-66rpg.jpg"
+  },
+  "work-096": {
+    "file": "work-096-66rpg.jpg"
+  },
+  "work-097": {
+    "file": "work-097-66rpg.jpg"
+  },
+  "work-099": {
+    "file": "work-099-66rpg.jpg"
+  },
+  "work-100": {
+    "file": "work-100-66rpg.jpg"
+  },
+  "work-101": {
+    "file": "work-101-66rpg.jpg"
+  },
+  "work-102": {
+    "file": "work-102-66rpg.jpg"
+  },
+  "work-103": {
+    "file": "work-103-66rpg.jpg"
+  },
+  "work-105": {
+    "file": "work-105-66rpg.jpg"
+  },
+  "work-106": {
+    "file": "work-106-66rpg.jpg"
+  },
+  "work-107": {
+    "file": "work-107-66rpg.jpg"
+  },
+  "work-108": {
+    "file": "work-108-66rpg.jpg"
+  },
+  "work-111": {
+    "file": "work-111-66rpg.jpg"
+  },
+  "work-112": {
+    "file": "work-112-66rpg.jpg"
+  },
+  "work-113": {
+    "file": "work-113-66rpg.jpg"
+  },
+  "work-114": {
+    "file": "work-114-66rpg.jpg"
+  },
+  "work-115": {
+    "file": "work-115-66rpg.jpg"
+  },
+  "work-116": {
+    "file": "work-116-66rpg.jpg"
+  },
+  "work-117": {
+    "file": "work-117-66rpg.jpg"
+  },
+  "work-118": {
+    "file": "work-118-66rpg.jpg"
+  },
+  "work-119": {
+    "file": "work-119-66rpg.jpg"
+  },
+  "work-120": {
+    "file": "work-120-66rpg.jpg"
+  },
+  "work-122": {
+    "file": "work-122-66rpg.jpg"
+  },
+  "work-123": {
+    "file": "work-123-66rpg.jpg"
+  },
+  "work-129": {
+    "file": "work-129-66rpg.jpg"
+  },
+  "work-130": {
+    "file": "work-130-66rpg.jpg"
+  },
+  "work-131": {
+    "file": "work-131-66rpg.jpg"
+  },
+  "work-136": {
+    "file": "work-136-66rpg.jpg"
+  },
+  "work-137": {
+    "file": "work-137-66rpg.jpg"
+  },
+  "work-057": {
+    "file": "work-057-66rpg.jpg"
+  },
+  "work-082": {
+    "file": "work-082-66rpg.jpg"
+  },
+  "work-035": {
+    "file": "work-035-66rpg.jpg"
   }
 }
