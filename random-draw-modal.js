@@ -169,7 +169,7 @@
 
     let art=modal.querySelector('.draw-art');
     if(!art){art=document.createElement('div');art.className='cover draw-art';modal.querySelector('.random-draw-modal__body').prepend(art)}
-    const src=window.gardenCover?.(w.id);
+    const src=(window.archiveCoverSrc && window.archiveCoverSrc(w.id)) || window.gardenCover?.(w.id);
     art.hidden=!src;art.replaceChildren();art.classList.remove('phone-banner');
     if(src){const image=new Image();image.alt='';image.src=src;art.append(image)}
     modal.querySelector('#randomWorkPill').textContent = [w.platform || '同人', w.status].filter(Boolean).join(' · ');

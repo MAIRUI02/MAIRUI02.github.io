@@ -120,7 +120,7 @@
     const el = ensureEgg();
     el.hidden = false;
     requestAnimationFrame(() => el.classList.add('is-open'));
-    el.querySelector('.garden-egg__photo img').src = (window.gardenCover && window.gardenCover(w.id)) || ('assets/covers/' + w.id + '.jpg');
+    el.querySelector('.garden-egg__photo img').src = (window.archiveCoverSrc && window.archiveCoverSrc(w.id)) || (window.gardenCover && window.gardenCover(w.id)) || ('assets/covers/' + w.id + '.jpg');
     el.querySelector('.garden-egg__title').textContent = w.name;
     el.querySelector('.garden-egg__pitch').textContent = eggPitch(w);
     el.querySelector('.garden-egg__go').href = 'works/' + w.id + '.html';
@@ -164,30 +164,43 @@
   order.addEventListener('change', sortShelf);
   sortShelf();
   const shelf = document.getElementById('room-updates');
-  for (const card of cards) {
-    const work = metadata.get(idOf(card));
-    const image = card.querySelector('.cover img');
-    if (!image || !work) continue;
-    const link = document.createElement('a');
-    link.href = card.querySelector('a').getAttribute('href');
-    const tags = (work.tags || []).filter(Boolean).slice(0, 3);
-    const details = tags.length ? tags : [work.platform, work.status].filter(Boolean);
-    link.dataset.details = details.join(' · ') || work.updated;
-    link.setAttribute('aria-label', [work.name, link.dataset.details].join('，'));
-    const cover = image.cloneNode(false);
-    cover.removeAttribute('style');
-    cover.alt = work.name;
-    cover.loading = shelf.childElementCount < 6 ? 'eager' : 'lazy';
-    const frame = image.closest('.cover');
-    if (frame.classList.contains('phone-banner')) {
-      link.classList.add('phone-banner');
-      for (const key of ['--banner-ratio', '--banner-offset']) {
-        link.style.setProperty(key, frame.style.getPropertyValue(key));
+  // 「最近更新」轮播的封面跟随作品页：等 cover-mapping 应用完新封面后再克隆卡片封面，
+  // 否则会拿到 HTML 里残留的旧封面。
+  function buildRecentUpdates() {
+    if (!shelf || shelf.dataset.built === 'true') return;
+    for (const card of cards) {
+      const work = metadata.get(idOf(card));
+      const image = card.querySelector('.cover img');
+      if (!image || !work) continue;
+      const link = document.createElement('a');
+      link.href = card.querySelector('a').getAttribute('href');
+      const tags = (work.tags || []).filter(Boolean).slice(0, 3);
+      const details = tags.length ? tags : [work.platform, work.status].filter(Boolean);
+      link.dataset.details = details.join(' · ') || work.updated;
+      link.setAttribute('aria-label', [work.name, link.dataset.details].join('，'));
+      const cover = image.cloneNode(false);
+      cover.removeAttribute('style');
+      cover.alt = work.name;
+      cover.loading = shelf.childElementCount < 6 ? 'eager' : 'lazy';
+      const frame = image.closest('.cover');
+      if (frame.classList.contains('phone-banner')) {
+        link.classList.add('phone-banner');
+        for (const key of ['--banner-ratio', '--banner-offset']) {
+          link.style.setProperty(key, frame.style.getPropertyValue(key));
+        }
       }
+      link.append(cover);
+      shelf.append(link);
+      if (shelf.childElementCount === 12) break;
     }
-    link.append(cover);
-    shelf.append(link);
-    if (shelf.childElementCount === 12) break;
+    shelf.dataset.built = 'true';
+    window.__archiveRoomUpdatesReady = true;
+    document.dispatchEvent(new Event('archive:room-updates-ready'));
+  }
+  if (window.__archiveCoversApplied) buildRecentUpdates();
+  else {
+    document.addEventListener('archive:covers-applied', buildRecentUpdates, { once: true });
+    setTimeout(buildRecentUpdates, 4000);
   }
   // 最近更新：为最新收录的 3 部作品加上纸胶带 NEW 角标
   const newestIds = new Set(

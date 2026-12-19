@@ -4,18 +4,23 @@ import LogoLoop from './LogoLoop';
 
 const shelf = document.querySelector('#room-updates');
 const toggle = document.querySelector('#loop-toggle');
-const books = Array.from(shelf.querySelectorAll('a'), link => {
-  const image = link.querySelector('img');
-  return {
-    href: link.getAttribute('href'), title: image.alt.trim(), alt: link.getAttribute("aria-label"),
-    details: link.dataset.details,
-    src: image.getAttribute('src'),
-    ratio:link.style.getPropertyValue('--banner-ratio'),
-    offset:link.style.getPropertyValue('--banner-offset')
-  };
-});
 
-if (books.length && window.ResizeObserver) {
+let started = false;
+function start() {
+  if (started || !shelf) return;
+  const books = Array.from(shelf.querySelectorAll('a'), link => {
+    const image = link.querySelector('img');
+    return {
+      href: link.getAttribute('href'), title: image.alt.trim(), alt: link.getAttribute("aria-label"),
+      details: link.dataset.details,
+      src: image.getAttribute('src'),
+      ratio:link.style.getPropertyValue('--banner-ratio'),
+      offset:link.style.getPropertyValue('--banner-offset')
+    };
+  });
+  if (!books.length || !window.ResizeObserver) return;
+  started = true;
+
   const root = createRoot(shelf);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = motion.matches;
@@ -71,4 +76,11 @@ if (books.length && window.ResizeObserver) {
     render();
   }).observe(shelf);
   render();
+}
+
+// 等首页把「最近更新」封面填好（与作品页同步）后再读取，避免快照到旧封面。
+if (window.__archiveRoomUpdatesReady) start();
+else {
+  document.addEventListener('archive:room-updates-ready', start, { once: true });
+  setTimeout(start, 5000);
 }

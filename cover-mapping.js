@@ -78,6 +78,14 @@
     ]);
     applyCards(mapping, overrides);
     applyDetail(mapping, overrides);
+    // 把作品页实际使用的封面地址暴露给首页（最近更新、抽签彩蛋、随手翻一部），
+    // 保证这些位置显示与作品页一致的封面。
+    window.archiveCoverSrc = function (workId) {
+      const entry = mapping[workId];
+      return entry && entry.file ? coverDir + encodeURIComponent(entry.file) + "?v=" + cacheKey : "";
+    };
+    window.__archiveCoversApplied = true;
+    document.dispatchEvent(new Event("archive:covers-applied"));
   }
 
   if (document.readyState === "loading") {
