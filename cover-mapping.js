@@ -239,3 +239,41 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once:true });
   else start();
 })();
+
+/* Work detail pages: highlight dialogue wrapped in “ ” so lines stand out from the prose. */
+(() => {
+  if (!/\/works\/work-\d+\.html$/i.test(location.pathname)) return;
+  const start = () => {
+    const repo = document.querySelector('.detail .repo');
+    if (!repo) return;
+    const walker = document.createTreeWalker(repo, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || node.nodeValue.indexOf('“') === -1) return NodeFilter.FILTER_REJECT;
+        if (node.parentNode && node.parentNode.closest('.kicker, .repo-dialogue')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const targets = [];
+    while (walker.nextNode()) targets.push(walker.currentNode);
+    for (const node of targets) {
+      const text = node.nodeValue;
+      const pattern = /“[\s\S]*?”/g;
+      const frag = document.createDocumentFragment();
+      let last = 0, match, changed = false;
+      while ((match = pattern.exec(text))) {
+        changed = true;
+        if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+        const span = document.createElement('span');
+        span.className = 'repo-dialogue';
+        span.textContent = match[0];
+        frag.appendChild(span);
+        last = match.index + match[0].length;
+      }
+      if (!changed) continue;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once:true });
+  else start();
+})();

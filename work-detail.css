@@ -152,6 +152,11 @@ body {
   font-family: "FZLTSJW", "Noto Serif SC", "Songti SC", "SimSun", serif !important;
 }
 
+/* 5. Dialogue wrapped in “ ” is highlighted in ink blue (see cover-mapping.js span). */
+.detail .repo .repo-dialogue {
+  color: #466286;
+}
+
 @media (max-width: 760px) {
   .work-nav { margin-top: 36px; }
   .work-nav__link { font-size: 14px; padding: 7px 13px; }
