@@ -138,6 +138,20 @@ body {
   .work-nav__link { transition: none; }
 }
 
+/* 4. Long repo body text uses the bundled 方正兰亭宋简 (FZLTSJW) display font.
+   The imported Notion HTML carries inline font-family per block, so the rule
+   must be !important to win; the small REPO / PLAY NOTES label keeps its mono look. */
+@font-face {
+  font-family: "FZLTSJW";
+  src: url("./FZLTSJW.TTF") format("truetype");
+  font-display: swap;
+}
+
+.detail .repo,
+.detail .repo :not(.kicker) {
+  font-family: "FZLTSJW", "Noto Serif SC", "Songti SC", "SimSun", serif !important;
+}
+
 @media (max-width: 760px) {
   .work-nav { margin-top: 36px; }
   .work-nav__link { font-size: 14px; padding: 7px 13px; }
