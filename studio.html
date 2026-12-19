@@ -506,6 +506,36 @@
       border: 1px solid #d9ccbe;
       vertical-align: middle;
     }
+    [hidden] {display:none!important}
+    .auth-overlay {overflow:auto}
+    .auth-modal {margin:auto;box-sizing:border-box;overflow-wrap:anywhere}
+    .auth-modal a {color:var(--studio-wine);line-height:2.5}
+    @media(max-width:680px){
+      .studio-nav {padding:10px 12px}
+      .studio-nav__brand,#authStatusText,.studio-kicker {display:none}
+      .studio-nav__left,.studio-nav__right {gap:6px}
+      .studio-nav__back,.studio-btn {white-space:nowrap}
+      .studio-container {margin:18px auto;padding:0 12px 64px}
+      .studio-title {font-size:22px}
+      .studio-tabs {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+      .studio-tab-btn {font-size:13px;padding:10px 2px;min-height:44px}
+      .studio-card {padding:16px 12px}
+      .studio-card__title {flex-wrap:wrap;gap:8px}
+      .studio-field,.studio-input,.studio-container form * {min-width:0}
+      .studio-input,.studio-container select,.studio-container textarea {font-size:16px!important;max-width:100%;box-sizing:border-box}
+      .studio-btn {min-height:40px}
+      .works-table,.works-table tbody {display:block;width:100%;min-width:0}
+      .works-table thead {display:none}
+      .works-table tr {display:grid;grid-template-columns:56px 1fr 1fr;gap:5px;border-bottom:1px solid var(--studio-border);padding:14px 0}
+      .works-table tbody td {border:0;padding:0;overflow-wrap:anywhere;white-space:normal}
+      .works-table td:first-child,.works-table td:nth-child(7) {display:none}
+      .works-table td:nth-child(2) {grid-column:1;grid-row:1/4}
+      .works-table td:nth-child(3),.works-table td:nth-child(6) {grid-column:2/-1}
+      .works-table td:last-child {grid-column:1/-1;display:flex;gap:8px}
+      .works-table td .studio-btn {flex:1;font-size:14px!important;justify-content:center}
+      .works-table [data-edit-work] {background:var(--studio-wine);color:white}
+    }
+    @media(max-width:375px){.studio-nav__pill{display:none}}
   </style>
 </head>
 <body>
@@ -838,20 +868,27 @@
   <div class="studio-toast" id="studioToast"></div>
 
   <link rel="stylesheet" href="play-notes.css">
+  <script src="studio-online.js"></script>
   <script src="play-notes.js"></script>
   <script>
     (() => {
-      if (!['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
-        document.querySelector('.auth-modal').innerHTML = `
-          <h3>馆主工作台</h3>
-          <p>作品手记与馆主介绍在本机编辑。请先运行项目里的 start-studio.bat，再打开工作台。</p>
-          <a class="studio-btn studio-btn--primary" href="http://127.0.0.1:3000/studio.html?v=notes1" target="_blank" rel="noopener noreferrer">打开本机工作台</a>
-          <p style="margin-top:18px"><a href="profile.html">返回关于馆主</a></p>`;
-        document.getElementById('authOverlay').style.display='flex';
-        return;
+      const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+      const fetch = online ? (...args) => StudioOnline.request(...args) : window.fetch.bind(window);
+      if (online) {
+        document.querySelector('.auth-modal h3').textContent = '馆主工作台';
+        document.querySelector('.auth-modal p').innerHTML = '使用 GitHub 细粒度令牌登录，仅授权 MAIRUI02.github.io 仓库的 Contents 读写权限。令牌仅在本页使用。<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a> · <a href="profile.html">返回关于馆主</a>';
+        const input = document.getElementById('passcodeInput');
+        input.placeholder = '粘贴 GitHub 令牌';
+        input.autocomplete = 'off';
+        input.setAttribute('aria-label',input.placeholder);
+        document.getElementById('changePasscodeBtn').hidden = true;
+        document.querySelector('#tab-settings .studio-card').hidden = true;
+        document.querySelector('.studio-subtitle').textContent = '保存后将提交至 GitHub，网站部署完成后公开显示。';
+        document.getElementById('saveProfile').textContent = '保存并发布介绍';
+        document.getElementById('publishBtn').textContent = '发布新作品';
       }
       const STORAGE_KEY = 'archive_studio_token';
-      let currentToken = localStorage.getItem(STORAGE_KEY) || '';
+      let currentToken = online ? '' : localStorage.getItem(STORAGE_KEY) || '';
       let selectedTags = [];
       let coverBase64 = null;
       let allWorksData = [];
@@ -891,7 +928,10 @@
 
       async function doLogin() {
         const passcode = passcodeInput.value.trim();
-        if (!passcode) return;
+        if (!passcode || authSubmitBtn.disabled) return;
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = '正在验证…';
+        passcodeInput.value = '';
         try {
           const res = await fetch('/api/admin/login', {
             method: 'POST',
@@ -901,7 +941,7 @@
           const data = await res.json();
           if (data.success && data.token) {
             currentToken = data.token;
-            localStorage.setItem(STORAGE_KEY, currentToken);
+            if (!online) localStorage.setItem(STORAGE_KEY, currentToken);
             authOverlay.style.display = 'none';
             showToast('馆主验证成功，欢迎回来！');
             loadInitialData();
@@ -909,7 +949,10 @@
             alert(data.error || '口令错误，请重试');
           }
         } catch (err) {
-          alert('网络请求失败');
+          alert('连接失败，请检查网络并刷新页面重试。');
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = '验证身份并进入';
         }
       }
 
@@ -919,6 +962,7 @@
       });
 
       document.getElementById('logoutBtn').addEventListener('click', () => {
+        if (online) return location.reload();
         localStorage.removeItem(STORAGE_KEY);
         currentToken = '';
         authOverlay.style.display = 'flex';
@@ -963,7 +1007,7 @@
           profileNotes.saved();
           profileRevision=result.revision;
           profileNotes.open('curator',result.html);
-          showToast('馆主介绍已保存到本机，发布 profile.html 后线上生效。');
+          showToast((online ? '介绍已提交，等待网站部署。' : '馆主介绍已保存到本机，发布 profile.html 后线上生效。'));
         } catch(error) {profileStatus.textContent=error.message;}
         finally {profileHost.inert=false;saveProfile.disabled=false;}
       };
@@ -1135,7 +1179,9 @@
         try {
           const res = await fetch('/api/admin/works');
           const data = await res.json();
+          if (!res.ok) throw Error(data.error);
           allWorksData = data.works || [];
+          loadWorksTable(document.getElementById('manageSearchInput').value.trim());
           await loadTagLibrary();
           document.getElementById('totalWorksCount').textContent = allWorksData.length;
           if (!editingId) document.getElementById('nextIdBadge').textContent = `分配档案号：${data.nextId}`;
@@ -1156,7 +1202,7 @@
         notes.open('new');
         document.getElementById('cancelEditBtn').hidden = true;
         document.getElementById('resetBtn').hidden = false;
-        document.getElementById('publishBtn').textContent = '保存新作品到本机';
+        document.getElementById('publishBtn').textContent = (online ? '发布新作品' : '保存新作品到本机');
         previewImg.src = 'assets/covers/work-001.png'; updatePreviewTransform();
         loadInitialData();
       }
@@ -1166,7 +1212,7 @@
         if (deleteButton) {
           const id = deleteButton.dataset.deleteWork;
           const workName = deleteButton.dataset.workName || id;
-          if (!confirm(`确定要删除「${workName}」吗？\n\n这会从本机数据库、作品详情页及封面映射中移除该作品。此操作无法在 Studio 内撤销。`)) return;
+          if (!confirm(`确定要删除「${workName}」吗？\n\n这会从作品库、作品详情页及封面映射中移除该作品。此操作无法在 Studio 内撤销。`)) return;
           deleteButton.disabled = true;
           deleteButton.textContent = '删除中…';
           try {
@@ -1211,7 +1257,7 @@
           notes.open(w.id, w.repoHtml || '');
           document.getElementById('cancelEditBtn').hidden = false;
           document.getElementById('resetBtn').hidden = true;
-          document.getElementById('publishBtn').textContent = '保存修改到本机';
+          document.getElementById('publishBtn').textContent = (online ? '保存并发布修改' : '保存修改到本机');
           document.getElementById('nextIdBadge').textContent = '正在编辑：' + w.id;
           document.querySelector('[data-tab="create"]').click();
           createForm.scrollIntoView({behavior:'smooth'});
@@ -1228,7 +1274,7 @@
 
         const publishBtn = document.getElementById('publishBtn');
         publishBtn.disabled = true;
-        publishBtn.textContent = '正在保存到本机…';
+        publishBtn.textContent = (online ? '正在提交…' : '正在保存到本机…');
 
         const payload = {
           name,
@@ -1262,8 +1308,9 @@
 
           if (result.success) {
             notes.saved();
-            showToast('已保存到本机，上传 GitHub 后网站才会更新。');
-            if (confirm(`作品已保存到本机（${result.work.id}）。上传 GitHub 后网站才会更新。\n\n是否立即打开该作品详情页进行查阅？`)) {
+            if (online) showToast('作品已提交，等待网站部署。');
+            else showToast('已保存到本机，上传 GitHub 后网站才会更新。');
+            if (!online && confirm(`作品已保存到本机（${result.work.id}）。上传 GitHub 后网站才会更新。\n\n是否立即打开该作品详情页进行查阅？`)) {
               window.open(result.detailUrl, '_blank');
             }
             finishEditing();
@@ -1274,7 +1321,7 @@
           alert(err.message || '请求出错，请重试');
         } finally {
           publishBtn.disabled = false;
-          publishBtn.textContent = editingId ? '保存修改到本机' : '保存新作品到本机';
+          publishBtn.textContent = editingId ? (online ? '保存并发布修改' : '保存修改到本机') : (online ? '发布新作品' : '保存新作品到本机');
         }
       });
 
