@@ -1,0 +1,5287 @@
+[
+  {
+    "id": "work-001",
+    "name": "《【HP】If I Die Young》",
+    "currentFile": null,
+    "status": "none",
+    "gindex": 1437816,
+    "matchedName": "【HP】When we're young",
+    "author": "良弥",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/ffaf06cfb71963467d41c8991184a3b2.png",
+    "score": 0.431,
+    "query": "【HP】If I Die Young",
+    "saved": null,
+    "candidates": [
+      {
+        "gindex": 1437816,
+        "name": "【HP】When we're young",
+        "author": "良弥",
+        "score": 0.431,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ffaf06cfb71963467d41c8991184a3b2.png"
+      },
+      {
+        "gindex": 96410,
+        "name": "【GOT7】Forever Young I(完结）",
+        "author": "Tracylam",
+        "score": 0.4,
+        "icon": "https://pic.cgyouxi.com/orange/title/fe8de6955a9333e07b54e5d68d4a0516_74.jpg"
+      },
+      {
+        "gindex": 1679053,
+        "name": "【HP】YOUNG YOU 少年的你",
+        "author": "大鸡蛋",
+        "score": 0.377,
+        "icon": "https://pic.cgyouxi.com/orange/title/d48e667fcf5a48ae83d75b3d6ba11e57_35.jpg"
+      },
+      {
+        "gindex": 1561202,
+        "name": "【HP】BORN TO DIE",
+        "author": "春日白茶",
+        "score": 0.377,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/7327ea6428391dba4c4f7cb5bb447481.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-002",
+    "name": "《所言非虚》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1677363,
+    "matchedName": "【完结·GL】所言非虚",
+    "author": "夕与朝",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/999b67b5a864687138382c9fa649c49c.jpg",
+    "score": 0.85,
+    "query": "所言非虚",
+    "saved": "assets/covers/66rpg/work-002.jpg (506KB)",
+    "candidates": [
+      {
+        "gindex": 1677363,
+        "name": "【完结·GL】所言非虚",
+        "author": "夕与朝",
+        "score": 0.85,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/999b67b5a864687138382c9fa649c49c.jpg"
+      },
+      {
+        "gindex": 458836,
+        "name": "一个非虚非实的故事",
+        "author": "hg10377764",
+        "score": 0.175,
+        "icon": "https://pic.cgyouxi.com/orange/title/e5b136ae9097f445f61c4f3646348c5f_11.jpg"
+      },
+      {
+        "gindex": 1509302,
+        "name": "【BTS】所言皆利刃",
+        "author": "金好",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/d496dc3a8a148028fdeec655630a72f9.png"
+      },
+      {
+        "gindex": 1195277,
+        "name": "虚幻梦境",
+        "author": "LuckyGirl天天",
+        "score": 0.175,
+        "icon": "https://pic.cgyouxi.com/orange/title/1c0cfcf1932d20666e1492c32c5b6544_20.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-003",
+    "name": "《HP•榛子、苦艾酒和月光 上》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1678302,
+    "matchedName": "苦艾酒",
+    "author": "浅色.夕洛",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/3324bc3aaa6ada35805da812d0a05910.jpg",
+    "score": 0.8,
+    "query": "HP•榛子、苦艾酒和月光 上",
+    "saved": "assets/covers/66rpg/work-003.jpg (282KB)",
+    "candidates": [
+      {
+        "gindex": 1678302,
+        "name": "苦艾酒",
+        "author": "浅色.夕洛",
+        "score": 0.8,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3324bc3aaa6ada35805da812d0a05910.jpg"
+      },
+      {
+        "gindex": 1507229,
+        "name": "苦艾酒",
+        "author": "一翻星",
+        "score": 0.8,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/73f1cb2a0c9c691bbc4ea05dc73e3b30.png"
+      },
+      {
+        "gindex": 1585513,
+        "name": "HP • 榛子、苦艾酒和月光 • 上",
+        "author": "蛙三三w",
+        "score": 0.7,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/cb4ce3b72ed86b6a1fe7fd4ff0572bc2.jpg"
+      },
+      {
+        "gindex": 1684601,
+        "name": "HP • 榛子、苦艾酒和月光 • 下",
+        "author": "蛙三三w",
+        "score": 0.642,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a47f46c8ce761bd727e35fefc5e8b870.png"
+      }
+    ]
+  },
+  {
+    "id": "work-004",
+    "name": "《Elite精英》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1682400,
+    "matchedName": "Elite精英丨轻拿轻放",
+    "author": "JokerCookie",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/860bc8b7cf5fcb0af15617f9343c5fa9.png",
+    "score": 0.867,
+    "query": "Elite精英",
+    "saved": "assets/covers/66rpg/work-004.png (1589KB)",
+    "candidates": [
+      {
+        "gindex": 1682400,
+        "name": "Elite精英丨轻拿轻放",
+        "author": "JokerCookie",
+        "score": 0.867,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/860bc8b7cf5fcb0af15617f9343c5fa9.png"
+      },
+      {
+        "gindex": 1646885,
+        "name": "[BTS]精英战纪",
+        "author": "腿子哥.",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/f029ccc3fd6d8ec38da13a80c535e9be_7.jpg"
+      },
+      {
+        "gindex": 1257217,
+        "name": "精英计划",
+        "author": "茉末",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/bde9f9bc7550676210417c1236636924_21.jpg"
+      },
+      {
+        "gindex": 1525706,
+        "name": "精英的坠落",
+        "author": "hg85248062",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/6aca78d0a39a79f0ca822ba510e60c53_3.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-006",
+    "name": "《【THEBOYZ】虐文女主》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1678145,
+    "matchedName": "【THEBOYZ】虐文女主求生指南",
+    "author": "柏上月",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/e0ea4c6f4328cfe236c9e05db08f87b7.jpg",
+    "score": 0.897,
+    "query": "【THEBOYZ】虐文女主",
+    "saved": "assets/covers/66rpg/work-006.jpg (134KB)",
+    "candidates": [
+      {
+        "gindex": 1678145,
+        "name": "【THEBOYZ】虐文女主求生指南",
+        "author": "柏上月",
+        "score": 0.897,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/e0ea4c6f4328cfe236c9e05db08f87b7.jpg"
+      },
+      {
+        "gindex": 1603790,
+        "name": "当虐文女主醒悟后",
+        "author": "追忆离殇",
+        "score": 0.255,
+        "icon": "https://mxpic.cgyouxi.com/covermap/0c8f3d58b32e454cb1daec725f8e31571648959169239.jpeg?1648959171673"
+      },
+      {
+        "gindex": 1529132,
+        "name": "虐文女主成反派",
+        "author": "♪蜚语♪",
+        "score": 0.255,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3ebd128c2a28c910cf513c35d2830aa1.jpg"
+      },
+      {
+        "gindex": 1680008,
+        "name": "穿成虐文女主",
+        "author": "慕情深",
+        "score": 0.255,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ab198cba9ec147ca11421fe4cebe1e06.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-007",
+    "name": "《【全女】换乘恋爱》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1688675,
+    "matchedName": "换乘恋爱",
+    "author": "tcsdll",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/d4e52272088c7b3f882f93b5ba9238ff_6.jpg",
+    "score": 0.883,
+    "query": "【全女】换乘恋爱",
+    "saved": "assets/covers/66rpg/work-007.jpg (101KB)",
+    "candidates": [
+      {
+        "gindex": 1688675,
+        "name": "换乘恋爱",
+        "author": "tcsdll",
+        "score": 0.883,
+        "icon": "https://pic.cgyouxi.com/orange/title/d4e52272088c7b3f882f93b5ba9238ff_6.jpg"
+      },
+      {
+        "gindex": 1676682,
+        "name": "【全女】换乘恋爱x坐得下",
+        "author": "thov",
+        "score": 0.87,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4f931903267ee50fc106498f60fbd866.png"
+      },
+      {
+        "gindex": 1603184,
+        "name": "【恋综】换乘恋爱",
+        "author": "hg29802141",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f01e73e336dd37a0f5139fb4d027434d.jpg"
+      },
+      {
+        "gindex": 1612311,
+        "name": "TXT：换乘恋爱",
+        "author": "无糖珍奶",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/1705224073_3513.gif"
+      }
+    ]
+  },
+  {
+    "id": "work-008",
+    "name": "《欧美校园｜ HighSchoolRomance上》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1469442,
+    "matchedName": "欧美校园｜HighSchoolRomance上",
+    "author": "热妮娅",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/f5fa5e59c88f21f75ac0a04cde040731.jpg",
+    "score": 1,
+    "query": "欧美校园｜ HighSchoolRomance上",
+    "saved": "assets/covers/66rpg/work-008.jpg (954KB)",
+    "candidates": [
+      {
+        "gindex": 1469442,
+        "name": "欧美校园｜HighSchoolRomance上",
+        "author": "热妮娅",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f5fa5e59c88f21f75ac0a04cde040731.jpg"
+      },
+      {
+        "gindex": 1634595,
+        "name": "欧美校园｜HighSchoolRomance下",
+        "author": "热妮娅",
+        "score": 0.517,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/422003115f6ed0573e21e22b6412f610.png"
+      },
+      {
+        "gindex": 1687882,
+        "name": "【欧美校园】Heartbeat Signal",
+        "author": "薄荷香暖心",
+        "score": 0.396,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b55c5bd4128c357e029cf1d412aa264b.jpg"
+      },
+      {
+        "gindex": 1577507,
+        "name": "【欧美校园】Once Palpitation",
+        "author": "废墟与花",
+        "score": 0.335,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/5b361a442524846744a3c9ba62f5845d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-009",
+    "name": "《【隐秘的角落】广桥爱情故事》",
+    "currentFile": "work-009.webp",
+    "status": "exact",
+    "gindex": 1616626,
+    "matchedName": "【隐秘的角落】广桥爱情故事",
+    "author": "彤鹤TheRedCrane",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/96593d05b28b2f9b7eae3838638eba8d.jpg",
+    "score": 1,
+    "query": "【隐秘的角落】广桥爱情故事",
+    "saved": "assets/covers/66rpg/work-009.jpg (456KB)",
+    "candidates": [
+      {
+        "gindex": 1616626,
+        "name": "【隐秘的角落】广桥爱情故事",
+        "author": "彤鹤TheRedCrane",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/96593d05b28b2f9b7eae3838638eba8d.jpg"
+      },
+      {
+        "gindex": 444492,
+        "name": "【影视】隐秘的爱情",
+        "author": "hg17920584",
+        "score": 0.318,
+        "icon": "https://pic.cgyouxi.com/orange/title/da2780794fe6dc4a5b07749db1b46aaf_5.jpg"
+      },
+      {
+        "gindex": 1577455,
+        "name": "隐秘的告白",
+        "author": "hg97501112",
+        "score": 0.191,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/58445842aa72976490b905a836af8f50.jpg"
+      },
+      {
+        "gindex": 627807,
+        "name": "隐秘的子猫物语",
+        "author": "wangziaiju",
+        "score": 0.191,
+        "icon": "https://pic.cgyouxi.com/orange/title/462fb306b3cafb55a271d22a2628f544_5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-010",
+    "name": "《高分岐恋综·养鱼艺术家》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1556726,
+    "matchedName": "【恋综】养鱼艺术家",
+    "author": "虚势傻白甜",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1797304315_5844.gif",
+    "score": 0.89,
+    "query": "高分岐恋综·养鱼艺术家",
+    "saved": "assets/covers/66rpg/work-010.jpg (3968KB)",
+    "candidates": [
+      {
+        "gindex": 1556726,
+        "name": "【恋综】养鱼艺术家",
+        "author": "虚势傻白甜",
+        "score": 0.89,
+        "icon": "https://pic.cgyouxi.com/orange/title/1797304315_5844.gif"
+      },
+      {
+        "gindex": 1601043,
+        "name": "艺术家",
+        "author": "木鱼崽崽",
+        "score": 0.81,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4bfecd89101f962c87f073a0c48cdc58.png"
+      },
+      {
+        "gindex": 1629943,
+        "name": "高分歧恋综·养鱼艺术家",
+        "author": "单橙",
+        "score": 0.63,
+        "icon": "https://pic.cgyouxi.com/orange/title/1795703724_8275.gif"
+      },
+      {
+        "gindex": 1625273,
+        "name": "【番外篇恋综】茶艺艺术家-钓鱼",
+        "author": "虚势傻白甜",
+        "score": 0.382,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/747538ab28b8411768c18e686ef7cbc5.png"
+      }
+    ]
+  },
+  {
+    "id": "work-011",
+    "name": "《顶级练习生》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1147880,
+    "matchedName": "顶级练习生",
+    "author": "小丶炎",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/11718b1fe750dadf1f7d3fd9f6ecb764_38.jpg",
+    "score": 1,
+    "query": "顶级练习生",
+    "saved": "assets/covers/66rpg/work-011.jpg (107KB)",
+    "candidates": [
+      {
+        "gindex": 1147880,
+        "name": "顶级练习生",
+        "author": "小丶炎",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/11718b1fe750dadf1f7d3fd9f6ecb764_38.jpg"
+      },
+      {
+        "gindex": 1570336,
+        "name": "完结⭐顶级练习生",
+        "author": "青衣行酒me",
+        "score": 0.875,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202412/79031709_2ff682e95a7d81943d352e708d0c6ee5.gif"
+      },
+      {
+        "gindex": 1541783,
+        "name": "女团选秀·顶级练习生",
+        "author": "睿一一",
+        "score": 0.861,
+        "icon": "https://pic.cgyouxi.com/orange/title/1700810663_2365.gif"
+      },
+      {
+        "gindex": 1617293,
+        "name": "顶级小白莲",
+        "author": "奶茶不加冰~",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/462a2cba812a61189dba54bceb8a9558_7.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-012",
+    "name": "《谎言》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1206998,
+    "matchedName": "爱与谎言",
+    "author": "hg56274845",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/2af08d3340c7a8a29e4a43e9fcdd47ed_37.jpg",
+    "score": 0.85,
+    "query": "谎言",
+    "saved": "assets/covers/66rpg/work-012.jpg (351KB)",
+    "candidates": [
+      {
+        "gindex": 1206998,
+        "name": "爱与谎言",
+        "author": "hg56274845",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/2af08d3340c7a8a29e4a43e9fcdd47ed_37.jpg"
+      },
+      {
+        "gindex": 344645,
+        "name": "【短十】谎言",
+        "author": "百里里",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/a88905ff89c2709ad52c3af4f01ccf71_28.jpg"
+      },
+      {
+        "gindex": 1187160,
+        "name": "失落的谎言",
+        "author": "hg28956691",
+        "score": 0.83,
+        "icon": "https://pic.cgyouxi.com/orange/title/c3959ccf70e6d9ab587961dccad4fa22_34.jpg"
+      },
+      {
+        "gindex": 1028791,
+        "name": "情人节的谎言",
+        "author": "hg47124109",
+        "score": 0.817,
+        "icon": "https://pic.cgyouxi.com/orange/title/5b0d41f552c90d03a6c4cbe1e4061b52_4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-013",
+    "name": "《太初异闻录》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1569412,
+    "matchedName": "太初异闻录",
+    "author": "bleachers",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/00fbfa1e8e3043b0aa69eb9d567c0fcd.png",
+    "score": 1,
+    "query": "太初异闻录",
+    "saved": "assets/covers/66rpg/work-013.png (1574KB)",
+    "candidates": [
+      {
+        "gindex": 1569412,
+        "name": "太初异闻录",
+        "author": "bleachers",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/00fbfa1e8e3043b0aa69eb9d567c0fcd.png"
+      },
+      {
+        "gindex": 1678124,
+        "name": "32异闻录",
+        "author": "初夏洛阳",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/02022b16b299451d1eba213ddd1bf5dc_8.jpg"
+      },
+      {
+        "gindex": 1573405,
+        "name": "中南异闻录",
+        "author": "cg3089ig",
+        "score": 0.42,
+        "icon": "https://mxpic.cgyouxi.com/covermap/868cf59fb89e4e59aadbf15855500f271611192782152.jpeg?1611192783136"
+      },
+      {
+        "gindex": 1349728,
+        "name": "疯堂店异闻录",
+        "author": "hg41134056",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/38858e7f019ecf9ddec5a6c4223e9cb0_7.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-014",
+    "name": "《Free Day》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1669433,
+    "matchedName": "Free Day",
+    "author": "JokerCookie",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1763651436_9390.gif",
+    "score": 1,
+    "query": "Free Day",
+    "saved": "assets/covers/66rpg/work-014.jpg (1898KB)",
+    "candidates": [
+      {
+        "gindex": 1669433,
+        "name": "Free Day",
+        "author": "JokerCookie",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/1763651436_9390.gif"
+      }
+    ]
+  },
+  {
+    "id": "work-015",
+    "name": "《朱颜旧》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1665814,
+    "matchedName": "朱颜旧",
+    "author": "之呜朱",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/7a3aa3461413a44750bd00c19c812329.png",
+    "score": 1,
+    "query": "朱颜旧",
+    "saved": "assets/covers/66rpg/work-015.png (1199KB)",
+    "candidates": [
+      {
+        "gindex": 1665814,
+        "name": "朱颜旧",
+        "author": "之呜朱",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/7a3aa3461413a44750bd00c19c812329.png"
+      },
+      {
+        "gindex": 772279,
+        "name": "朱颜",
+        "author": "hg35364170",
+        "score": 0.883,
+        "icon": "https://pic.cgyouxi.com/orange/title/023e5a8ef9738f054caa6f7d563786c4_5.jpg"
+      },
+      {
+        "gindex": 1255742,
+        "name": "朱颜改",
+        "author": "hg39210544",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/e10144f9805463731ef33196b99305e6_19.jpg"
+      },
+      {
+        "gindex": 1599753,
+        "name": "朱颜企划",
+        "author": "hg104569468",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/45ef7d3aee0f9f794320b361afee1907.png"
+      }
+    ]
+  },
+  {
+    "id": "work-016",
+    "name": "《迷雾空城》",
+    "currentFile": "work-016.png",
+    "status": "exact",
+    "gindex": 1065224,
+    "matchedName": "迷雾空城",
+    "author": "舟宙",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/f3fff96ba8a1ff62ae1a93bb9340c5db_494.jpg",
+    "score": 1,
+    "query": "迷雾空城",
+    "saved": "assets/covers/66rpg/work-016.jpg (436KB)",
+    "candidates": [
+      {
+        "gindex": 1065224,
+        "name": "迷雾空城",
+        "author": "舟宙",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/f3fff96ba8a1ff62ae1a93bb9340c5db_494.jpg"
+      },
+      {
+        "gindex": 1591131,
+        "name": "迷雾",
+        "author": "hg47996164",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202107/77509244_4bcab6b5a6908d1da7433b86ade25c35.png"
+      },
+      {
+        "gindex": 1669365,
+        "name": "迷雾-流火",
+        "author": "微白恋人@",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1887fd7f8be47be05c8284df1bb3a316.jpg"
+      },
+      {
+        "gindex": 1632477,
+        "name": "迷雾重影",
+        "author": "第五启动",
+        "score": 0.35,
+        "icon": "https://mxpic.muccybook.com/covermap/c8c413cefddd4431b80b3dab9312b7b61679661807400.png?1679661811111"
+      }
+    ]
+  },
+  {
+    "id": "work-017",
+    "name": "《【HP】Beloved》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1599210,
+    "matchedName": "【HP】Beloved",
+    "author": "颂fjaka",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/dd57a44a3f32aa28ed3e30c946334723.jpg",
+    "score": 1,
+    "query": "【HP】Beloved",
+    "saved": "assets/covers/66rpg/work-017.jpg (237KB)",
+    "candidates": [
+      {
+        "gindex": 1599210,
+        "name": "【HP】Beloved",
+        "author": "颂fjaka",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/dd57a44a3f32aa28ed3e30c946334723.jpg"
+      },
+      {
+        "gindex": 1691809,
+        "name": "【HP】Love and Balance",
+        "author": "HP虐虐森",
+        "score": 0.509,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/cc6991961cfa2a66256265d0b23a2c97.jpg"
+      },
+      {
+        "gindex": 1651794,
+        "name": "9f9l Beloved Doll",
+        "author": "就要噼里啪啦",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/872fd612e2e1d6203a9560caa191e937.jpg"
+      },
+      {
+        "gindex": 1673133,
+        "name": "Don Quijote",
+        "author": "cg2666hp",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/aa4158f1d6a92a1bf5b14872810b154e_17.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-018",
+    "name": "《执月画山海》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1558533,
+    "matchedName": "执月画山海",
+    "author": "似墨非墨",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/8eecd75fba67550f4de82a46576565a6.png",
+    "score": 1,
+    "query": "执月画山海",
+    "saved": "assets/covers/66rpg/work-018.png (1508KB)",
+    "candidates": [
+      {
+        "gindex": 1558533,
+        "name": "执月画山海",
+        "author": "似墨非墨",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/8eecd75fba67550f4de82a46576565a6.png"
+      },
+      {
+        "gindex": 1325087,
+        "name": "山海月明",
+        "author": "楚清澜",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/15e98f260b8a3bdd56f253e014dd7be2_10.jpg"
+      },
+      {
+        "gindex": 408540,
+        "name": "云月画心",
+        "author": "橙娘孤儿院",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/bebc9de3ff217695a6eb8285156ea7bf_105.jpg"
+      },
+      {
+        "gindex": 1361082,
+        "name": "【山海经】观沧海",
+        "author": "七夏薄荷",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/38838fcd864ef6b55b0c1c2c99c064a1_13.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-019",
+    "name": "《【HP】第八夜》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1632646,
+    "matchedName": "【HP】第八夜",
+    "author": "慎之介君",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/510883d5e6d62452a00e246200f19b83.png",
+    "score": 1,
+    "query": "【HP】第八夜",
+    "saved": "assets/covers/66rpg/work-019.png (493KB)",
+    "candidates": [
+      {
+        "gindex": 1632646,
+        "name": "【HP】第八夜",
+        "author": "慎之介君",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/510883d5e6d62452a00e246200f19b83.png"
+      },
+      {
+        "gindex": 134500,
+        "name": "【HP】第八件魂器",
+        "author": "秋叶静美",
+        "score": 0.4,
+        "icon": "https://pic.cgyouxi.com/orange/title/c9573ca576e2cd6fe32241c4754a06e6_36.jpg"
+      },
+      {
+        "gindex": 1613501,
+        "name": "【HP×AOT】第八个魂器：开端",
+        "author": "REDRUM",
+        "score": 0.215,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4a68e638c9be7654ac53cbb3894188c8.png"
+      },
+      {
+        "gindex": 1676529,
+        "name": "【HP×AOT】第八个魂器：根源",
+        "author": "REDRUM",
+        "score": 0.215,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/cf72a4b17f0ec19b7a0a93ea790d5733.png"
+      }
+    ]
+  },
+  {
+    "id": "work-024",
+    "name": "《财阀女的生存之道》⚠️🈲nzd",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1676560,
+    "matchedName": "财阀女的生存之道",
+    "author": "沨与沼澤",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/32b33b67502cfbf32414cb53149f77b7.png",
+    "score": 1,
+    "query": "财阀女的生存之道",
+    "saved": "assets/covers/66rpg/work-024.png (411KB)",
+    "candidates": [
+      {
+        "gindex": 1676560,
+        "name": "财阀女的生存之道",
+        "author": "沨与沼澤",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/32b33b67502cfbf32414cb53149f77b7.png"
+      },
+      {
+        "gindex": 1259113,
+        "name": "穿越生存之道",
+        "author": "猫01",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/3fe239a8da7d2dfebda3852bb00c69ab_73.jpg"
+      },
+      {
+        "gindex": 1030193,
+        "name": "娱乐圈之生存之道",
+        "author": "小奶包_勋勋",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/5fb6914a3c39fea77214d6b3a3f7ac8f_7.jpg"
+      },
+      {
+        "gindex": 1691112,
+        "name": "财阀次女二三式",
+        "author": "YKookie7o",
+        "score": 0.262,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/_b6ea0d8bfac9c6658a153a647bdd1ad3.png"
+      }
+    ]
+  },
+  {
+    "id": "work-025",
+    "name": "《红娘大师》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1164269,
+    "matchedName": "红娘大师",
+    "author": "配音小夏",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/4745c1a76d1fa678e11eb98942dbe12a_103.jpg",
+    "score": 1,
+    "query": "红娘大师",
+    "saved": "assets/covers/66rpg/work-025.jpg (409KB)",
+    "candidates": [
+      {
+        "gindex": 1164269,
+        "name": "红娘大师",
+        "author": "配音小夏",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/4745c1a76d1fa678e11eb98942dbe12a_103.jpg"
+      },
+      {
+        "gindex": 1423930,
+        "name": "小红娘",
+        "author": "笙歌zzz",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/e4d96e0d28a354dca9f066ee8b1de397_29.jpg"
+      },
+      {
+        "gindex": 1208557,
+        "name": "入梦红娘",
+        "author": "小八喵",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/036a8e78b59a2322fa6962c941541036_38.jpg"
+      },
+      {
+        "gindex": 1368329,
+        "name": "公主是红娘",
+        "author": "hg61020958",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/cd03203487f896a88472990b4ef88d29_12.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-026",
+    "name": "《【上】恶女成神录》⚠️🈲nzd",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1677310,
+    "matchedName": "【完结】恶女成神录·上",
+    "author": "ElvenTree",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1755446729_5948.gif",
+    "score": 0.875,
+    "query": "恶女成神录",
+    "saved": "assets/covers/66rpg/work-026.jpg (5052KB)",
+    "candidates": [
+      {
+        "gindex": 1677310,
+        "name": "【完结】恶女成神录·上",
+        "author": "ElvenTree",
+        "score": 0.875,
+        "icon": "https://pic.cgyouxi.com/orange/title/1755446729_5948.gif"
+      },
+      {
+        "gindex": 1686403,
+        "name": "【完结】恶女成神录·下",
+        "author": "TinyTree",
+        "score": 0.875,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/6b48f483e9cf958f13be6c0d87cfe386.jpg"
+      },
+      {
+        "gindex": 1577127,
+        "name": "兔女的成神之路",
+        "author": "Danai大奈",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/9ac25fbb7fbcd14b3486e8c6f24e516b.png"
+      },
+      {
+        "gindex": 1544391,
+        "name": "穿成恶毒作妖女配",
+        "author": "·深渊·",
+        "score": 0.262,
+        "icon": "https://mxpic.cgyouxi.com/covermap/f95eed2644894de08de9402cfa6389af.jpeg?1593065654453"
+      }
+    ]
+  },
+  {
+    "id": "work-027",
+    "name": "《Utopia-新山海经》⚠️🈲nzd",
+    "currentFile": "work-027.png",
+    "status": "probable",
+    "gindex": 1676540,
+    "matchedName": "【闵番】Utopia·新山海经",
+    "author": "Jkhyun1",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1785417160_8115.gif",
+    "score": 0.917,
+    "query": "Utopia-新山海经",
+    "saved": "assets/covers/66rpg/work-027.jpg (4316KB)",
+    "candidates": [
+      {
+        "gindex": 1676540,
+        "name": "【闵番】Utopia·新山海经",
+        "author": "Jkhyun1",
+        "score": 0.917,
+        "icon": "https://pic.cgyouxi.com/orange/title/1785417160_8115.gif"
+      },
+      {
+        "gindex": 511018,
+        "name": "山海经",
+        "author": "hg18414256",
+        "score": 0.81,
+        "icon": "https://pic.cgyouxi.com/orange/title/2684f834e53cbc29b6abdcc131792fb6_229.jpg"
+      },
+      {
+        "gindex": 679038,
+        "name": "山海经",
+        "author": "杨烁的瑶瑶",
+        "score": 0.81,
+        "icon": "https://pic.cgyouxi.com/orange/title/e2119e9f61884bfc9da86e20f535681c_6.jpg"
+      },
+      {
+        "gindex": 1372003,
+        "name": "山海经囧事—我把讹兽次掉惹TAT",
+        "author": "酿酒师青衣",
+        "score": 0.25,
+        "icon": "https://pic.cgyouxi.com/orange/title/db90b1def514cedf66f8c2436c3c5890_18.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-028",
+    "name": "《弥赛亚》⚠️🈲nzd",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1685185,
+    "matchedName": "【闵线】弥赛亚",
+    "author": "Jkhyun1",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/ffff798a0740ed14cb30579663024a43.jpg",
+    "score": 0.87,
+    "query": "弥赛亚",
+    "saved": "assets/covers/66rpg/work-028.jpg (581KB)",
+    "candidates": [
+      {
+        "gindex": 1685185,
+        "name": "【闵线】弥赛亚",
+        "author": "Jkhyun1",
+        "score": 0.87,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ffff798a0740ed14cb30579663024a43.jpg"
+      },
+      {
+        "gindex": 849827,
+        "name": "亚诺",
+        "author": "hg21818637",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/cb8fb829a6e1f87386809f54e71ece57_25.jpg"
+      },
+      {
+        "gindex": 13908,
+        "name": "欧非亚之月",
+        "author": "安娜塔西亚",
+        "score": 0.14,
+        "icon": "https://pic.cgyouxi.com/orange/title/922507289dcc76c6b03b82b853af6831_83.jpg"
+      },
+      {
+        "gindex": 1664667,
+        "name": "【热血】逃出亚卡拉",
+        "author": "桃乐乐乐派",
+        "score": 0.1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1f3c47435cf966d5f6c3cb4cac478991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-029",
+    "name": "《并不十分娱乐圈2》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1076893,
+    "matchedName": "并不十分娱乐圈2",
+    "author": "姬少倾在写版",
+    "coverUrl": "https://pic.cgyouxi.com/orange/upload/202608/112450496_f5a8f25cce5b9ee205c3bb2fac5d19c0.jpg",
+    "score": 1,
+    "query": "并不十分娱乐圈2",
+    "saved": "assets/covers/66rpg/work-029.jpg (464KB)",
+    "candidates": [
+      {
+        "gindex": 1076893,
+        "name": "并不十分娱乐圈2",
+        "author": "姬少倾在写版",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202608/112450496_f5a8f25cce5b9ee205c3bb2fac5d19c0.jpg"
+      },
+      {
+        "gindex": 433668,
+        "name": "并不十分娱乐圈",
+        "author": "姬少倾在写版",
+        "score": 0.925,
+        "icon": "https://pic.cgyouxi.com/orange/title/8b814ee0f18d60e4968f99a4e48a5676_462.jpg"
+      },
+      {
+        "gindex": 1286696,
+        "name": "娱乐圈不娱乐",
+        "author": "Shmily_Kai",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/3b3feb20cea8a3a7693aa2c9758886fe_94.jpg"
+      },
+      {
+        "gindex": 1527984,
+        "name": "【L2】刑侦娱乐圈",
+        "author": "hg56933148",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/0d5f43a2069b437dd3302ded211c45c0_19.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-030",
+    "name": "《请月垂怜》",
+    "currentFile": null,
+    "status": "none",
+    "gindex": 1688958,
+    "matchedName": "怜月劫",
+    "author": "1754448313",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/668408f2d36c5c5f5f9a81862a97fd0c_2.jpg",
+    "score": 0.35,
+    "query": "请月垂怜",
+    "saved": null,
+    "candidates": [
+      {
+        "gindex": 1688958,
+        "name": "怜月劫",
+        "author": "1754448313",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/668408f2d36c5c5f5f9a81862a97fd0c_2.jpg"
+      },
+      {
+        "gindex": 1689877,
+        "name": "今夜垂怜维纳斯",
+        "author": "Rola大魔王",
+        "score": 0.2,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4b66fa4d46bcda0ffe4e532b1f417916.jpg"
+      },
+      {
+        "gindex": 1697260,
+        "name": "Miserere·垂怜",
+        "author": "雾夏渡风",
+        "score": 0.2,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b809c17346ad01b3b3798888b2699b07.jpg"
+      },
+      {
+        "gindex": 1677218,
+        "name": "【封神】我求上天多垂怜（完）",
+        "author": "艾草碎冰",
+        "score": 0.14,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b86694214dfb9e70eab3fee14ea64053.png"
+      }
+    ]
+  },
+  {
+    "id": "work-031",
+    "name": "《故意亲密》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1599538,
+    "matchedName": "故意亲密❀全文完结",
+    "author": "不见烟楼子",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1796548888_2034.gif",
+    "score": 0.839,
+    "query": "故意亲密",
+    "saved": "assets/covers/66rpg/work-031.jpg (4855KB)",
+    "candidates": [
+      {
+        "gindex": 1599538,
+        "name": "故意亲密❀全文完结",
+        "author": "不见烟楼子",
+        "score": 0.839,
+        "icon": "https://pic.cgyouxi.com/orange/title/1796548888_2034.gif"
+      },
+      {
+        "gindex": 1427363,
+        "name": "亲密爱人",
+        "author": "最后的麻山.",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/f521716397572e6f9c18cbbfe2c9fce0_135.jpg"
+      },
+      {
+        "gindex": 1603000,
+        "name": "绝对亲密",
+        "author": "金白柒",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/72ce16e7db1c6584e967d7b6b558fc83_4.jpg"
+      },
+      {
+        "gindex": 1693365,
+        "name": "【金硕珍】非亲密爱人",
+        "author": "宇智菠萝柚",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/59ebb9ea6aca40b725a1ff0e7f25ab25.png"
+      }
+    ]
+  },
+  {
+    "id": "work-032",
+    "name": "《饭饭之交》",
+    "currentFile": null,
+    "status": "none",
+    "gindex": 1552979,
+    "matchedName": "简简爱吃饭",
+    "author": "hg18037234",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/869aa0f370813332ef0cdd7ac63c4ca0.jpg",
+    "score": 0.175,
+    "query": "饭饭之交",
+    "saved": null,
+    "candidates": [
+      {
+        "gindex": 1552979,
+        "name": "简简爱吃饭",
+        "author": "hg18037234",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/869aa0f370813332ef0cdd7ac63c4ca0.jpg"
+      },
+      {
+        "gindex": 1698649,
+        "name": "食味饭馆",
+        "author": "hg52571660",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3a85a3d92807ead8702b3cae01e9e22e_22.jpg"
+      },
+      {
+        "gindex": 1634044,
+        "name": "穿越之我在末日开饭馆",
+        "author": "一纸内外烟火同",
+        "score": 0.14,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202305/112450481_eca52d16fc4ef746a6cf3f5d3b98e364.jpg"
+      },
+      {
+        "gindex": 1514285,
+        "name": "今天你约饭了吗",
+        "author": "hg30069799",
+        "score": 0.1,
+        "icon": "https://pic.cgyouxi.com/orange/title/5704e9096bfdddbdc6bb22622f1bcdbf_19.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-033",
+    "name": "《裙子里面是野兽》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1631248,
+    "matchedName": "裙子里面是野兽",
+    "author": "月亮在打瞌睡",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/e4b9c3a176f2c54d171d4bbf84b98442.jpg",
+    "score": 1,
+    "query": "裙子里面是野兽",
+    "saved": "assets/covers/66rpg/work-033.jpg (112KB)",
+    "candidates": [
+      {
+        "gindex": 1631248,
+        "name": "裙子里面是野兽",
+        "author": "月亮在打瞌睡",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/e4b9c3a176f2c54d171d4bbf84b98442.jpg"
+      },
+      {
+        "gindex": 1674025,
+        "name": "NCT·裙下野兽",
+        "author": "ScottBerrie",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c5ace03f253bd46e252d135386e714a2.jpg"
+      },
+      {
+        "gindex": 1529073,
+        "name": "【免费】铁牛的裙子",
+        "author": "hg77309834",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/f27d2055ef2a4c01f7376e6b9f5f5501_3.jpg"
+      },
+      {
+        "gindex": 1286184,
+        "name": "迷宫里面",
+        "author": "hg59483880",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/d83a8279fea1d92e0f873dd4ab1023d0_50.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-034",
+    "name": "《适应性不良白日梦》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1682185,
+    "matchedName": "【Treasure】适应性不良白日梦",
+    "author": "小游不会游泳",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1735647760_4615.gif",
+    "score": 0.85,
+    "query": "适应性不良白日梦",
+    "saved": "assets/covers/66rpg/work-034.jpg (4900KB)",
+    "candidates": [
+      {
+        "gindex": 1682185,
+        "name": "【Treasure】适应性不良白日梦",
+        "author": "小游不会游泳",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/1735647760_4615.gif"
+      },
+      {
+        "gindex": 1232137,
+        "name": "青天白日梦",
+        "author": "蜜儿鹿",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/052634a81c37a694ccbaf8118485dcda_8.jpg"
+      },
+      {
+        "gindex": 896304,
+        "name": "白日梦小姐",
+        "author": "QQY君",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/5009f78ffa08760fedbeb6cb1b79485c_2.jpg"
+      },
+      {
+        "gindex": 1613633,
+        "name": "【NCT】白日梦Ⅱ",
+        "author": "西瓜味的颗粒",
+        "score": 0.262,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c861697e489f9781daa9c1e852ae7971.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-035",
+    "name": "《恶女请遵守玉女法则》",
+    "currentFile": null,
+    "status": "none",
+    "gindex": 1685874,
+    "matchedName": "（主线完结}恶女请遵守玉女守则",
+    "author": "鸡蛋肥肉粥",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/fdd50feca2b4c862ddea92153643603d.jpg",
+    "score": 0.445,
+    "query": "恶女请遵守玉女法则",
+    "saved": null,
+    "candidates": [
+      {
+        "gindex": 1685874,
+        "name": "（主线完结}恶女请遵守玉女守则",
+        "author": "鸡蛋肥肉粥",
+        "score": 0.445,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/fdd50feca2b4c862ddea92153643603d.jpg"
+      },
+      {
+        "gindex": 1603273,
+        "name": "请遵守医院守则",
+        "author": "39RESERVE",
+        "score": 0.311,
+        "icon": "https://pic.cgyouxi.com/orange/title/bb6330832aebcfbde04c6b042bdfe757_7.jpg"
+      },
+      {
+        "gindex": 1279598,
+        "name": "【快穿】恶女的恋爱法则",
+        "author": "hg382610",
+        "score": 0.311,
+        "icon": "https://pic.cgyouxi.com/orange/title/c2b5c6b4b6a98e6e7a976194caf6e86d_36.jpg"
+      },
+      {
+        "gindex": 1696076,
+        "name": "【EXO无限流】请遵守副本法则",
+        "author": "7MHz",
+        "score": 0.269,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/_c987e81ff78d34b7e3f1b7e890a4790f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-036",
+    "name": "《江湖反派养成计划》",
+    "currentFile": "work-036.png",
+    "status": "probable",
+    "gindex": 958693,
+    "matchedName": "【剧情向】江湖反派养成计划",
+    "author": "似墨非墨",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/935aef96660a433608fee2ed147bf674.png",
+    "score": 0.895,
+    "query": "江湖反派养成计划",
+    "saved": "assets/covers/66rpg/work-036.png (1152KB)",
+    "candidates": [
+      {
+        "gindex": 958693,
+        "name": "【剧情向】江湖反派养成计划",
+        "author": "似墨非墨",
+        "score": 0.895,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/935aef96660a433608fee2ed147bf674.png"
+      },
+      {
+        "gindex": 1158123,
+        "name": "【一梦江湖】反派养成计划(免费)",
+        "author": "cherryyvqi",
+        "score": 0.883,
+        "icon": "https://pic.cgyouxi.com/orange/title/f94fdc7f3c4f43d774e0753c87e8766b_30.jpg"
+      },
+      {
+        "gindex": 1308804,
+        "name": "反派女主养成计划",
+        "author": "Yuki白鹿归",
+        "score": 0.525,
+        "icon": "https://pic.cgyouxi.com/orange/title/937c7cfd5b086ab54f1860fc88da9e88_78.jpg"
+      },
+      {
+        "gindex": 1157270,
+        "name": "【一梦江湖】反派攻略计划",
+        "author": "绿绮声悠然",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/ffe80005703e2bf794e1188cce7cdde0_82.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-037",
+    "name": "《【HP】戈多迟来》",
+    "currentFile": "IMG_8604.webp",
+    "status": "exact",
+    "gindex": 1671136,
+    "matchedName": "【HP】戈多迟来",
+    "author": "柏上月",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/6062099f8c6cde77fc53191d7185dfe3.jpg",
+    "score": 1,
+    "query": "【HP】戈多迟来",
+    "saved": "assets/covers/66rpg/work-037.jpg (243KB)",
+    "candidates": [
+      {
+        "gindex": 1671136,
+        "name": "【HP】戈多迟来",
+        "author": "柏上月",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/6062099f8c6cde77fc53191d7185dfe3.jpg"
+      },
+      {
+        "gindex": 1634860,
+        "name": "【hp】迟来的曙光",
+        "author": "沐三月",
+        "score": 0.4,
+        "icon": "https://pic.cgyouxi.com/orange/title/c4127b12c042d08c20c43a868f02d220_18.jpg"
+      },
+      {
+        "gindex": 819745,
+        "name": "穿越之迟来的爱",
+        "author": "hg35675340",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/dee8d7a5f4a17b7333fd83aaa625013a_16.jpg"
+      },
+      {
+        "gindex": 642922,
+        "name": "情之夏  爱之他  （迟来的更新）",
+        "author": "灿淇的微笑",
+        "score": 0.14,
+        "icon": "https://pic.cgyouxi.com/orange/title/21f718213868f57d81f0523755f72c5e_235.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-038",
+    "name": "《归海而已》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1612232,
+    "matchedName": "完结☾归海而已",
+    "author": "ximie",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/5bb9dd12dc8d8f162d9cb118860030d2.jpg",
+    "score": 0.864,
+    "query": "归海而已",
+    "saved": "assets/covers/66rpg/work-038.jpg (1983KB)",
+    "candidates": [
+      {
+        "gindex": 1612232,
+        "name": "完结☾归海而已",
+        "author": "ximie",
+        "score": 0.864,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/5bb9dd12dc8d8f162d9cb118860030d2.jpg"
+      },
+      {
+        "gindex": 1632371,
+        "name": "【完结】嗨海渔归",
+        "author": "六个花园",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/1680513967_9412.gif"
+      },
+      {
+        "gindex": 1617497,
+        "name": "沙海-君归来否",
+        "author": "NewmoonH",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/54c99d1162eed9b6bf8cc1663cd498d2.png"
+      },
+      {
+        "gindex": 727576,
+        "name": "江湖之水归沧海",
+        "author": "hg30662156",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/586c9605bdd40b008e9e9841fc4516bb_71.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-039",
+    "name": "《败犬与蔷薇》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1153159,
+    "matchedName": "败犬与蔷薇",
+    "author": "在下大冰雹",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/378bc1a44b62ec57c38c0cda405bebd2.png",
+    "score": 1,
+    "query": "败犬与蔷薇",
+    "saved": "assets/covers/66rpg/work-039.png (778KB)",
+    "candidates": [
+      {
+        "gindex": 1153159,
+        "name": "败犬与蔷薇",
+        "author": "在下大冰雹",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/378bc1a44b62ec57c38c0cda405bebd2.png"
+      },
+      {
+        "gindex": 1541722,
+        "name": "进击吧，败犬！",
+        "author": "hg87986258",
+        "score": 0.28,
+        "icon": "https://mxpic.cgyouxi.com/covermap/79304cfd0a294352b215dbafb179fd1c.jpeg?1591869301518"
+      },
+      {
+        "gindex": 34154,
+        "name": "蔷薇1.10",
+        "author": "hg1299952",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/3ac2fcd1757e4ef69f9dea896b9df6ae_55.jpg"
+      },
+      {
+        "gindex": 984420,
+        "name": "白色蔷薇",
+        "author": "hg44844079",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/445e0821d8592ce3260b82268194499e_85.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-040",
+    "name": "《亲爱的厄运小姐hp》",
+    "currentFile": "IMG_8609.webp",
+    "status": "probable",
+    "gindex": 1656752,
+    "matchedName": "【hp】亲爱的厄运小姐hp",
+    "author": "顧盼",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1713190222_2595.gif",
+    "score": 0.914,
+    "query": "亲爱的厄运小姐hp",
+    "saved": "assets/covers/66rpg/work-040.jpg (4434KB)",
+    "candidates": [
+      {
+        "gindex": 1656752,
+        "name": "【hp】亲爱的厄运小姐hp",
+        "author": "顧盼",
+        "score": 0.914,
+        "icon": "https://pic.cgyouxi.com/orange/title/1713190222_2595.gif"
+      },
+      {
+        "gindex": 1678116,
+        "name": "【HP】亲爱的哑巴小姐",
+        "author": "小昭千千雪",
+        "score": 0.544,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/57905706672bf0414035160e85cba7e9.png"
+      },
+      {
+        "gindex": 1669644,
+        "name": "【HP】亲爱的小獾小姐",
+        "author": "奇卡Qika",
+        "score": 0.544,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/8cdada713ccffe623d2346ed3ca2405d.png"
+      },
+      {
+        "gindex": 1594564,
+        "name": "退[hp]亲爱的布莱克小姐",
+        "author": "小兔纸_",
+        "score": 0.445,
+        "icon": "https://pic.cgyouxi.com/orange/title/e1f7a7bf55099f7d3a61d52d4557dde4_41.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-041",
+    "name": "《【HP祖】科罗诺斯之罚》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1670017,
+    "matchedName": "【HP祖】科罗诺斯之罚",
+    "author": "一度电",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/15b36527081968d1dbc7ff7a9e592751.jpg",
+    "score": 1,
+    "query": "【HP祖】科罗诺斯之罚",
+    "saved": "assets/covers/66rpg/work-041.jpg (278KB)",
+    "candidates": [
+      {
+        "gindex": 1670017,
+        "name": "【HP祖】科罗诺斯之罚",
+        "author": "一度电",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/15b36527081968d1dbc7ff7a9e592751.jpg"
+      },
+      {
+        "gindex": 1695816,
+        "name": "【HP亲】柯罗诺斯的狂想",
+        "author": "杂粮素方小饼",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/1797495404_8020.gif"
+      },
+      {
+        "gindex": 1674926,
+        "name": "【HP祖】沃尔帕吉斯",
+        "author": "椰米知不咕",
+        "score": 0.311,
+        "icon": "https://pic.cgyouxi.com/orange/title/f93a1193ad3f26989047f5b77c49259d_38.jpg"
+      },
+      {
+        "gindex": 1691530,
+        "name": "【HP祖】乌合之众",
+        "author": "月牙狸",
+        "score": 0.311,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/9161b708ad2bf37fc387f13fdb906fc6.png"
+      }
+    ]
+  },
+  {
+    "id": "work-042",
+    "name": "《Fxxk this man-欧美校园 寒假篇》⚠️🈲nzd",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1657481,
+    "matchedName": "Fxxk this man-欧美",
+    "author": "小游不会游泳",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1785446179_6273.gif",
+    "score": 0.894,
+    "query": "Fxxk this man-欧美校园 寒假篇",
+    "saved": "assets/covers/66rpg/work-042.jpg (5112KB)",
+    "candidates": [
+      {
+        "gindex": 1657481,
+        "name": "Fxxk this man-欧美",
+        "author": "小游不会游泳",
+        "score": 0.894,
+        "icon": "https://pic.cgyouxi.com/orange/title/1785446179_6273.gif"
+      },
+      {
+        "gindex": 361039,
+        "name": "【EXO】最美表演【寒假快乐！两千字更新，求花and野花~】",
+        "author": "hg5069697",
+        "score": 0.191,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202108/98131708_42a271b42142349f16a3e5dea8666a4c.jpg"
+      },
+      {
+        "gindex": 1572109,
+        "name": "【NCT】港云-暂锁寒假整改",
+        "author": "hg42898015",
+        "score": 0.156,
+        "icon": "https://pic.cgyouxi.com/orange/title/bfe5ae7fe93c02cbec1dd5c6cd314399_4.jpg"
+      },
+      {
+        "gindex": 112877,
+        "name": "Running Man-密室之谜特辑(免费)",
+        "author": "cherryyvqi",
+        "score": 0.156,
+        "icon": "https://pic.cgyouxi.com/orange/title/606a9c4037a313fcbe033c6592b96e12_57.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-043",
+    "name": "《乌托邦悖论》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1684147,
+    "matchedName": "乌托邦悖论",
+    "author": "冰岛的海",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/46234f0d0013dbcbf3872b024f9f3931.jpg",
+    "score": 1,
+    "query": "乌托邦悖论",
+    "saved": "assets/covers/66rpg/work-043.jpg (214KB)",
+    "candidates": [
+      {
+        "gindex": 1684147,
+        "name": "乌托邦悖论",
+        "author": "冰岛的海",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/46234f0d0013dbcbf3872b024f9f3931.jpg"
+      },
+      {
+        "gindex": 1686658,
+        "name": "新乌托邦",
+        "author": "南柯一场梦",
+        "score": 0.42,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4033926836e828026d72b968a7516488.jpg"
+      },
+      {
+        "gindex": 1698741,
+        "name": "【欧美】乌托邦",
+        "author": "写作所以断网",
+        "score": 0.42,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/8f1c2fe301dcbe7c54696333b19e60a2_2.jpg"
+      },
+      {
+        "gindex": 1603527,
+        "name": "【TXT】梦幻乌托邦",
+        "author": "hg59741063",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/6633b7aeed88d76eb33ba6b31e5dce88.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-044",
+    "name": "《醚幻霓虹》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1673581,
+    "matchedName": "醚幻霓虹",
+    "author": "观赏魚",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/ba2dc6d111d5edd5ba756f8d03240da0.png",
+    "score": 1,
+    "query": "醚幻霓虹",
+    "saved": "assets/covers/66rpg/work-044.png (1149KB)",
+    "candidates": [
+      {
+        "gindex": 1673581,
+        "name": "醚幻霓虹",
+        "author": "观赏魚",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ba2dc6d111d5edd5ba756f8d03240da0.png"
+      },
+      {
+        "gindex": 1461756,
+        "name": "霓虹-盛世烟花",
+        "author": "宋琛",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/fa5681222b1a7df44fdd74ef6090b1f0_47.jpg"
+      },
+      {
+        "gindex": 1687455,
+        "name": "【免费】末世霓虹",
+        "author": "穆依依_",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/1754734723_2024.gif"
+      },
+      {
+        "gindex": 65509,
+        "name": "[辽宁卷]霓虹星空",
+        "author": "丿彩虹彼方灬❤",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/97278758ab49ce6bf7d008edb1b4ffba_13.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-045",
+    "name": "《【HP】三次盛夏》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1628980,
+    "matchedName": "【HP】三次盛夏·上篇",
+    "author": "Ikehara",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/f4eecf93c8711027713f6125d9a81c39.png",
+    "score": 0.9,
+    "query": "【HP】三次盛夏",
+    "saved": "assets/covers/66rpg/work-045.png (1655KB)",
+    "candidates": [
+      {
+        "gindex": 1628980,
+        "name": "【HP】三次盛夏·上篇",
+        "author": "Ikehara",
+        "score": 0.9,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f4eecf93c8711027713f6125d9a81c39.png"
+      },
+      {
+        "gindex": 1697291,
+        "name": "【HP】三次盛夏·下篇",
+        "author": "Ikehara",
+        "score": 0.9,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/cbefbfac1ea9fbb880d5e23cff4e50ca.png"
+      },
+      {
+        "gindex": 1625736,
+        "name": "【HP祖】盛夏光年",
+        "author": "senlulu",
+        "score": 0.4,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f3aa0807b9f492be9bbb9375e7c42f38.jpg"
+      },
+      {
+        "gindex": 1343825,
+        "name": "第九次的盛夏",
+        "author": "麋鹿之树",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/7990431d4ca744325f43858baf39c9f0.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-046",
+    "name": "《【HP】我在霍格沃茨偷偷修道》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1501713,
+    "matchedName": "【HP】我在霍格沃茨偷偷修道",
+    "author": "Ginger_",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/fc94e464605bb2f87366c4afabc78b52.jpg",
+    "score": 1,
+    "query": "【HP】我在霍格沃茨偷偷修道",
+    "saved": "assets/covers/66rpg/work-046.jpg (351KB)",
+    "candidates": [
+      {
+        "gindex": 1501713,
+        "name": "【HP】我在霍格沃茨偷偷修道",
+        "author": "Ginger_",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/fc94e464605bb2f87366c4afabc78b52.jpg"
+      },
+      {
+        "gindex": 1603722,
+        "name": "【HP】霍格沃茨修道笔记",
+        "author": "青恋",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/7de3b198ae972958ce2bcb44b2d11509.jpg"
+      },
+      {
+        "gindex": 1649743,
+        "name": "【HP】我在霍格沃茨刷绩点",
+        "author": "hg116737475",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/679f1005ff9282f21372002d932b874e_6.jpg"
+      },
+      {
+        "gindex": 1686410,
+        "name": "【HP】我在霍格沃茨谈恋爱",
+        "author": "酥苏苏",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/52398757662717380c3512bead344175.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-047",
+    "name": "《【HP】寂静之声》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1644356,
+    "matchedName": "【HP】寂静之声-亲世代",
+    "author": "淮昼",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/5cd3a239359d4b4c4dddea57991fe253.jpeg",
+    "score": 0.883,
+    "query": "【HP】寂静之声",
+    "saved": "assets/covers/66rpg/work-047.jpg (288KB)",
+    "candidates": [
+      {
+        "gindex": 1644356,
+        "name": "【HP】寂静之声-亲世代",
+        "author": "淮昼",
+        "score": 0.883,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/5cd3a239359d4b4c4dddea57991fe253.jpeg"
+      },
+      {
+        "gindex": 1630623,
+        "name": "怪奇物语-寂静之声",
+        "author": "hg103426099",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/8c0ff4b5fbc2d93f26d185ca795e4965.png"
+      },
+      {
+        "gindex": 1591427,
+        "name": "寂静之宅",
+        "author": "浅草深花",
+        "score": 0.35,
+        "icon": "https://mxpic.cgyouxi.com/covermap/d14a19b3a2cc420ba0bd16766a8cd1831627429771828.jpeg?1627429773284"
+      },
+      {
+        "gindex": 1690884,
+        "name": "【HP无伏】在寂静中回响.",
+        "author": "阿wings",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/af0f7e595a66f8010c103cb726d05d8a_18.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-048",
+    "name": "《十月怪谈》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1569650,
+    "matchedName": "十月怪谈",
+    "author": "十月妖刀",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1651996100_3697.gif",
+    "score": 1,
+    "query": "十月怪谈",
+    "saved": "assets/covers/66rpg/work-048.jpg (716KB)",
+    "candidates": [
+      {
+        "gindex": 1569650,
+        "name": "十月怪谈",
+        "author": "十月妖刀",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/1651996100_3697.gif"
+      },
+      {
+        "gindex": 1145037,
+        "name": "十月的重逢",
+        "author": "hg38006462",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/f59a484ae89654c7c86ecc005a504818_3.jpg"
+      },
+      {
+        "gindex": 1006905,
+        "name": "十月的际遇",
+        "author": "斯黛拉塔",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/da1c9668619df852cad56de9545dc511_7.jpg"
+      },
+      {
+        "gindex": 1328558,
+        "name": "【恐怖】鬼胎十月",
+        "author": "hg60713768",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/369f735d2b75fef73b2fa30c16b7540a_16.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-049",
+    "name": "【剧情】我死后的那些天",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1570051,
+    "matchedName": "我死后的那些天",
+    "author": "十月妖刀",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1623337552_7403.gif",
+    "score": 0.906,
+    "query": "【剧情】我死后的那些天",
+    "saved": "assets/covers/66rpg/work-049.jpg (4029KB)",
+    "candidates": [
+      {
+        "gindex": 1570051,
+        "name": "我死后的那些天",
+        "author": "十月妖刀",
+        "score": 0.906,
+        "icon": "https://pic.cgyouxi.com/orange/title/1623337552_7403.gif"
+      },
+      {
+        "gindex": 1046870,
+        "name": "快穿之那些崩坏的剧情",
+        "author": "hg2916407",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/a86139435a98fb0449452e693d5eb521_68.jpg"
+      },
+      {
+        "gindex": 1583047,
+        "name": "我在后宫开弹幕【剧情向】",
+        "author": "绿玫瑰08",
+        "score": 0.28,
+        "icon": "https://mxpic.cgyouxi.com/covermap/e513620d97144804b0d470a25a97f5941629529146836.gif?1629529158592"
+      },
+      {
+        "gindex": 1238980,
+        "name": "【剧情向】系统迫我开后宫",
+        "author": "译心、",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/1667139844_8697.gif"
+      }
+    ]
+  },
+  {
+    "id": "work-050",
+    "name": "《死亡旅店》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1236727,
+    "matchedName": "死亡旅店【死旅2正式发布】",
+    "author": "bleachers",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/c9a931176dd02df3c55288d0c8526161_58.jpg",
+    "score": 0.823,
+    "query": "死亡旅店",
+    "saved": "assets/covers/66rpg/work-050.jpg (370KB)",
+    "candidates": [
+      {
+        "gindex": 1236727,
+        "name": "死亡旅店【死旅2正式发布】",
+        "author": "bleachers",
+        "score": 0.823,
+        "icon": "https://pic.cgyouxi.com/orange/title/c9a931176dd02df3c55288d0c8526161_58.jpg"
+      },
+      {
+        "gindex": 1235536,
+        "name": "死亡之旅",
+        "author": "hg491234",
+        "score": 0.525,
+        "icon": "https://pic.cgyouxi.com/orange/title/49fc7ed546bc50123c967dbb7fc746a9_3.jpg"
+      },
+      {
+        "gindex": 1414357,
+        "name": "诡异旅店",
+        "author": "龙妹妹y",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/7a3f28d8d62ecdd3d3f6001063039add_19.jpg"
+      },
+      {
+        "gindex": 1350653,
+        "name": "时光旅店",
+        "author": "hg59696365",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/b601919ff63ced68c17de6f56f1fc896_3.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-051",
+    "name": "《求鱼》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1480422,
+    "matchedName": "求鱼",
+    "author": "远山笑",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/4eb79c68c462bde46a45694faaf62767.png",
+    "score": 1,
+    "query": "求鱼",
+    "saved": "assets/covers/66rpg/work-051.png (982KB)",
+    "candidates": [
+      {
+        "gindex": 1480422,
+        "name": "求鱼",
+        "author": "远山笑",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4eb79c68c462bde46a45694faaf62767.png"
+      },
+      {
+        "gindex": 910381,
+        "name": "千竹红烧鱼",
+        "author": "江湖夜雨话十年",
+        "score": 0.14,
+        "icon": "https://pic.cgyouxi.com/orange/title/0818e55278271be8cb31c4b34fed3f85_5.jpg"
+      },
+      {
+        "gindex": 1438337,
+        "name": "【橙光卷三】鱼",
+        "author": "hg43457517",
+        "score": 0.14,
+        "icon": "https://pic.cgyouxi.com/orange/title/04c6b0f424c29e288888c8fd39b74d1f_2.jpg"
+      },
+      {
+        "gindex": 1328845,
+        "name": "不要吃我的鱼",
+        "author": "香辣腰果",
+        "score": 0.117,
+        "icon": "https://pic.cgyouxi.com/orange/title/06e41c1815151185d59f354d0dd55fe9_73.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-052",
+    "name": "《卡牌游戏2超弦世界》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1112634,
+    "matchedName": "卡牌游戏2超弦世界",
+    "author": "郁真羽",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1797134553_1436.gif",
+    "score": 1,
+    "query": "卡牌游戏2超弦世界",
+    "saved": "assets/covers/66rpg/work-052.jpg (4477KB)",
+    "candidates": [
+      {
+        "gindex": 1112634,
+        "name": "卡牌游戏2超弦世界",
+        "author": "郁真羽",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/1797134553_1436.gif"
+      },
+      {
+        "gindex": 839449,
+        "name": "卡牌游戏",
+        "author": "郁真羽",
+        "score": 0.839,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4e70596eeda15596a2ef8386e690cbad.jpg"
+      },
+      {
+        "gindex": 1519952,
+        "name": "真实游戏I命运卡牌",
+        "author": "天空中的光耀",
+        "score": 0.311,
+        "icon": "https://pic.cgyouxi.com/orange/title/3d8056a1eb6e3b9e8706f095bad1cdfb_21.jpg"
+      },
+      {
+        "gindex": 1507996,
+        "name": "【战博白昊】卡牌游戏",
+        "author": "hg42000324",
+        "score": 0.311,
+        "icon": "https://pic.cgyouxi.com/orange/title/791df8e3d2097b0a60a60828f417541f_40.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-053",
+    "name": "《芬布尔之冬》 ",
+    "currentFile": "IMG_7541.webp",
+    "status": "probable",
+    "gindex": 1652343,
+    "matchedName": "【HP】芬布尔之冬",
+    "author": "欢迎乘坐七号线",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1768309315_8231.gif",
+    "score": 0.893,
+    "query": "芬布尔之冬",
+    "saved": "assets/covers/66rpg/work-053.jpg (4895KB)",
+    "candidates": [
+      {
+        "gindex": 1652343,
+        "name": "【HP】芬布尔之冬",
+        "author": "欢迎乘坐七号线",
+        "score": 0.893,
+        "icon": "https://pic.cgyouxi.com/orange/title/1768309315_8231.gif"
+      },
+      {
+        "gindex": 1542506,
+        "name": "布尔乔亚",
+        "author": "文墨池",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/f95ff737c0b4d9dc2164fb6497bed835_2.jpg"
+      },
+      {
+        "gindex": 1592226,
+        "name": "凛冬之寒",
+        "author": "WG工作室",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/1629971425_2081.gif"
+      },
+      {
+        "gindex": 637245,
+        "name": "【竖版】凛冬之花",
+        "author": "hg19545627",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/8ab15e79d45f6fcf81af115f9c168d1c_22.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-054",
+    "name": "《我五行缺钱》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1682558,
+    "matchedName": "【主线完结】我五行缺钱",
+    "author": "xxxtiger",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/a0c05c4b6887e5dfb124dccaa72b054c.jpg",
+    "score": 0.861,
+    "query": "我五行缺钱",
+    "saved": "assets/covers/66rpg/work-054.jpg (511KB)",
+    "candidates": [
+      {
+        "gindex": 1682558,
+        "name": "【主线完结】我五行缺钱",
+        "author": "xxxtiger",
+        "score": 0.861,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a0c05c4b6887e5dfb124dccaa72b054c.jpg"
+      },
+      {
+        "gindex": 1371447,
+        "name": "你五行缺我",
+        "author": "邶酒",
+        "score": 0.56,
+        "icon": "https://pic.cgyouxi.com/orange/title/c30a6678d72283b58ad4d4ea31e700be_117.jpg"
+      },
+      {
+        "gindex": 1513554,
+        "name": "反派五行缺我",
+        "author": "茶茶凉不了",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/ff68d96ea5c9ec07171c151d58e70cb0_36.jpg"
+      },
+      {
+        "gindex": 1652078,
+        "name": "【完结】我五行缺德",
+        "author": "网络崩溃",
+        "score": 0.4,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/98366bce2a0c959171de0c74c6485e73.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-055",
+    "name": "《人偶工坊》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1571352,
+    "matchedName": "限量卡+粉丝徽章★人偶工坊",
+    "author": "樱丨黑化版",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1663943478_1991.gif",
+    "score": 0.817,
+    "query": "人偶工坊",
+    "saved": "assets/covers/66rpg/work-055.jpg (2924KB)",
+    "candidates": [
+      {
+        "gindex": 1571352,
+        "name": "限量卡+粉丝徽章★人偶工坊",
+        "author": "樱丨黑化版",
+        "score": 0.817,
+        "icon": "https://pic.cgyouxi.com/orange/title/1663943478_1991.gif"
+      },
+      {
+        "gindex": 1668797,
+        "name": "创意工坊",
+        "author": "LWillow",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/285a7fd1edb201fc705f0fd31b895e67_2.jpg"
+      },
+      {
+        "gindex": 1001284,
+        "name": "人偶店",
+        "author": "hg24925192",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/08b02bd669fbec1585e42ec923630208_10.jpg"
+      },
+      {
+        "gindex": 1600781,
+        "name": "禁锢人偶",
+        "author": "hg104906167",
+        "score": 0.35,
+        "icon": "https://mxpic.cgyouxi.com/covermap/6d1c0cb6430748a1b425d211616a8ba01637988577238.jpeg?1637988578567"
+      }
+    ]
+  },
+  {
+    "id": "work-056",
+    "name": "《你想活出怎样的人生》 ",
+    "currentFile": "IMG_7544.webp",
+    "status": "probable",
+    "gindex": 1693557,
+    "matchedName": "你想活出怎样的人生（上部）",
+    "author": "星夜123",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/65e9e4e9b8ca5f047ed074f85ddbdf08.png",
+    "score": 0.914,
+    "query": "你想活出怎样的人生",
+    "saved": "assets/covers/66rpg/work-056.png (460KB)",
+    "candidates": [
+      {
+        "gindex": 1693557,
+        "name": "你想活出怎样的人生（上部）",
+        "author": "星夜123",
+        "score": 0.914,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/65e9e4e9b8ca5f047ed074f85ddbdf08.png"
+      },
+      {
+        "gindex": 1693459,
+        "name": "你想活出怎样的人生 下部",
+        "author": "capstone",
+        "score": 0.914,
+        "icon": "https://pic.cgyouxi.com/orange/title/d2fdc05216e71204e3513a6d59e1a77c_9.jpg"
+      },
+      {
+        "gindex": 1682645,
+        "name": "【HP】你想活出怎样的人生",
+        "author": "三打气泡水",
+        "score": 0.914,
+        "icon": "https://pic.cgyouxi.com/orange/title/5419b8b8a07e4f9c29d9880cfe38e340_81.jpg"
+      },
+      {
+        "gindex": 1672511,
+        "name": "你想选择怎样的丰",
+        "author": "阮元瑜",
+        "score": 0.389,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a12ce0cb7aa0edf09cbd52d8c28d3e55.png"
+      }
+    ]
+  },
+  {
+    "id": "work-057",
+    "name": "《头七》",
+    "currentFile": null,
+    "status": "none",
+    "gindex": 1142166,
+    "matchedName": "星期七",
+    "author": "橘格格",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/14115def4268ee844f88b8efe84cf656_63.jpg",
+    "score": 0.233,
+    "query": "头七",
+    "saved": null,
+    "candidates": [
+      {
+        "gindex": 1142166,
+        "name": "星期七",
+        "author": "橘格格",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/14115def4268ee844f88b8efe84cf656_63.jpg"
+      },
+      {
+        "gindex": 1679221,
+        "name": "第七封信",
+        "author": "辣碗粉",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/56cb755a54251b8fc409791d1d345837.jpg"
+      },
+      {
+        "gindex": 1577977,
+        "name": "七巧忆竹",
+        "author": "hg86197344",
+        "score": 0.175,
+        "icon": "https://mxpic.cgyouxi.com/covermap/045e6dd0c7c346d9bc74f145bd3c6d8e1617181958363.jpeg?1617181959488"
+      },
+      {
+        "gindex": 1642861,
+        "name": "第七条校规",
+        "author": "泠小愿儿",
+        "score": 0.14,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202307/112450490_84bcb3ad0293958668bdc449f5624110.png"
+      }
+    ]
+  },
+  {
+    "id": "work-058",
+    "name": "《Tom and Sylvia》 ",
+    "currentFile": "IMG_7575.webp",
+    "status": "probable",
+    "gindex": 1603070,
+    "matchedName": "【HP祖】Tom and Sylvia",
+    "author": "淮光闪烁",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/6cb18be404b34c30803a3a910ab89879.png",
+    "score": 0.91,
+    "query": "Tom and Sylvia",
+    "saved": "assets/covers/66rpg/work-058.png (972KB)",
+    "candidates": [
+      {
+        "gindex": 1603070,
+        "name": "【HP祖】Tom and Sylvia",
+        "author": "淮光闪烁",
+        "score": 0.91,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/6cb18be404b34c30803a3a910ab89879.png"
+      }
+    ]
+  },
+  {
+    "id": "work-059",
+    "name": "《【HP亲世代】平行之界》",
+    "currentFile": "IMG_7534.webp",
+    "status": "probable",
+    "gindex": 1567554,
+    "matchedName": "【HP亲世代】平行之界·单线完",
+    "author": "尼尼微微",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/410bc091da80f3c5c19b24cfdb19a73b.jpg",
+    "score": 0.9,
+    "query": "【HP亲世代】平行之界",
+    "saved": "assets/covers/66rpg/work-059.jpg (484KB)",
+    "candidates": [
+      {
+        "gindex": 1567554,
+        "name": "【HP亲世代】平行之界·单线完",
+        "author": "尼尼微微",
+        "score": 0.9,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/410bc091da80f3c5c19b24cfdb19a73b.jpg"
+      },
+      {
+        "gindex": 1671280,
+        "name": "【HP亲世代】永恒之诗",
+        "author": "浮生为伊歌",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c2b4980dce71c99f6ee28e3a9b2f785a.png"
+      },
+      {
+        "gindex": 1638887,
+        "name": "HP魔法万岁（亲世代 ）",
+        "author": "我搁这儿呐",
+        "score": 0.389,
+        "icon": "https://pic.cgyouxi.com/orange/title/030acfb4822a0ab774b0f54a08fa036d_42.jpg"
+      },
+      {
+        "gindex": 1676469,
+        "name": "【HP】亲世代·匆匆那年",
+        "author": "夹子马粪",
+        "score": 0.389,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202407/98131714_52e9d5326f7a516a2c01fb64e7e1f48d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-060",
+    "name": "《【欧美】DEMO EYE》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1678266,
+    "matchedName": "【欧美】DEMO EYE",
+    "author": "Galaxyseven",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/f702d81a18b6d2ce088b42414f8b9009.jpg",
+    "score": 1,
+    "query": "【欧美】DEMO EYE",
+    "saved": "assets/covers/66rpg/work-060.jpg (436KB)",
+    "candidates": [
+      {
+        "gindex": 1678266,
+        "name": "【欧美】DEMO EYE",
+        "author": "Galaxyseven",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f702d81a18b6d2ce088b42414f8b9009.jpg"
+      },
+      {
+        "gindex": 1630406,
+        "name": "【欧美】cry for the moon",
+        "author": "山岱酱啵啵",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/609722f6095cf86c7409b942add2be19.jpg"
+      },
+      {
+        "gindex": 1695109,
+        "name": "【欧美】YOLO",
+        "author": "濒死的春",
+        "score": 0.311,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/39b9ff3f4df640a178c5d309be00184b.jpg"
+      },
+      {
+        "gindex": 1448059,
+        "name": "【欧美】Before crumbling",
+        "author": "像风很干净-",
+        "score": 0.25,
+        "icon": "https://pic.cgyouxi.com/orange/title/4c2d345ae48c51b462f8572b660983e9_12.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-061",
+    "name": "《傲慢与偏见》 ",
+    "currentFile": "IMG_7531.webp",
+    "status": "exact",
+    "gindex": 404329,
+    "matchedName": "傲慢与偏见 ",
+    "author": "hg7527282",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/6cf10db58b96aaa977ce622b814dcbc0_10.jpg",
+    "score": 1,
+    "query": "傲慢与偏见",
+    "saved": "assets/covers/66rpg/work-061.jpg (111KB)",
+    "candidates": [
+      {
+        "gindex": 404329,
+        "name": "傲慢与偏见 ",
+        "author": "hg7527282",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/6cf10db58b96aaa977ce622b814dcbc0_10.jpg"
+      },
+      {
+        "gindex": 831396,
+        "name": "傲慢与偏见",
+        "author": "画童",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/aaea5336cb4697273e5fd30e2c0b51d8_48.jpg"
+      },
+      {
+        "gindex": 873549,
+        "name": "傲慢与偏见",
+        "author": "hg38283063",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/6bac462579ed161f430ba7fe7ed0eb87_1.jpg"
+      },
+      {
+        "gindex": 769994,
+        "name": "[HP]傲慢与偏见（重置版）",
+        "author": "❀离所失雁❀",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/9c895ed7a2a4652862c6901b8c38ec44_23.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-062",
+    "name": "《阿芙洛狄忒的箴言》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1670769,
+    "matchedName": "阿芙洛狄忒的箴言",
+    "author": "冰岛的海",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/54aea32d84c7f6a79f355d1d548fbd9b.jpg",
+    "score": 1,
+    "query": "阿芙洛狄忒的箴言",
+    "saved": "assets/covers/66rpg/work-062.jpg (135KB)",
+    "candidates": [
+      {
+        "gindex": 1670769,
+        "name": "阿芙洛狄忒的箴言",
+        "author": "冰岛的海",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/54aea32d84c7f6a79f355d1d548fbd9b.jpg"
+      },
+      {
+        "gindex": 1573914,
+        "name": "最后的阿芙洛狄忒",
+        "author": "Ariwithluv",
+        "score": 0.525,
+        "icon": "https://pic.cgyouxi.com/orange/title/1648568178_1990.gif"
+      },
+      {
+        "gindex": 1529655,
+        "name": "【EXO全免】阿芙洛狄忒的甜言",
+        "author": "hg86031898",
+        "score": 0.377,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/e1bc787b5e609eec19fa946c29caabdf.jpg"
+      },
+      {
+        "gindex": 1521135,
+        "name": "回来，阿佛洛狄忒！",
+        "author": "hg60002911",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/ada90f049861aa17a09dca99560806b2_38.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-063",
+    "name": "《【GL】回环》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1460612,
+    "matchedName": "回环",
+    "author": "hg51468088",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1efe38419de2a4b93c0157b30257087f_13.jpg",
+    "score": 0.85,
+    "query": "【GL】回环",
+    "saved": "assets/covers/66rpg/work-063.jpg (130KB)",
+    "candidates": [
+      {
+        "gindex": 1460612,
+        "name": "回环",
+        "author": "hg51468088",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/1efe38419de2a4b93c0157b30257087f_13.jpg"
+      },
+      {
+        "gindex": 1696709,
+        "name": "【欧美】罪恶回环",
+        "author": "玛卡.巴卡",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c644bb5239fbba9ed27d22f48d435327.jpg"
+      },
+      {
+        "gindex": 1684290,
+        "name": "金旼炡｜回环（番外）",
+        "author": "十一月恒",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/06cf48f45385de0f339fd44012cf1fe4.jpg"
+      },
+      {
+        "gindex": 1670890,
+        "name": "【HP】生命回环（hp新作）",
+        "author": "吱吱小花",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f9f3e8139e8b2a4d93095a0c85da839a.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-064",
+    "name": "《【GL】秋寒生春》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1672143,
+    "matchedName": "gl｜秋寒生春（完结）",
+    "author": "十一月恒",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/6503a15b3eef3e42f9b38b1bff04e4b9.png",
+    "score": 0.839,
+    "query": "秋寒生春",
+    "saved": "assets/covers/66rpg/work-064.png (1413KB)",
+    "candidates": [
+      {
+        "gindex": 1672143,
+        "name": "gl｜秋寒生春（完结）",
+        "author": "十一月恒",
+        "score": 0.839,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/6503a15b3eef3e42f9b38b1bff04e4b9.png"
+      },
+      {
+        "gindex": 1678455,
+        "name": "春生渊·秋杀阳",
+        "author": "约莉恩",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/1747538890_7206.gif"
+      },
+      {
+        "gindex": 1601904,
+        "name": "月生寒",
+        "author": "hg105165141",
+        "score": 0.35,
+        "icon": "https://mxpic.cgyouxi.com/covermap/53b131e5c94245a2b18d9a1e5804c6401639310871482.jpeg?1639310872822"
+      },
+      {
+        "gindex": 1665609,
+        "name": "融春却栖寒",
+        "author": "SiennaJamaria",
+        "score": 0.28,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/568859d452c7ce36bd4e01f47a6d45d1.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-065",
+    "name": "《姐姐，狼来了》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1600940,
+    "matchedName": "【全线完结】姐姐，狼来了",
+    "author": "躺枪的小蓝",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/d001d4b5730c14dda75029dd44db21c2.jpg",
+    "score": 0.861,
+    "query": "姐姐，狼来了",
+    "saved": "assets/covers/66rpg/work-065.jpg (201KB)",
+    "candidates": [
+      {
+        "gindex": 1600940,
+        "name": "【全线完结】姐姐，狼来了",
+        "author": "躺枪的小蓝",
+        "score": 0.861,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/d001d4b5730c14dda75029dd44db21c2.jpg"
+      },
+      {
+        "gindex": 1347815,
+        "name": "[已完结]狼来了",
+        "author": "半张羊脸",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/57b0b585829f028c8e753f609a7a5cca_27.jpg"
+      },
+      {
+        "gindex": 905257,
+        "name": "狼来了《狼人杀游戏》",
+        "author": "hg35204792",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/7eddb78eeea4e9d0b326b349ebe9a87a_12.jpg"
+      },
+      {
+        "gindex": 346563,
+        "name": "【EXO短一】狼来了",
+        "author": "hg3166215",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/9ae2b28262f9c550b8a8927a02772647_27.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-066",
+    "name": "《企图心》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1685329,
+    "matchedName": "企图心",
+    "author": "豹莉妹学",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/b99324ee4927f30a19843da913bde8f0.jpg",
+    "score": 1,
+    "query": "企图心",
+    "saved": "assets/covers/66rpg/work-066.jpg (1637KB)",
+    "candidates": [
+      {
+        "gindex": 1685329,
+        "name": "企图心",
+        "author": "豹莉妹学",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b99324ee4927f30a19843da913bde8f0.jpg"
+      },
+      {
+        "gindex": 1617827,
+        "name": "【恋综】心动企划",
+        "author": "T琦烟",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/cf322bd2ab8ac995888184c4d68509e7_18.jpg"
+      },
+      {
+        "gindex": 1348571,
+        "name": "你对我有何企图？！",
+        "author": "萧昭雪",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/f5a5a36685f5f8ce7ccbd07d22797b05_11.jpg"
+      },
+      {
+        "gindex": 1599753,
+        "name": "朱颜企划",
+        "author": "hg104569468",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/45ef7d3aee0f9f794320b361afee1907.png"
+      }
+    ]
+  },
+  {
+    "id": "work-067",
+    "name": "《处女之死》⚠️🈲nzd",
+    "currentFile": null,
+    "status": "none",
+    "gindex": 1189006,
+    "matchedName": "总裁之死",
+    "author": "hg56110662",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/0dd3e3ae9a1be7a29612cdfd4d686ddb_35.jpg",
+    "score": 0.35,
+    "query": "处女之死",
+    "saved": null,
+    "candidates": [
+      {
+        "gindex": 1189006,
+        "name": "总裁之死",
+        "author": "hg56110662",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/0dd3e3ae9a1be7a29612cdfd4d686ddb_35.jpg"
+      },
+      {
+        "gindex": 1542363,
+        "name": "天鹅之死",
+        "author": "hg87986258",
+        "score": 0.35,
+        "icon": "https://mxpic.cgyouxi.com/covermap/13cb260525a542c4948dff79f1474743.jpeg?1592058389132"
+      },
+      {
+        "gindex": 962683,
+        "name": "路人甲之死",
+        "author": "hg5797140",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/017a09b35ed78c3974a1189848a5274c_6.jpg"
+      },
+      {
+        "gindex": 1076577,
+        "name": "桃之夭夭（叶翎之死）",
+        "author": "一个伟大的亲妈",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/561263b21bd9d803fe89fccebd7e1837_37.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-068",
+    "name": "《Meet in Melbourne》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1531607,
+    "matchedName": "Meet in Melbourne",
+    "author": "S口S",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/9b3313be9a1f12f521ccdfa90bacce30.jpg",
+    "score": 1,
+    "query": "Meet in Melbourne",
+    "saved": "assets/covers/66rpg/work-068.jpg (313KB)",
+    "candidates": [
+      {
+        "gindex": 1531607,
+        "name": "Meet in Melbourne",
+        "author": "S口S",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/9b3313be9a1f12f521ccdfa90bacce30.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-069",
+    "name": "《掠夺者观察日记》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1669720,
+    "matchedName": "【HP亲】掠夺者观察日记",
+    "author": "LAmen37",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/3bbfec9781def6f5ec7c7967759a5688.png",
+    "score": 0.89,
+    "query": "掠夺者观察日记",
+    "saved": "assets/covers/66rpg/work-069.png (731KB)",
+    "candidates": [
+      {
+        "gindex": 1669720,
+        "name": "【HP亲】掠夺者观察日记",
+        "author": "LAmen37",
+        "score": 0.89,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3bbfec9781def6f5ec7c7967759a5688.png"
+      },
+      {
+        "gindex": 1589010,
+        "name": "掠夺者们·番外篇",
+        "author": "有机棠生",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/d24ca57869ac033e50655458ea692a49.jpg"
+      },
+      {
+        "gindex": 1375837,
+        "name": "掠夺者们-招剧本",
+        "author": "樱比芭卜",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/856e48116b74fc1a64eb861b65ec566f_64.jpg"
+      },
+      {
+        "gindex": 1688371,
+        "name": "掠夺者之两面角色",
+        "author": "入心甜",
+        "score": 0.262,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/aa299d48195274d90a79d9a78b35625f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-071",
+    "name": "《白月光只想静静》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1560588,
+    "matchedName": "全线完结·白月光只想静静",
+    "author": "咕咕艺术家",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/728418b81e8cdf1d4275f3893e55bb2e.jpg",
+    "score": 0.877,
+    "query": "白月光只想静静",
+    "saved": "assets/covers/66rpg/work-071.jpg (634KB)",
+    "candidates": [
+      {
+        "gindex": 1560588,
+        "name": "全线完结·白月光只想静静",
+        "author": "咕咕艺术家",
+        "score": 0.877,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/728418b81e8cdf1d4275f3893e55bb2e.jpg"
+      },
+      {
+        "gindex": 1611378,
+        "name": "【TNT】白月光只想暴富-换坑",
+        "author": "洛善人",
+        "score": 0.318,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/9800e7929afbf3894c9a1bfe94bfd1dd.png"
+      },
+      {
+        "gindex": 1242303,
+        "name": "我只想安静又逗比",
+        "author": "晗寒不默",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/6c3c1c75ef3bc68c48c79166fb04839e_55.jpg"
+      },
+      {
+        "gindex": 1671581,
+        "name": "我只想安静当个花农",
+        "author": "三叉戟批发商",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/18e0f91e78c6da0cf22f84fad5f00fcd.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-072",
+    "name": "《虚度日常》 ",
+    "currentFile": "IMG_7542.webp",
+    "status": "probable",
+    "gindex": 1619420,
+    "matchedName": "掌门的虚度日常",
+    "author": "开99",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/ebf1de8b75aaa06152ebdc8bff0b1676_3.jpg",
+    "score": 0.864,
+    "query": "虚度日常",
+    "saved": "assets/covers/66rpg/work-072.jpg (110KB)",
+    "candidates": [
+      {
+        "gindex": 1619420,
+        "name": "掌门的虚度日常",
+        "author": "开99",
+        "score": 0.864,
+        "icon": "https://pic.cgyouxi.com/orange/title/ebf1de8b75aaa06152ebdc8bff0b1676_3.jpg"
+      },
+      {
+        "gindex": 1651468,
+        "name": "【HP】虚度日常·亲世代",
+        "author": "GhostDream",
+        "score": 0.839,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/dcea6a2ff30349d314f713366c03e7f6.jpg"
+      },
+      {
+        "gindex": 1571139,
+        "name": "顶流超度日常",
+        "author": "咕咕艺术家",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/fc498f2a6b55d4589a392d5bc0d1b18a.jpg"
+      },
+      {
+        "gindex": 1630676,
+        "name": "穿书后我悲惨度日",
+        "author": "拒绝起名owo",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1d2c1598bceda8903482672171b2a356.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-073",
+    "name": "《[金庸同人]情逆倚天》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 10722,
+    "matchedName": "[金庸同人]情逆倚天",
+    "author": "盈盈霜华",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/f359652a5d2ece9db020cd9c8d7c8a69.jpg",
+    "score": 1,
+    "query": "[金庸同人]情逆倚天",
+    "saved": "assets/covers/66rpg/work-073.jpg (264KB)",
+    "candidates": [
+      {
+        "gindex": 10722,
+        "name": "[金庸同人]情逆倚天",
+        "author": "盈盈霜华",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f359652a5d2ece9db020cd9c8d7c8a69.jpg"
+      },
+      {
+        "gindex": 1030090,
+        "name": "【金庸同人性转】倚天 情无悔",
+        "author": "hg41668624",
+        "score": 0.445,
+        "icon": "https://pic.cgyouxi.com/orange/title/73ae8e3674b6b6afc48cf5683a032a12_237.jpg"
+      },
+      {
+        "gindex": 1603332,
+        "name": "【金庸同人】醉今朝",
+        "author": "石榴甘bu好",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/fa2df9998d31f330700b1f62c1e9c2f5.jpg"
+      },
+      {
+        "gindex": 160886,
+        "name": "【金庸同人】射雕侠女传",
+        "author": "千依咧酱",
+        "score": 0.311,
+        "icon": "https://pic.cgyouxi.com/orange/title/72d08d473c89f0c835975b51a907a406_29.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-075",
+    "name": "《恶恋手记》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1685152,
+    "matchedName": "【全免】恶恋手记",
+    "author": "沨与沼澤",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1745593991_6717.gif",
+    "score": 0.883,
+    "query": "恶恋手记",
+    "saved": "assets/covers/66rpg/work-075.jpg (3389KB)",
+    "candidates": [
+      {
+        "gindex": 1685152,
+        "name": "【全免】恶恋手记",
+        "author": "沨与沼澤",
+        "score": 0.883,
+        "icon": "https://pic.cgyouxi.com/orange/title/1745593991_6717.gif"
+      },
+      {
+        "gindex": 1670504,
+        "name": "恶女改造手记",
+        "author": "十日春台",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/1769677050_8566.gif"
+      },
+      {
+        "gindex": 1690279,
+        "name": "恶龙饲养手记",
+        "author": "鸡蛋霸王羹",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/_6150ffd266d63bd6d8f64cc0588b9bfc.jpeg"
+      },
+      {
+        "gindex": 1481889,
+        "name": "内有恶犬",
+        "author": "恶魔猎手张治中",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3df57cbb2de52ceaef46a6e8c6ba2f16.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-076",
+    "name": "《螺旋》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 148,
+    "matchedName": "螺旋",
+    "author": "hg295451",
+    "coverUrl": "https://pic.66rpg.com/orange/upload/201401/236651_18982b4523f2e202d86e2c7e0bafce55.jpg",
+    "score": 1,
+    "query": "螺旋",
+    "saved": "assets/covers/66rpg/work-076.jpg (162KB)",
+    "candidates": [
+      {
+        "gindex": 148,
+        "name": "螺旋",
+        "author": "hg295451",
+        "score": 1,
+        "icon": "https://pic.66rpg.com/orange/upload/201401/236651_18982b4523f2e202d86e2c7e0bafce55.jpg"
+      },
+      {
+        "gindex": 341524,
+        "name": "扭曲螺旋",
+        "author": "hg15007178",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/46a2082935b7b848de5097c75bbeae64_11.jpg"
+      },
+      {
+        "gindex": 1460502,
+        "name": "万千星辰不及你",
+        "author": "螺旋香蕉皮皮虾",
+        "score": 0,
+        "icon": "https://pic.cgyouxi.com/orange/title/1df62df1577445603b3d2a7e986bd08d_5.jpg"
+      },
+      {
+        "gindex": 1696104,
+        "name": "【欧美】灵异小组特辑",
+        "author": "Ascendere螺旋",
+        "score": 0,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/0a103997529624881150b970f9d41406.png"
+      }
+    ]
+  },
+  {
+    "id": "work-077",
+    "name": "《不正常关系》 ",
+    "currentFile": "IMG_7532.webp",
+    "status": "review",
+    "gindex": 1673057,
+    "matchedName": "【HP】不正常关系 · 校内篇",
+    "author": "一度电",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1797241090_4543.gif",
+    "score": 0.85,
+    "query": "不正常关系",
+    "saved": "assets/covers/66rpg/work-077.jpg (2150KB)",
+    "candidates": [
+      {
+        "gindex": 1673057,
+        "name": "【HP】不正常关系 · 校内篇",
+        "author": "一度电",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/1797241090_4543.gif"
+      },
+      {
+        "gindex": 1692577,
+        "name": "不正常心动",
+        "author": "最爱小五爷",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/b8ef8cbd78bfaf1134ee1eab77e409e1_5.jpg"
+      },
+      {
+        "gindex": 1652045,
+        "name": "不正常江湖",
+        "author": "慕情深",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/1601f6f19a3d718ae23505dccb8d689b_52.jpg"
+      },
+      {
+        "gindex": 488776,
+        "name": "我室友不正常",
+        "author": "丸丸丸子、",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/2a6d45cf0cac114c1e4a1c39ced3e15e_96.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-078",
+    "name": "《HP・榛子、苦艾酒和月光・下》   ",
+    "currentFile": "IMG_0065.webp",
+    "status": "review",
+    "gindex": 1678302,
+    "matchedName": "苦艾酒",
+    "author": "浅色.夕洛",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/3324bc3aaa6ada35805da812d0a05910.jpg",
+    "score": 0.805,
+    "query": "HP・榛子、苦艾酒和月光・下",
+    "saved": "assets/covers/66rpg/work-078.jpg (282KB)",
+    "candidates": [
+      {
+        "gindex": 1678302,
+        "name": "苦艾酒",
+        "author": "浅色.夕洛",
+        "score": 0.805,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3324bc3aaa6ada35805da812d0a05910.jpg"
+      },
+      {
+        "gindex": 1507229,
+        "name": "苦艾酒",
+        "author": "一翻星",
+        "score": 0.805,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/73f1cb2a0c9c691bbc4ea05dc73e3b30.png"
+      },
+      {
+        "gindex": 1684601,
+        "name": "HP • 榛子、苦艾酒和月光 • 下",
+        "author": "蛙三三w",
+        "score": 0.642,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a47f46c8ce761bd727e35fefc5e8b870.png"
+      },
+      {
+        "gindex": 1585513,
+        "name": "HP • 榛子、苦艾酒和月光 • 上",
+        "author": "蛙三三w",
+        "score": 0.583,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/cb4ce3b72ed86b6a1fe7fd4ff0572bc2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-079",
+    "name": "《【HP野无】终点》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1552789,
+    "matchedName": "世纪终点",
+    "author": "短尾罗罗喵",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/936819a7b18135a6d76ae6009f74c741_12.jpg",
+    "score": 0.85,
+    "query": "终点",
+    "saved": "assets/covers/66rpg/work-079.jpg (76KB)",
+    "candidates": [
+      {
+        "gindex": 1552789,
+        "name": "世纪终点",
+        "author": "短尾罗罗喵",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/936819a7b18135a6d76ae6009f74c741_12.jpg"
+      },
+      {
+        "gindex": 284218,
+        "name": "【上海卷】终点",
+        "author": "hg7819182",
+        "score": 0.83,
+        "icon": "https://pic.cgyouxi.com/orange/title/838086b51951a81b2b7fb3a82cc6c2e9_3.jpg"
+      },
+      {
+        "gindex": 1693872,
+        "name": "【欧美】无上限终点",
+        "author": "丢太阳",
+        "score": 0.807,
+        "icon": "https://pic.cgyouxi.com/orange/title/7a1ad9675a14fce66abac9cca160d684_8.jpg"
+      },
+      {
+        "gindex": 111779,
+        "name": "【短九】时间轮回的终点",
+        "author": "hg418295",
+        "score": 0.794,
+        "icon": "https://pic.cgyouxi.com/orange/title/130eb794cde53a0607c777f04f944fab_48.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-080",
+    "name": "《约会大作战·猫咪篇》 ",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1624658,
+    "matchedName": "【HP】约会大作战·猫咪篇",
+    "author": "LAmen37",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/305b8561ff8b2103cc81ab751b192cbe.png",
+    "score": 0.91,
+    "query": "约会大作战·猫咪篇",
+    "saved": "assets/covers/66rpg/work-080.png (1066KB)",
+    "candidates": [
+      {
+        "gindex": 1624658,
+        "name": "【HP】约会大作战·猫咪篇",
+        "author": "LAmen37",
+        "score": 0.91,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/305b8561ff8b2103cc81ab751b192cbe.png"
+      },
+      {
+        "gindex": 1335123,
+        "name": "约会大作战",
+        "author": "171404",
+        "score": 0.875,
+        "icon": "https://pic.cgyouxi.com/orange/title/7470d7ff132743944c7a3938a0efdf5e_9.jpg"
+      },
+      {
+        "gindex": 1122473,
+        "name": "约会大作战",
+        "author": "hg35238527",
+        "score": 0.875,
+        "icon": "https://pic.cgyouxi.com/orange/title/2d99432bde1f96613b2c17b158a406e1_25.jpg"
+      },
+      {
+        "gindex": 1625026,
+        "name": "猫咪营救大作战",
+        "author": "hg111736414",
+        "score": 0.438,
+        "icon": "https://pic.cgyouxi.com/orange/title/994c5d7d42ae0b7aaa87714a848adad0_5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-081",
+    "name": "《【欧美恋综】恋爱兄妹》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1685332,
+    "matchedName": "【欧美恋综】恋爱兄妹",
+    "author": "Galaxyseven",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/4886816f22ad46c2451c2777df6dba12.jpg",
+    "score": 1,
+    "query": "【欧美恋综】恋爱兄妹",
+    "saved": "assets/covers/66rpg/work-081.jpg (217KB)",
+    "candidates": [
+      {
+        "gindex": 1685332,
+        "name": "【欧美恋综】恋爱兄妹",
+        "author": "Galaxyseven",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4886816f22ad46c2451c2777df6dba12.jpg"
+      },
+      {
+        "gindex": 1672653,
+        "name": "【恋综丨区半】恋爱兄妹",
+        "author": "温十一.",
+        "score": 0.438,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ab1b7db2a6e90f8ce285ad968f122b1d.jpg"
+      },
+      {
+        "gindex": 1677242,
+        "name": "【兄妹恋综】恋爱进行时",
+        "author": "丸子很好吃",
+        "score": 0.438,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/19da4e0ebb10e5cbcd0df2360ad09bf9.jpg"
+      },
+      {
+        "gindex": 1691779,
+        "name": "恋爱兄妹｜无法承｜兄妹恋综",
+        "author": "陌小孩",
+        "score": 0.389,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/2fe200b2e72ad116d67a11e37661a9e8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-082",
+    "name": "《旅店II亡者归来》",
+    "currentFile": null,
+    "status": "none",
+    "gindex": 1501526,
+    "matchedName": "旅店Ⅱ亡者归来",
+    "author": "bleachers",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/1e75c03715910c3be4f8ac8a86a1d80c.png",
+    "score": 0.525,
+    "query": "旅店II亡者归来",
+    "saved": null,
+    "candidates": [
+      {
+        "gindex": 1501526,
+        "name": "旅店Ⅱ亡者归来",
+        "author": "bleachers",
+        "score": 0.525,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1e75c03715910c3be4f8ac8a86a1d80c.png"
+      },
+      {
+        "gindex": 861846,
+        "name": "亡者归来【真相篇】",
+        "author": "安亦飞",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/8c0762dcf83b851f7638513b84b5c72e_194.jpg"
+      },
+      {
+        "gindex": 1692540,
+        "name": "亡者归途：无限杀戮",
+        "author": "光中有影",
+        "score": 0.262,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/e02d13f321d4db8336da1c89a18a5893.jpg"
+      },
+      {
+        "gindex": 459232,
+        "name": "【死亡环节归来】逃离死亡",
+        "author": "star-kids",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/af73ad3156dd4fc1ba064b3b35dea7c2_41.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-083",
+    "name": "《霍格沃茨学生手册》⚠️作品性质偏代可嗑",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1680882,
+    "matchedName": "【星动卡】霍格沃茨学生手册",
+    "author": "面包星人",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/b509acc08283032b0630f404ce2d92eb_306.jpg",
+    "score": 0.895,
+    "query": "霍格沃茨学生手册",
+    "saved": "assets/covers/66rpg/work-083.jpg (116KB)",
+    "candidates": [
+      {
+        "gindex": 1680882,
+        "name": "【星动卡】霍格沃茨学生手册",
+        "author": "面包星人",
+        "score": 0.895,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b509acc08283032b0630f404ce2d92eb_306.jpg"
+      },
+      {
+        "gindex": 1315903,
+        "name": "学生手册",
+        "author": "hg47813796",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/65365725450c3de49f3ade575f5d0e5a_16.jpg"
+      },
+      {
+        "gindex": 1650960,
+        "name": "霍格沃茨自救手册",
+        "author": "张未了但饭好了",
+        "score": 0.525,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3ce11d91682e6901729cb5ec40360ea5.jpg"
+      },
+      {
+        "gindex": 1606760,
+        "name": "【hp】霍格沃茨攻略手册",
+        "author": "hg104821688",
+        "score": 0.42,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/d3f75394962a052bd56dfdc94ad2e022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-084",
+    "name": "《涩谷纪事》⚠️🈲nzd",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1686571,
+    "matchedName": "涩谷纪事",
+    "author": "沨与沼澤",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/98e6470606ab5c8064b253b7562cff4d.jpg",
+    "score": 1,
+    "query": "涩谷纪事",
+    "saved": "assets/covers/66rpg/work-084.jpg (993KB)",
+    "candidates": [
+      {
+        "gindex": 1686571,
+        "name": "涩谷纪事",
+        "author": "沨与沼澤",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/98e6470606ab5c8064b253b7562cff4d.jpg"
+      },
+      {
+        "gindex": 1621905,
+        "name": "风蝶谷纪事",
+        "author": "落落一绿",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/1ab5507d601c3d11ac1fd3842accff46_32.jpg"
+      },
+      {
+        "gindex": 1425502,
+        "name": "娱人纪事",
+        "author": "hg30069799",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/2916c45d66ebb39f2dbf278dddf26d6b_50.jpg"
+      },
+      {
+        "gindex": 249453,
+        "name": "【朝华纪事】朝华闪光",
+        "author": "hg10447646",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/3fd7a8e2e746191c9ada4ed2999957b1_9.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-085",
+    "name": "《那就地狱见》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1686501,
+    "matchedName": "【BTS】那就地狱见",
+    "author": "Lyndion",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/18eae87c72d0504e7683e08494ce4114.png",
+    "score": 0.875,
+    "query": "那就地狱见",
+    "saved": "assets/covers/66rpg/work-085.png (655KB)",
+    "candidates": [
+      {
+        "gindex": 1686501,
+        "name": "【BTS】那就地狱见",
+        "author": "Lyndion",
+        "score": 0.875,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/18eae87c72d0504e7683e08494ce4114.png"
+      },
+      {
+        "gindex": 1558649,
+        "name": "地狱失火",
+        "author": "沉默的废物",
+        "score": 0.28,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/58bed440fd372846a41dbafdf635d987.png"
+      },
+      {
+        "gindex": 1671866,
+        "name": "【HP】那就春天见 上篇",
+        "author": "Nabobess今也莹",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a9e31229e2a9a8a55841faf3750de931.png"
+      },
+      {
+        "gindex": 1688866,
+        "name": "【HP】那就春天见 下篇",
+        "author": "Nabobess今也莹",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/275733a3dff4c25e7cb298960050cd20.png"
+      }
+    ]
+  },
+  {
+    "id": "work-086",
+    "name": "《爱情钟摆》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1625261,
+    "matchedName": "爱情钟摆",
+    "author": "不灵不灵了",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/d96c9e1691569d1cf50cbd00eb84b0be.jpg",
+    "score": 1,
+    "query": "爱情钟摆",
+    "saved": "assets/covers/66rpg/work-086.jpg (396KB)",
+    "candidates": [
+      {
+        "gindex": 1625261,
+        "name": "爱情钟摆",
+        "author": "不灵不灵了",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/d96c9e1691569d1cf50cbd00eb84b0be.jpg"
+      },
+      {
+        "gindex": 1686038,
+        "name": "【HP】无声钟摆",
+        "author": "Cyrilla",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/945fa43e78a401edeea426692c6b5c8b_18.jpg"
+      },
+      {
+        "gindex": 1618961,
+        "name": "摆烂成神",
+        "author": "柠萌酱ル",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/bc8b2bd40cb52635cb638738b21081d2.jpg"
+      },
+      {
+        "gindex": 1692242,
+        "name": "失眠小姐的摆渡人",
+        "author": "Cathy不是傻白甜",
+        "score": 0.087,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/040dc9369aa49c086dbcecd72e95bf68.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-087",
+    "name": "《老师，我可以喜欢你吗》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1621547,
+    "matchedName": "老师，我可以喜欢你吗？",
+    "author": "咕咕精意呆布丁",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/3d6a560477e72907e1db16ae4cef8b3a.png",
+    "score": 1,
+    "query": "老师，我可以喜欢你吗",
+    "saved": "assets/covers/66rpg/work-087.png (325KB)",
+    "candidates": [
+      {
+        "gindex": 1621547,
+        "name": "老师，我可以喜欢你吗？",
+        "author": "咕咕精意呆布丁",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3d6a560477e72907e1db16ae4cef8b3a.png"
+      },
+      {
+        "gindex": 1481498,
+        "name": "大佬，我可以怼你吗",
+        "author": "顾北诺",
+        "score": 0.389,
+        "icon": "https://pic.cgyouxi.com/orange/title/432980ef3d037dbba637b58e20e9d61b_21.jpg"
+      },
+      {
+        "gindex": 1056427,
+        "name": "可以给我你的灵魂吗",
+        "author": "清水鳗鱼EY",
+        "score": 0.389,
+        "icon": "https://pic.cgyouxi.com/orange/title/26ea18201dd5d00f4a09d61fdc3ce5db_12.jpg"
+      },
+      {
+        "gindex": 1027680,
+        "name": "帝王之我可以爱你吗",
+        "author": "hg45791059",
+        "score": 0.389,
+        "icon": "https://pic.cgyouxi.com/orange/title/d9c0356fef0cc3e0b5f2da0eced393e7_6.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-088",
+    "name": "《卓玛》作者明确表示代入向",
+    "currentFile": "work-088.png",
+    "status": "review",
+    "gindex": 1628732,
+    "matchedName": "抽徽限定卡·卓玛·哥线完结",
+    "author": "诡计多端阮柚子",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/dbe0a97a5d6d83adafae5ee98dfa4f11.png",
+    "score": 0.786,
+    "query": "卓玛",
+    "saved": "assets/covers/66rpg/work-088.png (628KB)",
+    "candidates": [
+      {
+        "gindex": 1628732,
+        "name": "抽徽限定卡·卓玛·哥线完结",
+        "author": "诡计多端阮柚子",
+        "score": 0.786,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/dbe0a97a5d6d83adafae5ee98dfa4f11.png"
+      },
+      {
+        "gindex": 1595961,
+        "name": "董卓之乱",
+        "author": "Mem_麦陌",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/7e2dc28c98d9ca4a9de304e3d1159b57.png"
+      },
+      {
+        "gindex": 1683220,
+        "name": "超级玛丽苏",
+        "author": "hg7560994",
+        "score": 0.14,
+        "icon": "https://pic.cgyouxi.com/orange/title/151aeb5ae8fac842ac5a2de4830395c1_3.jpg"
+      },
+      {
+        "gindex": 1317007,
+        "name": "这是一个玛丽苏",
+        "author": "hg36753603",
+        "score": 0.1,
+        "icon": "https://pic.cgyouxi.com/orange/title/1f14d6fcd512b454abf001e4955e73f0_13.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-089",
+    "name": "《安乐颂》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1570878,
+    "matchedName": "【逃殺解谜】安乐颂",
+    "author": "清如城山露",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/36b9372e1369c26c8afb7f23f9cc1b40.jpg",
+    "score": 0.836,
+    "query": "安乐颂",
+    "saved": "assets/covers/66rpg/work-089.jpg (115KB)",
+    "candidates": [
+      {
+        "gindex": 1570878,
+        "name": "【逃殺解谜】安乐颂",
+        "author": "清如城山露",
+        "score": 0.836,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/36b9372e1369c26c8afb7f23f9cc1b40.jpg"
+      },
+      {
+        "gindex": 1038303,
+        "name": "安乐歌",
+        "author": "桑时以北",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/114ccb8c09bcc937e7ffecd806af5868_46.jpg"
+      },
+      {
+        "gindex": 1612712,
+        "name": "【长歌安乐】鹤栖春",
+        "author": "晁徐Sol",
+        "score": 0.2,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/17d0121d1090f500998750f9c814ea99.jpg"
+      },
+      {
+        "gindex": 959370,
+        "name": "一人一心换君安乐",
+        "author": "hg43143350",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/90edef5f2b61982ec5b2a1594797304b_9.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-090",
+    "name": "《与星光为谋》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1569385,
+    "matchedName": "「刑侦悬疑」与星光为谋",
+    "author": "进击的兔纸",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1797077540_2552.gif",
+    "score": 0.841,
+    "query": "与星光为谋",
+    "saved": "assets/covers/66rpg/work-090.jpg (4664KB)",
+    "candidates": [
+      {
+        "gindex": 1569385,
+        "name": "「刑侦悬疑」与星光为谋",
+        "author": "进击的兔纸",
+        "score": 0.841,
+        "icon": "https://pic.cgyouxi.com/orange/title/1797077540_2552.gif"
+      },
+      {
+        "gindex": 1351580,
+        "name": "与帝为谋",
+        "author": "hg61276578",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/4f8ef87f48a57266746e172d3c1df068_2.jpg"
+      },
+      {
+        "gindex": 1432630,
+        "name": "与帝为谋",
+        "author": "橙娘孤儿院",
+        "score": 0.42,
+        "icon": "https://pic.cgyouxi.com/orange/title/9ca58eb9aea1eb0d32591f6e48888789_25.jpg"
+      },
+      {
+        "gindex": 1692820,
+        "name": "蓄谋已久的星光",
+        "author": "长夜最难熬",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4fbd197184224f669f5e15f46b94af32.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-091",
+    "name": "《莉莉丝的小人书》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1679586,
+    "matchedName": "【全线完结】莉莉丝的小人书",
+    "author": "舒-瑶瑶",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/4038b4ca8b53ae9afa0b7fa465b40554.png",
+    "score": 0.877,
+    "query": "莉莉丝的小人书",
+    "saved": "assets/covers/66rpg/work-091.png (970KB)",
+    "candidates": [
+      {
+        "gindex": 1679586,
+        "name": "【全线完结】莉莉丝的小人书",
+        "author": "舒-瑶瑶",
+        "score": 0.877,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4038b4ca8b53ae9afa0b7fa465b40554.png"
+      },
+      {
+        "gindex": 1682658,
+        "name": "HP莉莉丝的日记",
+        "author": "山奈不吃生姜",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/45cb666bf12f01fdfb7cfecb67ee76fc.png"
+      },
+      {
+        "gindex": 1650549,
+        "name": "他的莉莉丝",
+        "author": "安忬忬",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/66766435b3b8439922ae426db123656b_6.jpg"
+      },
+      {
+        "gindex": 1611112,
+        "name": "莉莉丝的秘密",
+        "author": "楚欲",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3056a2e51cbec899486cd92b11efd94d.png"
+      }
+    ]
+  },
+  {
+    "id": "work-092",
+    "name": "《3AM》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1681364,
+    "matchedName": "3AM-（别送花 退不了）",
+    "author": "舒由",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/54d98be402fc81c49644aee87c983255.jpg",
+    "score": 0.817,
+    "query": "3AM",
+    "saved": "assets/covers/66rpg/work-092.jpg (300KB)",
+    "candidates": [
+      {
+        "gindex": 1681364,
+        "name": "3AM-（别送花 退不了）",
+        "author": "舒由",
+        "score": 0.817,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/54d98be402fc81c49644aee87c983255.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-093",
+    "name": "《了不起的邂逅》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1684400,
+    "matchedName": "了不起的邂逅｜礼包制霸",
+    "author": "西多士加糖",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/7e47e4d7d17e17f7239705558865459d.jpg",
+    "score": 0.859,
+    "query": "了不起的邂逅",
+    "saved": "assets/covers/66rpg/work-093.jpg (392KB)",
+    "candidates": [
+      {
+        "gindex": 1684400,
+        "name": "了不起的邂逅｜礼包制霸",
+        "author": "西多士加糖",
+        "score": 0.859,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/7e47e4d7d17e17f7239705558865459d.jpg"
+      },
+      {
+        "gindex": 195405,
+        "name": "邂逅",
+        "author": "hg1357202",
+        "score": 0.817,
+        "icon": "https://pic.cgyouxi.com/orange/title/a6ffa4083272730ea8928c774f4205a5_59.jpg"
+      },
+      {
+        "gindex": 1562059,
+        "name": "邂逅你的世界",
+        "author": "hg93769652",
+        "score": 0.35,
+        "icon": "https://mxpic.cgyouxi.com/covermap/171872c9a618443a9699142b54b65d111600188970625.jpeg?1600188971544"
+      },
+      {
+        "gindex": 479105,
+        "name": "初音未来的邂逅",
+        "author": "1916056663",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/606608c65b270229f6fdb3105722d8af_34.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-094",
+    "name": "《七日狂瞳》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1592495,
+    "matchedName": "七日狂瞳",
+    "author": "酒煮乌冬",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/649bc1951f6add3e2857521ab03d1653.jpg",
+    "score": 1,
+    "query": "七日狂瞳",
+    "saved": "assets/covers/66rpg/work-094.jpg (119KB)",
+    "candidates": [
+      {
+        "gindex": 1592495,
+        "name": "七日狂瞳",
+        "author": "酒煮乌冬",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/649bc1951f6add3e2857521ab03d1653.jpg"
+      },
+      {
+        "gindex": 1692205,
+        "name": "七日局",
+        "author": "陆沉鸦",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f2faa8d11e07b87c9a7d4b7d0e6e1d08.png"
+      },
+      {
+        "gindex": 1416151,
+        "name": "七日黄粱",
+        "author": "hg73798678",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/2939e44aba98f8a0c68891823cf2294a_7.jpg"
+      },
+      {
+        "gindex": 1317150,
+        "name": "缘起七日",
+        "author": "hg40181114",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/622e21a3cff0188a477a70b46a05db9c_8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-095",
+    "name": "《墨夜燃歌》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1684219,
+    "matchedName": "墨夜燃歌",
+    "author": "懒懒仙女",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/b3142d063fd04f53cbe7b1d22d1d0e08.jpg",
+    "score": 1,
+    "query": "墨夜燃歌",
+    "saved": "assets/covers/66rpg/work-095.jpg (1077KB)",
+    "candidates": [
+      {
+        "gindex": 1684219,
+        "name": "墨夜燃歌",
+        "author": "懒懒仙女",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b3142d063fd04f53cbe7b1d22d1d0e08.jpg"
+      },
+      {
+        "gindex": 197280,
+        "name": "【墨明棋妙】永夜",
+        "author": "foxinlotus",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/cf9b554de310395e11fad384cb774f4e_26.jpg"
+      },
+      {
+        "gindex": 188364,
+        "name": "【墨明棋妙】初夏夜",
+        "author": "hg8463006",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/ce2d785927e75ea24d35db495a41a030_21.jpg"
+      },
+      {
+        "gindex": 203013,
+        "name": "【墨明棋妙】夜伏羲",
+        "author": "hg8480174",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/43e543d82355111bf15d1124717f6b38_26.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-096",
+    "name": "《TWS｜反光镜》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1685766,
+    "matchedName": "TWS｜反光镜",
+    "author": "lespluies",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/0ab7d78cf7c10355d6284214fe623c33.png",
+    "score": 1,
+    "query": "TWS｜反光镜",
+    "saved": "assets/covers/66rpg/work-096.png (1042KB)",
+    "candidates": [
+      {
+        "gindex": 1685766,
+        "name": "TWS｜反光镜",
+        "author": "lespluies",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/0ab7d78cf7c10355d6284214fe623c33.png"
+      },
+      {
+        "gindex": 1696441,
+        "name": "TWS｜纸太阳",
+        "author": "伊卡洛斯小姐",
+        "score": 0.4,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/19defec110fcf78dff648dcb5a7c9317.jpg"
+      },
+      {
+        "gindex": 1690262,
+        "name": "TWS｜笨蛋天才",
+        "author": "lespluies",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/e0cd2eacd27d75f8fdeee64763be5a8a.png"
+      },
+      {
+        "gindex": 1689479,
+        "name": "TWS｜二等天使",
+        "author": "lespluies",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/13ea57a54a35192aa3654760e26da862.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "work-097",
+    "name": "《不是恋综，是猎杀》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1670294,
+    "matchedName": "【已完结】不是恋综，是猎杀",
+    "author": "aria_fate",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1708756620_7524.gif",
+    "score": 0.89,
+    "query": "不是恋综，是猎杀",
+    "saved": "assets/covers/66rpg/work-097.jpg (4966KB)",
+    "candidates": [
+      {
+        "gindex": 1670294,
+        "name": "【已完结】不是恋综，是猎杀",
+        "author": "aria_fate",
+        "score": 0.89,
+        "icon": "https://pic.cgyouxi.com/orange/title/1708756620_7524.gif"
+      },
+      {
+        "gindex": 1487998,
+        "name": "猎杀者",
+        "author": "hg57091817",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/6182ce0e5e41dce758e025099c252b14_18.jpg"
+      },
+      {
+        "gindex": 999610,
+        "name": "猎杀【患者】",
+        "author": "hg45875707",
+        "score": 0.2,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/08d10d3a8c126534f53ecd12d946ac4c.jpg"
+      },
+      {
+        "gindex": 1696339,
+        "name": "猎杀之鸣",
+        "author": "囧坨坨",
+        "score": 0.2,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/tool_1786074444741_79819.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-098",
+    "name": "【HP】夏花安魂曲",
+    "currentFile": "work-098.png",
+    "status": "exact",
+    "gindex": 1671820,
+    "matchedName": "【HP】夏花安魂曲",
+    "author": "彤鹤TheRedCrane",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/73325c041857ebf3515b20a1fc219763.jpg",
+    "score": 1,
+    "query": "【HP】夏花安魂曲",
+    "saved": "assets/covers/66rpg/work-098.jpg (529KB)",
+    "candidates": [
+      {
+        "gindex": 1671820,
+        "name": "【HP】夏花安魂曲",
+        "author": "彤鹤TheRedCrane",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/73325c041857ebf3515b20a1fc219763.jpg"
+      },
+      {
+        "gindex": 1404020,
+        "name": "安魂曲",
+        "author": "安和野",
+        "score": 0.836,
+        "icon": "https://pic.cgyouxi.com/orange/title/63f66b3390b0d6965bd69aace964aafb_313.jpg"
+      },
+      {
+        "gindex": 261298,
+        "name": "恋之安魂曲",
+        "author": "店长大人J",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/08eae7e191aa13f4acdb8b4c5c063463_6.jpg"
+      },
+      {
+        "gindex": 1562446,
+        "name": "【恢复更新】安魂曲",
+        "author": "hg92095436",
+        "score": 0.3,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/168990caf8c924814d0e25ea1660c30f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-099",
+    "name": "《【甄嬛传】丨博尔济吉特》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1614280,
+    "matchedName": "【甄嬛传】丨博尔济吉特",
+    "author": "西红柿丸子铺",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/a20672018274f33542ca0b9c716bc515.jpg",
+    "score": 1,
+    "query": "【甄嬛传】丨博尔济吉特",
+    "saved": "assets/covers/66rpg/work-099.jpg (1311KB)",
+    "candidates": [
+      {
+        "gindex": 1614280,
+        "name": "【甄嬛传】丨博尔济吉特",
+        "author": "西红柿丸子铺",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a20672018274f33542ca0b9c716bc515.jpg"
+      },
+      {
+        "gindex": 1579184,
+        "name": "甄嬛传",
+        "author": "hg98195598",
+        "score": 0.817,
+        "icon": "https://mxpic.cgyouxi.com/covermap/a105f07aace1489fbd0c385688d3f4db1615108577094.jpeg?1615108578757"
+      },
+      {
+        "gindex": 1626936,
+        "name": "【甄嬛传】瓜尔佳文鸳",
+        "author": "清酒✔",
+        "score": 0.311,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/0ed43bf29817e4432de3bbfbe56993c0_107.jpg"
+      },
+      {
+        "gindex": 1535549,
+        "name": "甄嬛传同人--齐妃传（穿越）",
+        "author": "江山有翁",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/83dd3104c075f88e587e68c052678b64_11.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-100",
+    "name": "《【HP】Flipped》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1603342,
+    "matchedName": "【HP】Flipped",
+    "author": "桂酒安歌",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/1084ba8c20b79742b4504d8ddbe9ff98.jpg",
+    "score": 1,
+    "query": "【HP】Flipped",
+    "saved": "assets/covers/66rpg/work-100.jpg (1923KB)",
+    "candidates": [
+      {
+        "gindex": 1603342,
+        "name": "【HP】Flipped",
+        "author": "桂酒安歌",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1084ba8c20b79742b4504d8ddbe9ff98.jpg"
+      },
+      {
+        "gindex": 1578469,
+        "name": "Flipped",
+        "author": "林初七_hyun",
+        "score": 0.906,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/feae4124242dcc2cf76c90588595a423.jpg"
+      },
+      {
+        "gindex": 1649710,
+        "name": "【HP】FLIPPED-番外篇",
+        "author": "桂酒安歌",
+        "score": 0.9,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/da9020a7f50cc89b866c665ce21c8a72.jpg"
+      },
+      {
+        "gindex": 1622224,
+        "name": "【完结】Flipped",
+        "author": "Juonon23",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/71dc54545551df47b4f6c0973fe91f7d.png"
+      }
+    ]
+  },
+  {
+    "id": "work-101",
+    "name": "《【完结】恰似惊鸿照影来》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1649767,
+    "matchedName": "恰似惊鸿照影来",
+    "author": "RINZ诗儿",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/2d2e1d2c7c89016019541bf2bc35a46e.jpg",
+    "score": 0.906,
+    "query": "【完结】恰似惊鸿照影来",
+    "saved": "assets/covers/66rpg/work-101.jpg (963KB)",
+    "candidates": [
+      {
+        "gindex": 1649767,
+        "name": "恰似惊鸿照影来",
+        "author": "RINZ诗儿",
+        "score": 0.906,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/2d2e1d2c7c89016019541bf2bc35a46e.jpg"
+      },
+      {
+        "gindex": 1671373,
+        "name": "惊鸿照影来",
+        "author": "樱桃川子",
+        "score": 0.861,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/d514cee30aa7d7822ce975f18d3eb5f3.png"
+      },
+      {
+        "gindex": 1549437,
+        "name": "惊鸿照影",
+        "author": "木木小戏精",
+        "score": 0.839,
+        "icon": "https://pic.cgyouxi.com/orange/title/b8cb234c410e21be55c216e0e6ca968f_14.jpg"
+      },
+      {
+        "gindex": 1450124,
+        "name": "曾是惊鸿照影来-更3700",
+        "author": "朕_Lons",
+        "score": 0.318,
+        "icon": "https://pic.cgyouxi.com/orange/title/45a6374b70259770e7d2f366d9a5f06b_40.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-102",
+    "name": "《修仙学院有只妖》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1593722,
+    "matchedName": "完结❤修仙学院有只妖",
+    "author": "配音小夏",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg",
+    "score": 0.89,
+    "query": "修仙学院有只妖",
+    "saved": "assets/covers/66rpg/work-102.jpg (125KB)",
+    "candidates": [
+      {
+        "gindex": 1593722,
+        "name": "完结❤修仙学院有只妖",
+        "author": "配音小夏",
+        "score": 0.89,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg"
+      },
+      {
+        "gindex": 1614183,
+        "name": "昆仑有间修仙学院",
+        "author": "小圆与炸毛啊",
+        "score": 0.438,
+        "icon": "https://pic.cgyouxi.com/orange/title/1685779745_8825.gif"
+      },
+      {
+        "gindex": 1367949,
+        "name": "只修仙不吃肉",
+        "author": "阿尔(R)",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/4a7007812961f85195383ab55f48f9f3_43.jpg"
+      },
+      {
+        "gindex": 1149713,
+        "name": "小妖修仙记",
+        "author": "木木小夕子",
+        "score": 0.3,
+        "icon": "https://pic.cgyouxi.com/orange/title/30fd2d3bc889ee031d010699f1f78b92_23.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-103",
+    "name": "《BND丨折旧月亮》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1685269,
+    "matchedName": "BND｜折旧月亮",
+    "author": "绘纱里lik",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/c9079a29d21fb85aeea869a4e6800bb7.jpg",
+    "score": 0.612,
+    "query": "BND丨折旧月亮",
+    "saved": "assets/covers/66rpg/work-103.jpg (662KB)",
+    "candidates": [
+      {
+        "gindex": 1685269,
+        "name": "BND｜折旧月亮",
+        "author": "绘纱里lik",
+        "score": 0.612,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c9079a29d21fb85aeea869a4e6800bb7.jpg"
+      },
+      {
+        "gindex": 1633436,
+        "name": "【折月亮】喜欢你",
+        "author": "amy米",
+        "score": 0.262,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/3d94cbce4cb27503d17a281efe89e2c1.jpg"
+      },
+      {
+        "gindex": 1569352,
+        "name": "旧岛看月亮",
+        "author": "阿青丫头",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/1706449890_7684.gif"
+      },
+      {
+        "gindex": 1248194,
+        "name": "【BTS】太阳星星月亮",
+        "author": "hg55528992",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/88ac6f3c6d6145155fe0f408e1182e20_10.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-105",
+    "name": "《我早就知道了！》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1681534,
+    "matchedName": "七月清退·我早就知道了！",
+    "author": "颂fjaka",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1766419429_9653.gif",
+    "score": 0.87,
+    "query": "我早就知道了！",
+    "saved": "assets/covers/66rpg/work-105.jpg (900KB)",
+    "candidates": [
+      {
+        "gindex": 1681534,
+        "name": "七月清退·我早就知道了！",
+        "author": "颂fjaka",
+        "score": 0.87,
+        "icon": "https://pic.cgyouxi.com/orange/title/1766419429_9653.gif"
+      },
+      {
+        "gindex": 1597815,
+        "name": "我的心事我知道",
+        "author": "伊森大叔",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/aabe97659953e8a7dea111deecb20ebc_3.jpg"
+      },
+      {
+        "gindex": 161512,
+        "name": "我知道",
+        "author": "hg480260",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/3003d96c8a92ec883eb0ca966330746b_87.jpg"
+      },
+      {
+        "gindex": 20626,
+        "name": "我喜欢你，你不曾知道",
+        "author": "blanche_reve",
+        "score": 0.262,
+        "icon": "https://pic.cgyouxi.com/orange/title/6d22cbea2bce5a0d18419a36cc8eba88_2005.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-106",
+    "name": "《【女帝】百源史事》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 745703,
+    "matchedName": "【女帝】百源史事",
+    "author": "滚滚奶茶东逝水",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/9491ba591e0443c48ec04873a4b50a94.png",
+    "score": 1,
+    "query": "【女帝】百源史事",
+    "saved": "assets/covers/66rpg/work-106.png (545KB)",
+    "candidates": [
+      {
+        "gindex": 745703,
+        "name": "【女帝】百源史事",
+        "author": "滚滚奶茶东逝水",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/9491ba591e0443c48ec04873a4b50a94.png"
+      },
+      {
+        "gindex": 1237945,
+        "name": "【百合】侠女传",
+        "author": "爱吃川菜的奶猫",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/7658bcfb9bdf5da41fcb7efe3dc9a3de_161.jpg"
+      },
+      {
+        "gindex": 59252,
+        "name": "百里凰歌：女帝登极【完结】",
+        "author": "宇治金时红豆娘",
+        "score": 0.21,
+        "icon": "https://pic.cgyouxi.com/orange/title/5e158558a3dbfd62b9f7fb323723c99d_396.jpg"
+      },
+      {
+        "gindex": 1591559,
+        "name": "女帝陛下有点忙",
+        "author": "女帝冲冲冲",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/1a39addd7b903fa3612a07ae1425cfee_16.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-107",
+    "name": "《西游神探记【全线完结】》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1496555,
+    "matchedName": "西游神探记",
+    "author": "酒煮乌冬",
+    "coverUrl": "https://pic.cgyouxi.com/orange/upload/202005/79031603_8142dc981683395f05a482b9c8b5880a.gif",
+    "score": 0.861,
+    "query": "西游神探记【全线完结】",
+    "saved": "assets/covers/66rpg/work-107.jpg (3772KB)",
+    "candidates": [
+      {
+        "gindex": 1496555,
+        "name": "西游神探记",
+        "author": "酒煮乌冬",
+        "score": 0.861,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202005/79031603_8142dc981683395f05a482b9c8b5880a.gif"
+      },
+      {
+        "gindex": 1571199,
+        "name": "全线完结-御神记",
+        "author": "小岚岚☺",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/32f6faf14bebed6420b2e554797add69_67.jpg"
+      },
+      {
+        "gindex": 1626797,
+        "name": "完结❀西游路漫漫",
+        "author": "奶油起司猫",
+        "score": 0.311,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b132b9936fc914652a0ac3384be18012.jpg"
+      },
+      {
+        "gindex": 204096,
+        "name": "【304大作战】西游梦【完结】",
+        "author": "hg7083349",
+        "score": 0.255,
+        "icon": "https://pic.cgyouxi.com/orange/upload/201502/3400320_3ca236a50d3794e17bb38a94b5a0d256.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-108",
+    "name": "《欧美校园｜ HighSchoolRomance下》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1634595,
+    "matchedName": "欧美校园｜HighSchoolRomance下",
+    "author": "热妮娅",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/422003115f6ed0573e21e22b6412f610.png",
+    "score": 1,
+    "query": "欧美校园｜ HighSchoolRomance下",
+    "saved": "assets/covers/66rpg/work-108.png (547KB)",
+    "candidates": [
+      {
+        "gindex": 1634595,
+        "name": "欧美校园｜HighSchoolRomance下",
+        "author": "热妮娅",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/422003115f6ed0573e21e22b6412f610.png"
+      },
+      {
+        "gindex": 1469442,
+        "name": "欧美校园｜HighSchoolRomance上",
+        "author": "热妮娅",
+        "score": 0.517,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f5fa5e59c88f21f75ac0a04cde040731.jpg"
+      },
+      {
+        "gindex": 1687882,
+        "name": "【欧美校园】Heartbeat Signal",
+        "author": "薄荷香暖心",
+        "score": 0.396,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b55c5bd4128c357e029cf1d412aa264b.jpg"
+      },
+      {
+        "gindex": 1577507,
+        "name": "【欧美校园】Once Palpitation",
+        "author": "废墟与花",
+        "score": 0.335,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/5b361a442524846744a3c9ba62f5845d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-109",
+    "name": "《地下恋爱守则》 ",
+    "currentFile": "IMG_7543.webp",
+    "status": "probable",
+    "gindex": 1640280,
+    "matchedName": "【HP】地下恋爱守则",
+    "author": "淮昼",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/dc496e68519baea67c656a3665424e87.jpg",
+    "score": 0.9,
+    "query": "地下恋爱守则",
+    "saved": "assets/covers/66rpg/work-109.jpg (450KB)",
+    "candidates": [
+      {
+        "gindex": 1640280,
+        "name": "【HP】地下恋爱守则",
+        "author": "淮昼",
+        "score": 0.9,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/dc496e68519baea67c656a3665424e87.jpg"
+      },
+      {
+        "gindex": 1575000,
+        "name": "恋爱同居守则",
+        "author": "叛逆靓仔夏浮忧",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/051ebbbe331c50133de25a13ce196481.jpg"
+      },
+      {
+        "gindex": 712914,
+        "name": "月老的恋爱守则",
+        "author": "hg32972507",
+        "score": 0.4,
+        "icon": "https://pic.cgyouxi.com/orange/title/e22f698c3be20c7860f80c48cc94a4f9_27.jpg"
+      },
+      {
+        "gindex": 1692784,
+        "name": "【HP】马尔福恋爱守则",
+        "author": "正版琳琳七",
+        "score": 0.311,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/2448134650f2f03cf67806f245c36131.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-110",
+    "name": "《灿烂永恒》 ",
+    "currentFile": "IMG_7537.webp",
+    "status": "review",
+    "gindex": 1630721,
+    "matchedName": "【HP+暮光】灿烂永恒",
+    "author": "淮昼",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/91aaf4d62760e86c104026840fda5b66.png",
+    "score": 0.85,
+    "query": "灿烂永恒",
+    "saved": "assets/covers/66rpg/work-110.png (1304KB)",
+    "candidates": [
+      {
+        "gindex": 1630721,
+        "name": "【HP+暮光】灿烂永恒",
+        "author": "淮昼",
+        "score": 0.85,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/91aaf4d62760e86c104026840fda5b66.png"
+      },
+      {
+        "gindex": 1605271,
+        "name": "星汉灿烂",
+        "author": "露露淇",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/346877ed624558f24d430c4cd62bbbdf_6.jpg"
+      },
+      {
+        "gindex": 1618590,
+        "name": "【星汉灿烂】救赎",
+        "author": "宋绾妤SWY",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b465fe6fa5750675572377bd2e98e1a1.jpg"
+      },
+      {
+        "gindex": 1627464,
+        "name": "【星汉灿烂】卿云见",
+        "author": "Existo",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/24b4a0bd43f1ec25529a9477016b0a34_8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-111",
+    "name": "《寒夜如春》 ",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 397268,
+    "matchedName": "【HP】寒夜如春",
+    "author": "万咒皆刀",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/69b9d2f60220163d06faff65c85e9fb8.jpg",
+    "score": 0.883,
+    "query": "寒夜如春",
+    "saved": "assets/covers/66rpg/work-111.jpg (590KB)",
+    "candidates": [
+      {
+        "gindex": 397268,
+        "name": "【HP】寒夜如春",
+        "author": "万咒皆刀",
+        "score": 0.883,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/69b9d2f60220163d06faff65c85e9fb8.jpg"
+      },
+      {
+        "gindex": 1679628,
+        "name": "寒夜探雪",
+        "author": "☆冰雪☆",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/5ed34a38ba4884a9c83593196f11a91c_12.jpg"
+      },
+      {
+        "gindex": 626763,
+        "name": "寒夜听笙",
+        "author": "君子白衣",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/48c32af9690b49871e0a82821bca4a95_32.jpg"
+      },
+      {
+        "gindex": 1491928,
+        "name": "寒夜探雪",
+        "author": "☆冰雪☆",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/da0934e6eda9b486e602b9610bd070d6.png"
+      }
+    ]
+  },
+  {
+    "id": "work-112",
+    "name": "《特拉法尔加广场》 ",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1653820,
+    "matchedName": "【HP长评】特拉法尔加广场",
+    "author": "逢秋遇雨",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/bd5e08951c2ace2b18b370d2fd748852.png",
+    "score": 0.877,
+    "query": "特拉法尔加广场",
+    "saved": "assets/covers/66rpg/work-112.png (870KB)",
+    "candidates": [
+      {
+        "gindex": 1653820,
+        "name": "【HP长评】特拉法尔加广场",
+        "author": "逢秋遇雨",
+        "score": 0.877,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/bd5e08951c2ace2b18b370d2fd748852.png"
+      },
+      {
+        "gindex": 1696079,
+        "name": "【欧美】布拉法尔斯小镇",
+        "author": "阿wings",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/cbb47e064537cc2cd025a0067ad801b4_10.jpg"
+      },
+      {
+        "gindex": 981857,
+        "name": "广场舞女王",
+        "author": "hg39042235",
+        "score": 0.2,
+        "icon": "https://pic.cgyouxi.com/orange/title/073836493f1bcd2b2fda8a041c3d87c3_10.jpg"
+      },
+      {
+        "gindex": 1688533,
+        "name": "金泰亨｜法尔尼斯·完结",
+        "author": "似水无休",
+        "score": 0.14,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/634262d321074b0b97130eed282b22aa.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-113",
+    "name": "《夜曲》 ",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1669361,
+    "matchedName": "暗恋夜曲",
+    "author": "荔柒柠",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/a2b13ecb0ac26a73043c5a1fe0458812.jpg",
+    "score": 0.85,
+    "query": "夜曲",
+    "saved": "assets/covers/66rpg/work-113.jpg (156KB)",
+    "candidates": [
+      {
+        "gindex": 1669361,
+        "name": "暗恋夜曲",
+        "author": "荔柒柠",
+        "score": 0.85,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a2b13ecb0ac26a73043c5a1fe0458812.jpg"
+      },
+      {
+        "gindex": 1628450,
+        "name": "【HP】夜曲",
+        "author": "淮昼",
+        "score": 0.85,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/564d392e899972941bb3de611d012a30.jpg"
+      },
+      {
+        "gindex": 1374984,
+        "name": "心跳小夜曲",
+        "author": "糖九九.",
+        "score": 0.83,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/027e95f2bc46d7844074c785504e1190.jpg"
+      },
+      {
+        "gindex": 1591264,
+        "name": "【校园向】恋月夜曲",
+        "author": "小鱼爱橘汁",
+        "score": 0.807,
+        "icon": "https://mxpic.cgyouxi.com/covermap/f11c678ff7d6443fa2dd62fab1e28f471627979433079.jpeg?1627979434304"
+      }
+    ]
+  },
+  {
+    "id": "work-114",
+    "name": "《黑魔王的少年时代》 ",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1517396,
+    "matchedName": "【HP】黑魔王的少年时代",
+    "author": "盛木十",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/4c981a4aa4b48dddf5956ddf3b98f499.jpg",
+    "score": 0.91,
+    "query": "黑魔王的少年时代",
+    "saved": "assets/covers/66rpg/work-114.jpg (135KB)",
+    "candidates": [
+      {
+        "gindex": 1517396,
+        "name": "【HP】黑魔王的少年时代",
+        "author": "盛木十",
+        "score": 0.91,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4c981a4aa4b48dddf5956ddf3b98f499.jpg"
+      },
+      {
+        "gindex": 1687992,
+        "name": "我们的少年时代",
+        "author": "熙楠3235107582",
+        "score": 0.438,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/5e109a604ac89fa328bc93f184ad5697_67.jpg"
+      },
+      {
+        "gindex": 1606129,
+        "name": "我们的少年时代",
+        "author": "超有乾",
+        "score": 0.438,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1dc33739a6e43ad1a81cb818103b5096.jpg"
+      },
+      {
+        "gindex": 1527789,
+        "name": "我们的少年时代",
+        "author": "夏千宸",
+        "score": 0.438,
+        "icon": "https://pic.cgyouxi.com/orange/title/f26188dae2900a923829064a65174893_27.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-115",
+    "name": "《传奇》【旧《If I Die Young》     】 ",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1359882,
+    "matchedName": "传奇",
+    "author": "灵曦丶",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/54331b9ca694852ab1a187c868e21964_4.jpg",
+    "score": 1,
+    "query": "传奇",
+    "saved": "assets/covers/66rpg/work-115.jpg (32KB)",
+    "candidates": [
+      {
+        "gindex": 1359882,
+        "name": "传奇",
+        "author": "灵曦丶",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/54331b9ca694852ab1a187c868e21964_4.jpg"
+      },
+      {
+        "gindex": 1641299,
+        "name": "大传奇",
+        "author": "hg116268366",
+        "score": 0.883,
+        "icon": "https://pic.cgyouxi.com/orange/title/2be049856b3a6b341de8ed10c33fe00c_2.jpg"
+      },
+      {
+        "gindex": 1600260,
+        "name": "未央传奇",
+        "author": "月色凉梦",
+        "score": 0.85,
+        "icon": "https://mxpic.cgyouxi.com/covermap/38a44a91bf3c45ff9c384310a339fe821636640316382.jpeg?1636640318595"
+      },
+      {
+        "gindex": 470599,
+        "name": "影后传奇",
+        "author": "hg22437333",
+        "score": 0.85,
+        "icon": "https://pic.cgyouxi.com/orange/title/7978e2372ce7b2ae15d1cb58eff20312_3.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-116",
+    "name": "《故事之外》 ",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1671925,
+    "matchedName": "【HP】故事之外·上部",
+    "author": "千嶋咕咕",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/da62016d68adfbfdad830a4abe3700aa.jpg",
+    "score": 0.85,
+    "query": "故事之外",
+    "saved": "assets/covers/66rpg/work-116.jpg (381KB)",
+    "candidates": [
+      {
+        "gindex": 1671925,
+        "name": "【HP】故事之外·上部",
+        "author": "千嶋咕咕",
+        "score": 0.85,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/da62016d68adfbfdad830a4abe3700aa.jpg"
+      },
+      {
+        "gindex": 606536,
+        "name": "光环之外",
+        "author": "伊yuyo",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/226abdb4f9c553d3e7d2d20723c2665e_7.jpg"
+      },
+      {
+        "gindex": 1682895,
+        "name": "千里之外",
+        "author": "沐青青c",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/2ba247848be82ff4f2ddfed54ba56dc2.jpg"
+      },
+      {
+        "gindex": 1621652,
+        "name": "屏幕之外",
+        "author": "无药可柾_123",
+        "score": 0.35,
+        "icon": "https://mxpic.cgyouxi.com/covermap/15a87405dc0b4e16b1d28e9db13fbda31660659275070.jpeg?1660659276703"
+      }
+    ]
+  },
+  {
+    "id": "work-117",
+    "name": "《不靠谱学长攻略指南》 ",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1542406,
+    "matchedName": "HP-不靠谱学长攻略指南",
+    "author": "川绫宁悦",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/c9101b42019b02a92c1ba0218f29a858.jpeg",
+    "score": 0.914,
+    "query": "不靠谱学长攻略指南",
+    "saved": "assets/covers/66rpg/work-117.jpg (1112KB)",
+    "candidates": [
+      {
+        "gindex": 1542406,
+        "name": "HP-不靠谱学长攻略指南",
+        "author": "川绫宁悦",
+        "score": 0.914,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c9101b42019b02a92c1ba0218f29a858.jpeg"
+      },
+      {
+        "gindex": 158698,
+        "name": "【天外校园】少女的不靠谱攻略（完结）",
+        "author": "阿疾233",
+        "score": 0.25,
+        "icon": "https://pic.cgyouxi.com/orange/title/8eabe18ee8ec3b648ae584dcb8b23e0c_5.jpg"
+      },
+      {
+        "gindex": 1659989,
+        "name": "系统不靠谱",
+        "author": "洛伊斯特尔",
+        "score": 0.233,
+        "icon": "https://mxpic.muccybook.com/covermap/24757f27b1004e63aa61bb463a14fc821702539887903.jpeg?1702539890382"
+      },
+      {
+        "gindex": 111574,
+        "name": "穿越不靠谱(修BUG)",
+        "author": "苏苏酥",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/c7aabaa40c3ff0ce89c0285a447f04cc_215.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-118",
+    "name": "《obsessed》 ",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1676006,
+    "matchedName": "【HP】obsessed",
+    "author": "Ascendere螺旋",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/25e59c70be222fe46cbe51bbd68b597e.png",
+    "score": 0.91,
+    "query": "obsessed",
+    "saved": "assets/covers/66rpg/work-118.png (1677KB)",
+    "candidates": [
+      {
+        "gindex": 1676006,
+        "name": "【HP】obsessed",
+        "author": "Ascendere螺旋",
+        "score": 0.91,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/25e59c70be222fe46cbe51bbd68b597e.png"
+      }
+    ]
+  },
+  {
+    "id": "work-119",
+    "name": "《Hogwarts Story》 ",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1641331,
+    "matchedName": "【HP】Hogwarts Story 下篇",
+    "author": "阿瓦达啃大叽",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/91a5caa3248f3333ed3790b19246971d.jpg",
+    "score": 0.903,
+    "query": "Hogwarts Story",
+    "saved": "assets/covers/66rpg/work-119.jpg (257KB)",
+    "candidates": [
+      {
+        "gindex": 1641331,
+        "name": "【HP】Hogwarts Story 下篇",
+        "author": "阿瓦达啃大叽",
+        "score": 0.903,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/91a5caa3248f3333ed3790b19246971d.jpg"
+      },
+      {
+        "gindex": 1319899,
+        "name": "【HP】Hogwarts Story 上篇",
+        "author": "阿瓦达啃大叽",
+        "score": 0.903,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/35b6c716479de514a4b0b55ff8474be8.jpg"
+      },
+      {
+        "gindex": 1614329,
+        "name": "【HP】Hogwarts Story 番外篇",
+        "author": "阿瓦达啃大叽",
+        "score": 0.894,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/35ff121ff1c550185be3f2456504b69d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-120",
+    "name": "《女巫成长录》 ",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1640443,
+    "matchedName": "女巫成长录",
+    "author": "春和江意",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/03fb6e10b941797a0b1e9010ca82fc18.png",
+    "score": 1,
+    "query": "女巫成长录",
+    "saved": "assets/covers/66rpg/work-120.png (847KB)",
+    "candidates": [
+      {
+        "gindex": 1640443,
+        "name": "女巫成长录",
+        "author": "春和江意",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/03fb6e10b941797a0b1e9010ca82fc18.png"
+      },
+      {
+        "gindex": 1695177,
+        "name": "谁是女巫",
+        "author": "FremtidensHeks",
+        "score": 0.28,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ae0a1eb54566dd26cb0fe02f1167f8f6.png"
+      },
+      {
+        "gindex": 1679629,
+        "name": "【HP】女巫成长指南 无限野花",
+        "author": "一只棉花糖吖",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/226686ad3f560a143330393bc8c9c4f7.jpg"
+      },
+      {
+        "gindex": 882376,
+        "name": "【女巫】她之皮囊",
+        "author": "菜菜真菌子",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/16b34911105cee0f52d99cc189aca825_21.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-122",
+    "name": "《【HP】坏女巫》",
+    "currentFile": null,
+    "status": "probable",
+    "gindex": 1697362,
+    "matchedName": "【HP】坏女巫·下",
+    "author": "AlittleFish",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/e60519865e63bfba0c012fc6f869e0f4.jpg",
+    "score": 0.98,
+    "query": "【HP】坏女巫",
+    "saved": "assets/covers/66rpg/work-122.jpg (239KB)",
+    "candidates": [
+      {
+        "gindex": 1697362,
+        "name": "【HP】坏女巫·下",
+        "author": "AlittleFish",
+        "score": 0.98,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/e60519865e63bfba0c012fc6f869e0f4.jpg"
+      },
+      {
+        "gindex": 1684625,
+        "name": "【HP】坏女巫·上 完结",
+        "author": "AlittleFish",
+        "score": 0.875,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c2ecee92f98aa71356b1bd4124e9b10d.jpg"
+      },
+      {
+        "gindex": 1023003,
+        "name": "【HP】约吗女巫",
+        "author": "hg47585263",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/494f111d345a0d2e850635d4f727db46_13.jpg"
+      },
+      {
+        "gindex": 1657071,
+        "name": "HP：东方女巫",
+        "author": "Butterfly45",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/a804616320efde2ae7ef896f54e55e03_8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-123",
+    "name": "《紫踯躅⋅春别空山去》",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1671112,
+    "matchedName": "踯躅",
+    "author": "伊Xun",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/66ba837aae830db0d2052ddbfe19d887_2.jpg",
+    "score": 0.794,
+    "query": "紫踯躅⋅春别空山去",
+    "saved": "assets/covers/66rpg/work-123.jpg (107KB)",
+    "candidates": [
+      {
+        "gindex": 1671112,
+        "name": "踯躅",
+        "author": "伊Xun",
+        "score": 0.794,
+        "icon": "https://pic.cgyouxi.com/orange/title/66ba837aae830db0d2052ddbfe19d887_2.jpg"
+      },
+      {
+        "gindex": 1650616,
+        "name": "紫踯躅·春别空山去",
+        "author": "彤鹤TheRedCrane",
+        "score": 0.622,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/a8596bb4d818dd7f13b71b00ebdcd5f9.png"
+      },
+      {
+        "gindex": 1692962,
+        "name": "【九重紫】逢春",
+        "author": "安于呀",
+        "score": 0.156,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/11a43d27efab8343cf8539b6bb559b07.jpg"
+      },
+      {
+        "gindex": 1680926,
+        "name": "【九重紫】雪后春来晚",
+        "author": "七七很不甘呐",
+        "score": 0.156,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/2e557aa9c7fe660c1412df4cbd51b3d4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-124",
+    "name": "《欧美校园-Spotlight》",
+    "currentFile": "work-124.webp",
+    "status": "exact",
+    "gindex": 1676599,
+    "matchedName": "欧美校园-Spotlight",
+    "author": "Ikehara",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/4c8ebc62b9302512058aa2a669b2b909.png",
+    "score": 1,
+    "query": "欧美校园-Spotlight",
+    "saved": "assets/covers/66rpg/work-124.png (1395KB)",
+    "candidates": [
+      {
+        "gindex": 1676599,
+        "name": "欧美校园-Spotlight",
+        "author": "Ikehara",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4c8ebc62b9302512058aa2a669b2b909.png"
+      },
+      {
+        "gindex": 1577507,
+        "name": "【欧美校园】Once Palpitation",
+        "author": "废墟与花",
+        "score": 0.485,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/5b361a442524846744a3c9ba62f5845d.jpg"
+      },
+      {
+        "gindex": 1687882,
+        "name": "【欧美校园】Heartbeat Signal",
+        "author": "薄荷香暖心",
+        "score": 0.467,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b55c5bd4128c357e029cf1d412aa264b.jpg"
+      },
+      {
+        "gindex": 1611327,
+        "name": "【欧美校园】Fall into",
+        "author": "自是愁人多不寐",
+        "score": 0.431,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/c6d11659141961d04f33d66bf610afcb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-125",
+    "name": "《轻歌踏血行》",
+    "currentFile": "work-125.webp",
+    "status": "probable",
+    "gindex": 1605502,
+    "matchedName": "HE☀轻歌踏血行",
+    "author": "芲芲",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/631d2a5dbbc01c10d3e8b5f63775db48.jpg",
+    "score": 0.875,
+    "query": "轻歌踏血行",
+    "saved": "assets/covers/66rpg/work-125.jpg (700KB)",
+    "candidates": [
+      {
+        "gindex": 1605502,
+        "name": "HE☀轻歌踏血行",
+        "author": "芲芲",
+        "score": 0.875,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/631d2a5dbbc01c10d3e8b5f63775db48.jpg"
+      },
+      {
+        "gindex": 1472006,
+        "name": "踏雪行歌",
+        "author": "打鸡血的猫",
+        "score": 0.42,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/35df936431d44ef7bf1bad67644e0c75.jpg"
+      },
+      {
+        "gindex": 869935,
+        "name": "踏沙行",
+        "author": "hg2571868",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/0840064b84ecc6ee5e96bf55f9cbac41_29.jpg"
+      },
+      {
+        "gindex": 1209444,
+        "name": "踏莎行",
+        "author": "带雨云埋一半山~",
+        "score": 0.28,
+        "icon": "https://pic.cgyouxi.com/orange/title/e8f0a2e6afc016c26c6297249bb92667_8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-126",
+    "name": "《洄游》",
+    "currentFile": "work-126.webp",
+    "status": "exact",
+    "gindex": 1683813,
+    "matchedName": "洄游",
+    "author": "无尽木",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/1f3a633c03a0157289749e838a151a48.jpg",
+    "score": 1,
+    "query": "洄游",
+    "saved": "assets/covers/66rpg/work-126.jpg (721KB)",
+    "candidates": [
+      {
+        "gindex": 1683813,
+        "name": "洄游",
+        "author": "无尽木",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1f3a633c03a0157289749e838a151a48.jpg"
+      },
+      {
+        "gindex": 1558840,
+        "name": "【金智秀】洄游",
+        "author": "REN莲花小米粥",
+        "score": 0.83,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/2506added455a1cdfd2a6d94ecc27aee.jpg"
+      },
+      {
+        "gindex": 1670231,
+        "name": "洄游鱼迷失之处",
+        "author": "無個性2號機",
+        "score": 0.807,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/04a838757ef463775a67cd93aa700e8c.png"
+      },
+      {
+        "gindex": 1511282,
+        "name": "游云",
+        "author": "lvy常青藤",
+        "score": 0.35,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/786b9669ed8225334f2eb3dd2c0e167b.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-129",
+    "name": "《【HP】所以只好拯救世界了hp》",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1672324,
+    "matchedName": "【HP】所以只好拯救世界了hp",
+    "author": "顧盼",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/0f659dbba2860438f11cd348293b4c45.jpg",
+    "score": 1,
+    "query": "【HP】所以只好拯救世界了hp",
+    "saved": "assets/covers/66rpg/work-129.jpg (443KB)",
+    "candidates": [
+      {
+        "gindex": 1672324,
+        "name": "【HP】所以只好拯救世界了hp",
+        "author": "顧盼",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/0f659dbba2860438f11cd348293b4c45.jpg"
+      },
+      {
+        "gindex": 792653,
+        "name": "告白失败的我只好拯救世界",
+        "author": "三条咸鱼游戏组",
+        "score": 0.323,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ed887fc4b2d47917fa6c9641a337fdd1.jpg"
+      },
+      {
+        "gindex": 1619830,
+        "name": "【HP亲】一起拯救魔法世界",
+        "author": "偷吃蛋挞被抓惹",
+        "score": 0.323,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/797a3944ad568475d4876bd25d88dc17.jpg"
+      },
+      {
+        "gindex": 1479040,
+        "name": "H5 我只是来拯救世界的",
+        "author": "hg39965671",
+        "score": 0.323,
+        "icon": "https://pic.cgyouxi.com/orange/title/9005b627e4f18a9d8296e5bd90cfbce0_41.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-130",
+    "name": "【hp·亲世代】非凡1970s",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1668911,
+    "matchedName": "【hp·亲世代】非凡1970s",
+    "author": "小叶莫莫",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/667bb54887ee37388704a6a319558fb8.jpg",
+    "score": 1,
+    "query": "【hp·亲世代】非凡1970s",
+    "saved": "assets/covers/66rpg/work-130.jpg (325KB)",
+    "candidates": [
+      {
+        "gindex": 1668911,
+        "name": "【hp·亲世代】非凡1970s",
+        "author": "小叶莫莫",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/667bb54887ee37388704a6a319558fb8.jpg"
+      },
+      {
+        "gindex": 1675591,
+        "name": "【HP·亲】Memories of 1970s",
+        "author": "cg4423rx8369",
+        "score": 0.4,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b8cc0af8b61a259f2ef2209cfb36e3b2.jpg"
+      },
+      {
+        "gindex": 1638887,
+        "name": "HP魔法万岁（亲世代 ）",
+        "author": "我搁这儿呐",
+        "score": 0.292,
+        "icon": "https://pic.cgyouxi.com/orange/title/030acfb4822a0ab774b0f54a08fa036d_42.jpg"
+      },
+      {
+        "gindex": 1676469,
+        "name": "【HP】亲世代·匆匆那年",
+        "author": "夹子马粪",
+        "score": 0.292,
+        "icon": "https://pic.cgyouxi.com/orange/upload/202407/98131714_52e9d5326f7a516a2c01fb64e7e1f48d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-131",
+    "name": "【HP】白海情诗",
+    "currentFile": null,
+    "status": "exact",
+    "gindex": 1652379,
+    "matchedName": "【HP】白海情诗",
+    "author": "阿阿阿阿按",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/feb1c81bc5a0cfac6e11d6998b91c2e8.png",
+    "score": 1,
+    "query": "【HP】白海情诗",
+    "saved": "assets/covers/66rpg/work-131.png (780KB)",
+    "candidates": [
+      {
+        "gindex": 1652379,
+        "name": "【HP】白海情诗",
+        "author": "阿阿阿阿按",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/feb1c81bc5a0cfac6e11d6998b91c2e8.png"
+      },
+      {
+        "gindex": 1671527,
+        "name": "【HP】海息诗篇",
+        "author": "kinyeon",
+        "score": 0.467,
+        "icon": "https://pic.cgyouxi.com/orange/title/3858a3cc679ad8369a895bf94d1acfbf_79.jpg"
+      },
+      {
+        "gindex": 1679310,
+        "name": "「ENHYPEN」旧港情诗",
+        "author": "明火二三",
+        "score": 0.255,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/0cbf5a0ace91bfbf19e9bb86f06ca00a.jpg"
+      },
+      {
+        "gindex": 1634312,
+        "name": "越洋情诗",
+        "author": "腿毛毛毛毛毛",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f130568fc58fa06143ca2e6b1145eda0.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-132",
+    "name": "《完结❤修仙学院有只妖》",
+    "currentFile": "work-132.webp",
+    "status": "exact",
+    "gindex": 1593722,
+    "matchedName": "完结❤修仙学院有只妖",
+    "author": "配音小夏",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg",
+    "score": 1,
+    "query": "完结❤修仙学院有只妖",
+    "saved": "assets/covers/66rpg/work-132.jpg (125KB)",
+    "candidates": [
+      {
+        "gindex": 1593722,
+        "name": "完结❤修仙学院有只妖",
+        "author": "配音小夏",
+        "score": 1,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg"
+      },
+      {
+        "gindex": 1614183,
+        "name": "昆仑有间修仙学院",
+        "author": "小圆与炸毛啊",
+        "score": 0.35,
+        "icon": "https://pic.cgyouxi.com/orange/title/1685779745_8825.gif"
+      },
+      {
+        "gindex": 1367949,
+        "name": "只修仙不吃肉",
+        "author": "阿尔(R)",
+        "score": 0.21,
+        "icon": "https://pic.cgyouxi.com/orange/title/4a7007812961f85195383ab55f48f9f3_43.jpg"
+      },
+      {
+        "gindex": 422837,
+        "name": "（小白）听说有只桃花妖",
+        "author": "hg19773040",
+        "score": 0.21,
+        "icon": "https://pic.cgyouxi.com/orange/title/f943d1a0abc192947b5036f36a74ad51_24.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-136",
+    "name": "EHP | 和谈林",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1687426,
+    "matchedName": "EHP丨和谈林",
+    "author": "一花時",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/7231001e2b73becbda88f0a0c2f8c00f.png",
+    "score": 0.6,
+    "query": "EHP | 和谈林",
+    "saved": "assets/covers/66rpg/work-136.png (1749KB)",
+    "candidates": [
+      {
+        "gindex": 1687426,
+        "name": "EHP丨和谈林",
+        "author": "一花時",
+        "score": 0.6,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/7231001e2b73becbda88f0a0c2f8c00f.png"
+      },
+      {
+        "gindex": 1694119,
+        "name": "EHPˇ无上限ˇ星星月亮与森林",
+        "author": "AileenTian",
+        "score": 0.215,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/1ae091e3b7bc8a2ab94f1b33a1cf17f5.jpg"
+      },
+      {
+        "gindex": 1695168,
+        "name": "EHP转生恶役的自我修养",
+        "author": "我没摘到月亮",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/0701725d7ae618b94a0b77e5ba60fce4.png"
+      },
+      {
+        "gindex": 1675225,
+        "name": "EHP&TBZ回到十六岁 当面",
+        "author": "融雪松月家ll",
+        "score": 0.162,
+        "icon": "https://dlcdn1.cgyouxi.com/shareres/6c/6c737e4a05c43b66f2161475fcc4a7c7"
+      }
+    ]
+  },
+  {
+    "id": "work-137",
+    "name": "NCT WISH|寂寞热带鱼",
+    "currentFile": null,
+    "status": "review",
+    "gindex": 1680771,
+    "matchedName": "NCT WISH｜寂寞热带鱼",
+    "author": "lespluies",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/1796825646_4299.gif",
+    "score": 0.646,
+    "query": "NCT WISH|寂寞热带鱼",
+    "saved": "assets/covers/66rpg/work-137.jpg (2898KB)",
+    "candidates": [
+      {
+        "gindex": 1680771,
+        "name": "NCT WISH｜寂寞热带鱼",
+        "author": "lespluies",
+        "score": 0.646,
+        "icon": "https://pic.cgyouxi.com/orange/title/1796825646_4299.gif"
+      },
+      {
+        "gindex": 1685856,
+        "name": "【重置】冰冷热带鱼·",
+        "author": "666的草莓",
+        "score": 0.175,
+        "icon": "https://pic.cgyouxi.com/orange/title/d34022ecb740a6aeb9f8991a61432a5b_171.jpg"
+      },
+      {
+        "gindex": 1687222,
+        "name": "金善旴｜冰冷热带鱼",
+        "author": "物种别离车站时",
+        "score": 0.175,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/0c8e09f8cb4ab753c2fc8fac5c0a5d73.png"
+      },
+      {
+        "gindex": 1557628,
+        "name": "她比烟花寂寞",
+        "author": "hg91865121",
+        "score": 0.117,
+        "icon": "https://pic.cgyouxi.com/orange/title/0262a1f8205f5665c20b6718026f6512_59.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-138",
+    "name": "《普绪赫之歌》",
+    "currentFile": "work-138.webp",
+    "status": "probable",
+    "gindex": 1657141,
+    "matchedName": "普绪赫之歌丨泪",
+    "author": "thov",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/f431a5b80cef40316fc96b1aeb1e12a4.png",
+    "score": 0.893,
+    "query": "普绪赫之歌",
+    "saved": "assets/covers/66rpg/work-138.png (1205KB)",
+    "candidates": [
+      {
+        "gindex": 1657141,
+        "name": "普绪赫之歌丨泪",
+        "author": "thov",
+        "score": 0.893,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/f431a5b80cef40316fc96b1aeb1e12a4.png"
+      },
+      {
+        "gindex": 1683425,
+        "name": "[易烊千玺]普赛克之歌",
+        "author": "AbstinenceLu",
+        "score": 0.233,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/4fb30ffebfe90f3ee45f383a00c511ec.png"
+      },
+      {
+        "gindex": 1629284,
+        "name": "普绪克 │语言的艺术",
+        "author": "OO企鹅",
+        "score": 0.156,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/ba84396b89ba67f3e3306b9fa594463a.jpg"
+      },
+      {
+        "gindex": 1693728,
+        "name": "普绪克の手札+全线完结",
+        "author": "桔克栗",
+        "score": 0.14,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/25948cd521987854f0d641df619f61cf.jpg"
+      }
+    ]
+  },
+  {
+    "id": "work-139",
+    "name": "《绢本设色》",
+    "currentFile": "work-139.webp",
+    "status": "probable",
+    "gindex": 1680902,
+    "matchedName": "L4｜绢本设色",
+    "author": "淡淡澹淡",
+    "coverUrl": "https://plat.cgyouxi.com/pic/thumb/94ecbc3fc9d3291b214b88da3fb824c9.png",
+    "score": 0.864,
+    "query": "绢本设色",
+    "saved": "assets/covers/66rpg/work-139.png (1734KB)",
+    "candidates": [
+      {
+        "gindex": 1680902,
+        "name": "L4｜绢本设色",
+        "author": "淡淡澹淡",
+        "score": 0.864,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/94ecbc3fc9d3291b214b88da3fb824c9.png"
+      }
+    ]
+  },
+  {
+    "id": "work-140",
+    "name": "《本宫教你玩宫斗【女王线开启】》",
+    "currentFile": "work-140.webp",
+    "status": "exact",
+    "gindex": 107254,
+    "matchedName": "本宫教你玩宫斗【女王线开启】",
+    "author": "花旧",
+    "coverUrl": "https://pic.cgyouxi.com/orange/title/57e07585f5fa852e05b5b293f001b431_186.jpg",
+    "score": 1,
+    "query": "本宫教你玩宫斗【女王线开启】",
+    "saved": "assets/covers/66rpg/work-140.jpg (149KB)",
+    "candidates": [
+      {
+        "gindex": 107254,
+        "name": "本宫教你玩宫斗【女王线开启】",
+        "author": "花旧",
+        "score": 1,
+        "icon": "https://pic.cgyouxi.com/orange/title/57e07585f5fa852e05b5b293f001b431_186.jpg"
+      },
+      {
+        "gindex": 1686156,
+        "name": "【橙光卷四】系统教你玩宫斗",
+        "author": "陌小兮颜",
+        "score": 0.292,
+        "icon": "https://plat.cgyouxi.com/pic/thumb/41a80029978d91a33f57e363bebb4e67.png"
+      },
+      {
+        "gindex": 53360,
+        "name": "皇帝【8.11出宫线-丞相线开启】",
+        "author": "1103717996",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/efd5d5ff4b16508c57d0af44609ef3ee_154.jpg"
+      },
+      {
+        "gindex": 643189,
+        "name": "【地图开启】虞家有女踏东宫",
+        "author": "hg8708215",
+        "score": 0.233,
+        "icon": "https://pic.cgyouxi.com/orange/title/474c74f8c036fa13375e2ce3bf760152_21.jpg"
+      }
+    ]
+  }
+]
