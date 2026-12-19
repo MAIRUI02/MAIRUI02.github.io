@@ -547,8 +547,8 @@ const createEngine = (root, track, config, setLayout) => {
       const x = st.pointer[0];
       const edge = Math.min(100, st.length * 0.12);
       const speed = Math.abs(cfg.speed) * 1.5;
-      if (x < edge) pausedSpeed = speed;
-      else if (x > st.length - edge) pausedSpeed = -speed;
+      if (x < edge) pausedSpeed = -speed;
+      else if (x > st.length - edge) pausedSpeed = speed;
     }
     let target = st.reduced ? 0 : paused ? pausedSpeed * travel * cfg.dirSign : cfg.speed * cfg.dirSign;
     if (cfg.scrollBoost > 0 && !st.reduced) {
