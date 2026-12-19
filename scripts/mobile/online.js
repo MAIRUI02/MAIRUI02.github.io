@@ -73,7 +73,11 @@ async function route(path,method,data) {
     await load(['profile.html'])
     return profile(method,data)
   }
-  if (path === 'works' && method === 'GET') return {works:readWorksArray(),nextId:getNextWorkId()}
+  if (path === 'works' && method === 'GET') return {
+    works:readWorksArray(), nextId:getNextWorkId(),
+    covers:JSON.parse(files.get('new-cover-mapping.json')),
+    crops:JSON.parse(files.get('cover-overrides.json'))
+  }
   if (path === 'works' && method === 'POST') {
     await load(['index.html','works.html','celebrity.html'])
     return createNewWork(data)

@@ -501,10 +501,21 @@
     .table-thumb {
       width: 54px;
       aspect-ratio: 16/9;
-      object-fit: cover;
+      display:inline-grid;
+      place-items:center;
+      overflow:hidden;
+      background:var(--studio-cream);
+      color:var(--studio-muted);
+      font-size:10px;
+      white-space:nowrap;
       border-radius: 2px;
       border: 1px solid #d9ccbe;
       vertical-align: middle;
+    }
+    .table-thumb img {display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+    .table-thumb {grid-template:100% / 100%}
+    .cover-preview-box:has(img[hidden])::before {
+      content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;color:var(--studio-muted)
     }
     [hidden] {display:none!important}
     .auth-overlay {overflow:auto}
@@ -746,8 +757,8 @@
             <p style="margin:0;font-size:12px;color:var(--studio-muted);">支持 PNG / JPG / WEBP 格式图片，自动优化存储</p>
           </div>
 
-          <div class="cover-preview-box" id="coverPreviewContainer">
-            <img id="coverPreviewImg" src="assets/covers/work-001.png" alt="封面预览">
+          <div class="cover-preview-box" id="coverPreviewContainer" data-label="选择图片后预览">
+            <img id="coverPreviewImg" hidden alt="封面预览">
           </div>
 
           <div class="cover-crop-sliders">
@@ -868,7 +879,8 @@
   <div class="studio-toast" id="studioToast"></div>
 
   <link rel="stylesheet" href="play-notes.css">
-  <script src="studio-online.js"></script>
+  <script src="garden-covers.js"></script>
+  <script src="studio-online.js?v=covers1"></script>
   <script src="play-notes.js"></script>
   <script>
     (() => {
@@ -1168,10 +1180,32 @@
         const reader = new FileReader();
         reader.onload = (e) => {
           coverBase64 = e.target.result;
-          previewImg.src = coverBase64;
+          preview(coverBase64);
           showToast('封面已选定，可使用滑杆调整焦点');
         };
         reader.readAsDataURL(file);
+      }
+
+      let covers = {}, crops = {};
+      const recentCovers = new Map();
+      function studioCover(id, detailUrl) {
+        const file = covers[id]?.file;
+        return recentCovers.get(id) || (file && 'assets/covers/' + encodeURIComponent(file)) ||
+          detailUrl || window.gardenCover?.(id) || '';
+      }
+      function preview(src, label = '待补封面') {
+        previewImg.parentElement.dataset.label = label;
+        previewImg.hidden = !src;
+        if (src) previewImg.src = src;
+        else previewImg.removeAttribute('src');
+      }
+      previewImg.onerror = () => preview('', '图片加载失败');
+      async function readMap(name) {
+        try {
+          const res = await window.fetch(name + '?v=' + Date.now(), {cache:'no-store'});
+          if (res.ok) return await res.json();
+        } catch (err) { console.warn(name, err); }
+        return {};
       }
 
       // 6. 加载初始数据
@@ -1180,6 +1214,10 @@
           const res = await fetch('/api/admin/works');
           const data = await res.json();
           if (!res.ok) throw Error(data.error);
+          [covers,crops] = await Promise.all([
+            data.covers || readMap('new-cover-mapping.json'),
+            data.crops || readMap('cover-overrides.json')
+          ]);
           allWorksData = data.works || [];
           loadWorksTable(document.getElementById('manageSearchInput').value.trim());
           await loadTagLibrary();
@@ -1194,7 +1232,11 @@
       const createForm = document.getElementById('createWorkForm');
       let editingId = null;
       const notes = mountNotes(document.getElementById('notes'));
-      document.getElementById('resetBtn').addEventListener('click', () => notes.reset());
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        notes.reset();
+        coverBase64 = null;
+        preview('', '选择图片后预览');
+      });
       function finishEditing() {
         editingId = null;
         createForm.reset();
@@ -1203,7 +1245,7 @@
         document.getElementById('cancelEditBtn').hidden = true;
         document.getElementById('resetBtn').hidden = false;
         document.getElementById('publishBtn').textContent = (online ? '发布新作品' : '保存新作品到本机');
-        previewImg.src = 'assets/covers/work-001.png'; updatePreviewTransform();
+        preview('', '选择图片后预览'); updatePreviewTransform();
         loadInitialData();
       }
       document.getElementById('cancelEditBtn').addEventListener('click', finishEditing);
@@ -1223,6 +1265,7 @@
             }
             const result = await res.json();
             if (!res.ok || !result.success) throw new Error(result.error || '删除失败');
+            recentCovers.delete(id);
             if (editingId === id) finishEditing();
             allWorksData = allWorksData.filter(w => w.id !== id);
             document.getElementById('totalWorksCount').textContent = allWorksData.length;
@@ -1253,7 +1296,7 @@
           }
           selectedTags = [...(w.tags || [])]; renderSelectedTags();
           coverBase64 = null; fileInput.value = '';
-          previewImg.src = w.coverUrl || ''; updatePreviewTransform();
+          preview(studioCover(w.id,w.coverUrl)); updatePreviewTransform();
           notes.open(w.id, w.repoHtml || '');
           document.getElementById('cancelEditBtn').hidden = false;
           document.getElementById('resetBtn').hidden = true;
@@ -1307,6 +1350,7 @@
           const result = await res.json();
 
           if (result.success) {
+            if (payload.coverImageBase64) recentCovers.set(result.work.id, payload.coverImageBase64);
             notes.saved();
             if (online) showToast('作品已提交，等待网站部署。');
             else showToast('已保存到本机，上传 GitHub 后网站才会更新。');
@@ -1340,7 +1384,7 @@
         tbody.innerHTML = list.map(w => `
           <tr>
             <td><code>${w.id}</code></td>
-            <td><img src="assets/covers/${w.id}.png" onerror="this.src='assets/covers/work-001.png'" class="table-thumb" alt=""></td>
+            <td><span class="table-thumb">待补封面</span></td>
             <td><strong>${escapeStudio(w.name)}</strong></td>
             <td>${escapeStudio(w.platform || '-')}</td>
             <td><span style="font-size:11px;background:#f2ede4;padding:2px 6px;border-radius:2px;">${escapeStudio(w.status || '-')}</span></td>
@@ -1353,6 +1397,22 @@
             </td>
           </tr>
         `).join('');
+        tbody.querySelectorAll('.table-thumb').forEach((frame,index) => {
+          const {id} = list[index];
+          const src = studioCover(id);
+          if (!src) return;
+          const img = new Image();
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          const crop = crops[id] || {};
+          const position = (Number(crop.x ?? 50)) + '% ' + Number(crop.y ?? 20) + '%';
+          img.style.objectPosition = img.style.transformOrigin = position;
+          img.style.transform = 'scale(' + Number(crop.zoom ?? 100)/100 + ')';
+          img.onerror = () => { frame.textContent = '加载失败'; };
+          frame.replaceChildren(img);
+          img.src = src;
+        });
       }
 
       document.getElementById('manageSearchInput').addEventListener('input', (e) => {
