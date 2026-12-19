@@ -1,3 +1,4 @@
+import { safeRepo } from './repo-html.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,20 +46,10 @@ export function readEditableWork(id) {
   result.zoom = crop.zoom ?? Math.round(Number(scale?.[1] ?? 1) * 100);
   result.coverUrl = mapping?.file ? 'assets/covers/' + encodeURIComponent(mapping.file) : (img.attr('src') || '').replace(/^\.\.\//, '');
   const repo = $('article.repo').first().clone();
-  repo.children('.kicker, h1').remove();
+  repo.children('.kicker').first().remove();
+  repo.children('h1').first().remove();
   result.repoHtml = repo.html() || '';
   return result;
-}
-
-function safeRepo(html) {
-  const $ = load(String(html), null, false);
-  $('script,iframe,object,embed,style,link,meta,base,form,input,button').remove();
-  $('*').each((i, el) => {
-    for (const [name, value] of Object.entries(el.attribs || {})) {
-      if (/^on/i.test(name) || name === 'srcdoc' || (['href','src','xlink:href'].includes(name) && /^\s*(javascript|vbscript|data):/i.test(value))) $(el).removeAttr(name);
-    }
-  });
-  return $.html();
 }
 
 export function editExistingWork(id, input) {
@@ -103,6 +94,7 @@ export function editExistingWork(id, input) {
   }
   // Leave the existing article untouched unless the editor changed its body.
   if (input.repoHtml !== undefined && input.repoHtml !== original.repoHtml) {
+    if (!$('link[href="../play-notes.css"]').length) $('head').append('<link rel="stylesheet" href="../play-notes.css">');
     $('article.repo').html('<p class="kicker">REPO / PLAY NOTES</p><h1>' + escape(work.name) + ' Repo</h1>' + safeRepo(input.repoHtml));
   }
   if (!$('script[src="../cover-mapping.js"]').length) $('body').append('<script src="../cover-mapping.js"></script>');
