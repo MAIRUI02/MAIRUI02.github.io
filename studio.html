@@ -556,7 +556,15 @@
     <div class="auth-modal">
       <h3>馆主通行验证</h3>
       <p>控制台仅供网站主人录入与管理作品。请输入馆主通行口令：</p>
-      <input type="password" id="passcodeInput" class="studio-input" placeholder="输入口令…" style="text-align:center;font-size:16px;letter-spacing:2px;margin-bottom:14px;" autofocus>
+      <input type="password" id="passcodeInput" class="studio-input" placeholder="输入口令…" style="text-align:center;font-size:16px;letter-spacing:2px;margin-bottom:14px;">
+      <div id="rememberPanel" hidden style="text-align:left;margin:0 0 14px">
+        <label style="display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer">
+          <input type="checkbox" id="rememberLogin" style="width:18px;height:18px;accent-color:var(--studio-wine)">
+          在此浏览器记住登录 30 天
+        </label>
+        <small style="display:block;color:var(--studio-muted);line-height:1.6">仅限私人设备。令牌会保存在本浏览器，使用此浏览器的人也能编辑。退出后清除。</small>
+      </div>
+      <div id="loginNotice" role="status" style="font-size:14px;line-height:1.6;margin-bottom:8px"></div>
       <button type="button" id="authSubmitBtn" class="studio-btn studio-btn--primary" style="width:100%;padding:10px;">验证身份并进入</button>
     </div>
   </div>
@@ -945,7 +953,7 @@
   <link rel="stylesheet" href="play-notes.css">
   <script src="garden-covers.js"></script>
   <link rel="stylesheet" href="studio-desk.css">
-  <script src="studio-online.js?v=desk1"></script>
+  <script src="studio-online.js?v=remember1"></script>
   <script src="play-notes.js?v=desk1"></script>
   <script src="studio-core.js"></script>
   <script src="studio-library.js"></script>
@@ -957,8 +965,9 @@
       const $id=desk.el;
       if (online) {
         document.querySelector('.auth-modal h3').textContent = '馆主工作台';
-        document.querySelector('.auth-modal p').innerHTML = '使用 GitHub 细粒度令牌登录，仅授权 MAIRUI02.github.io 仓库的 Contents 读写权限。令牌仅在本页使用。<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a> · <a href="profile.html">返回关于馆主</a>';
+        document.querySelector('.auth-modal p').innerHTML = '使用 GitHub 细粒度令牌登录，仅授权 MAIRUI02.github.io 仓库的 Contents 读写权限。<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a> · <a href="profile.html">返回关于馆主</a>';
         const input = document.getElementById('passcodeInput');
+        $id('rememberPanel').hidden=false;
         input.placeholder = '粘贴 GitHub 令牌';
         input.autocomplete = 'off';
         input.setAttribute('aria-label',input.placeholder);
@@ -986,7 +995,42 @@
       const passcodeInput = document.getElementById('passcodeInput');
       const authSubmitBtn = document.getElementById('authSubmitBtn');
 
+      const remember=$id('rememberLogin'), notice=$id('loginNotice');
+      const loginKey='auth:github:MAIRUI02.github.io';
+      async function rememberKey(passcode){
+        const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+        const iv=crypto.getRandomValues(new Uint8Array(12));
+        const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(passcode));
+        await desk.put(loginKey,{key,iv,bytes,until:Date.now()+30*86400000});
+      }
+      async function forget(){
+        await desk.remove(loginKey);
+        remember.checked=false;
+      }
+      async function resume(){
+        authSubmitBtn.disabled=passcodeInput.disabled=true;
+        authSubmitBtn.textContent='正在检查登录状态…';
+        let passcode;
+        try{
+          const record=await desk.read(loginKey);
+          if(!record)return;
+          if(!(record.until>Date.now())){
+            await forget();
+            notice.textContent='记住登录已到期，请重新登录。';
+            return;
+          }
+          const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},record.key,record.bytes);
+          passcode=new TextDecoder().decode(plain);
+        }catch{
+          notice.textContent='无法读取保存的登录信息，请手动登录。';
+        }finally{
+          authSubmitBtn.disabled=passcodeInput.disabled=false;
+          authSubmitBtn.textContent='验证身份并进入';
+        }
+        if(passcode)await doLogin(passcode);
+      }
       async function checkAuth() {
+        if(online)return resume();
         if (!currentToken) {
           authOverlay.style.display = 'flex';
           return;
@@ -1007,11 +1051,12 @@
         }
       }
 
-      async function doLogin() {
-        const passcode = passcodeInput.value.trim();
+      async function doLogin(saved) {
+        const passcode = saved || passcodeInput.value.trim();
         if (!passcode || authSubmitBtn.disabled) return;
-        authSubmitBtn.disabled = true;
-        authSubmitBtn.textContent = '正在验证…';
+        authSubmitBtn.disabled=passcodeInput.disabled=remember.disabled=true;
+        notice.textContent='';
+        authSubmitBtn.textContent=saved?'正在自动登录…':'正在验证…';
         passcodeInput.value = '';
         try {
           const res = await fetch('/api/admin/login', {
@@ -1023,27 +1068,46 @@
           if (data.success && data.token) {
             currentToken = data.token;
             if (!online) localStorage.setItem(STORAGE_KEY, currentToken);
+            else if(!saved){
+              try{
+                if(remember.checked)await rememberKey(passcode);
+                else await forget();
+              }catch{showToast('本次已登录，无法更新本机登录记录');}
+            }
             authOverlay.style.display = 'none';
             drafts.offer();
             loadInitialData();
           } else {
-            alert(data.error || '口令错误，请重试');
+            if(online && data.invalidCredential){
+              await forget().catch(()=>{});
+              notice.textContent='令牌无效或已过期，请重新输入有效令牌。';
+            }else notice.textContent=(data.error||'验证失败')+(saved?' 刷新可重试自动登录。':'');
           }
         } catch (err) {
-          alert('连接失败，请检查网络并刷新页面重试。');
+          notice.textContent='连接失败，请检查网络并刷新页面重试。';
         } finally {
-          authSubmitBtn.disabled = false;
+          authSubmitBtn.disabled=passcodeInput.disabled=remember.disabled=false;
           authSubmitBtn.textContent = '验证身份并进入';
         }
       }
 
-      authSubmitBtn.addEventListener('click', doLogin);
+      authSubmitBtn.addEventListener('click', ()=>doLogin());
       passcodeInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') doLogin();
       });
 
-      document.getElementById('logoutBtn').addEventListener('click', () => {
-        if (online) return location.reload();
+      const sessions=online && window.BroadcastChannel ? new BroadcastChannel('studio-logout'):null;
+      if(sessions)sessions.onmessage=async()=>{await drafts.flush();location.reload()};
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        if (online) {
+          await drafts.flush();
+          try{await forget()}catch{
+            alert('未能确认登录记录已清除，请清除本站数据后关闭此页。');
+            return;
+          }
+          sessions?.postMessage('logout');
+          return location.reload();
+        }
         localStorage.removeItem(STORAGE_KEY);
         currentToken = '';
         authOverlay.style.display = 'flex';

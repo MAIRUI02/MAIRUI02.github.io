@@ -17,6 +17,7 @@ async function api(path, method='GET', body, raw=false) {
     headers: {Authorization:'Bearer ' + token, Accept:raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'Content-Type':'application/json'},
     body:JSON.stringify(body)
   })
+  if (res.status===401) throw Object.assign(Error('令牌无效或已过期，请重新登录。'),{invalidCredential:true})
   if (!res.ok) throw Error([409,422].includes(res.status) ? conflict :
     'GitHub 请求失败（' + res.status + '），请检查令牌有效期和仓库内容读写权限。')
   return raw ? res.text() : res.json()
@@ -133,7 +134,7 @@ export async function request(url, options={}) {
     return Response.json(result,{status:result.success === false ? 400 : 200})
   } catch (err) {
     if (url.endsWith('/login')) token = ''
-    return Response.json({error:err.message},{status:400})
+    return Response.json({error:err.message,invalidCredential:err.invalidCredential},{status:400})
   } finally {
     changes.clear()
     busy = false
