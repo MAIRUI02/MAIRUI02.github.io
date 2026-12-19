@@ -93,7 +93,8 @@ export function writeWorksArray(works) {
 // 获取下一个新的 Work ID（如 work-138）
 export function getNextWorkId() {
   const works = readWorksArray();
-  let maxNum = 0;
+  const archived=readJsonSafe(path.join(__dirname,'studio-trash.json'));
+  let maxNum = Math.max(0,...Object.keys(archived).filter(k=>/^work-\d+$/.test(k)).map(k=>Number(k.slice(5))));
   works.forEach(w => {
     const match = (w.id || '').match(/work-(\d+)/i);
     if (match) {
@@ -197,7 +198,7 @@ export function generateWorkDetailHtml(work, extra = {}) {
     .map(([label,v]) => `<dt>${label}</dt><dd>${escapeHtml(String(v))}</dd>`).join('');
   const zoomScale = (zoom / 100).toFixed(2);
 
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(work.name)}｜閲読器作品記録</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="../repo-images.css"><link rel="stylesheet" href="../favorites.css"><link rel="stylesheet" href="../play-notes.css"></head><body><nav class="top"><a href="../works.html">← 返回作品记录</a><a class="logo" href="../index.html">閲読器作品記録</a></nav><main class="detail"><section class="work-head"><div class="cover verified"><img src="../assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div><div><p class="kicker">WORK RECORD</p><h1>${escapeHtml(work.name)}</h1><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></section><dl class="facts"><dt>平台</dt><dd>${escapeHtml(work.platform || '橙光')}</dd><dt>作品状态</dt><dd>${escapeHtml(work.status || '连载中')}</dd><dt>游玩状态</dt><dd>${escapeHtml(playStatus)}</dd><dt>游戏标签</dt><dd>${escapeHtml(tagsText)}</dd>${factRows}</dl><article class="repo"><p class="kicker">REPO / PLAY NOTES</p><h1>${escapeHtml(work.name)} 馆主手记</h1>${repoBodyHtml}</article></main><footer>閲読器作品記録</footer><script src="../cover-mapping.js"></script><script src="../favorites.js"></script></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(work.name)}｜閲読器作品記録</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../retro.css"><link rel="stylesheet" href="../repo-images.css"><link rel="stylesheet" href="../favorites.css"><link rel="stylesheet" href="../play-notes.css"></head><body><nav class="top"><a href="../works.html">← 返回作品记录</a><a class="logo" href="../index.html">閲読器作品記録</a></nav><main class="detail"><section class="work-head">${coverFileName ? `<div class="cover verified"><img src="../assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div>` : '<div class="cover fallback"><span>待补封面</span></div>'}<div><p class="kicker">WORK RECORD</p><h1>${escapeHtml(work.name)}</h1><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></section><dl class="facts"><dt>平台</dt><dd>${escapeHtml(work.platform || '橙光')}</dd><dt>作品状态</dt><dd>${escapeHtml(work.status || '连载中')}</dd><dt>游玩状态</dt><dd>${escapeHtml(playStatus)}</dd><dt>游戏标签</dt><dd>${escapeHtml(tagsText)}</dd>${factRows}</dl><article class="repo"><p class="kicker">REPO / PLAY NOTES</p><h1>${escapeHtml(work.name)} 馆主手记</h1>${repoBodyHtml}</article></main><footer>閲読器作品記録</footer><script src="../cover-mapping.js"></script><script src="../favorites.js"></script></body></html>`;
 }
 
 // 在 works.html / index.html 中同步插入新卡片与更新计数
@@ -210,7 +211,7 @@ export function injectWorkIntoHtml(pageFile, work, coverFileName, cropX = 50, cr
   // 构建标准卡片 HTML
   const zoomScale = (zoom / 100).toFixed(2);
   const chipsHtml = (work.tags || []).slice(0, 4).map(t => `<span>${escapeHtml(t)}</span>`).join('');
-  const cardHtml = `<article class="card"><a href="works/${work.id}.html" class="card-link"><div class="cover verified"><img src="assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div><div class="card-body"><p class="eyebrow">${escapeHtml(work.platform || '橙光')} · ${escapeHtml(work.status || '连载中')}</p><h3>${escapeHtml(work.name)}</h3><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></a></article>`;
+  const cardHtml = `<article class="card"><a href="works/${work.id}.html" class="card-link">${coverFileName ? `<div class="cover verified"><img src="assets/covers/${encodeURIComponent(coverFileName)}" alt="${escapeHtml(work.name)} 封面" style="object-position:${cropX}% ${cropY}%;transform:scale(${zoomScale});transform-origin:${cropX}% ${cropY}%;"><small>作品封面</small></div>` : '<div class="cover fallback"><span>待补封面</span></div>'}<div class="card-body"><p class="eyebrow">${escapeHtml(work.platform || '橙光')} · ${escapeHtml(work.status || '连载中')}</p><h3>${escapeHtml(work.name)}</h3><span class="stars" aria-label="推荐指数 ${escapeHtml(work.rating || '暂无评分')}">${escapeHtml(work.rating || '暂无评分')}</span><div class="chips">${chipsHtml}</div></div></a></article>`;
 
   // 插入到 #catalog 末尾
   const catalogMarker = '<div id="catalog" class="grid">';
@@ -232,7 +233,7 @@ export function injectWorkIntoHtml(pageFile, work, coverFileName, cropX = 50, cr
   fs.writeFileSync(filePath, html, 'utf8');
 }
 
-function refreshCelebrityCounts() {
+export function refreshCelebrityCounts() {
   const filePath = path.join(__dirname, 'celebrity.html');
   if (!fs.existsSync(filePath)) return;
   const $ = load(fs.readFileSync(filePath, 'utf8'));
@@ -263,7 +264,7 @@ export function syncWorkToCelebrity(work, options = {}) {
 
   if (isCelebrity) {
     const coverMap = readJsonSafe(COVER_MAPPING_FILE);
-    const coverFileName = options.coverFileName || coverMap[work.id]?.file || (work.id + '.png');
+    const coverFileName = options.coverFileName === null ? null : (options.coverFileName || coverMap[work.id]?.file || (work.id + '.png'));
     const overrides = readJsonSafe(COVER_OVERRIDES_FILE)[work.id] || {};
     const cropX = Number(options.cropX ?? overrides.x ?? 50);
     const cropY = Number(options.cropY ?? overrides.y ?? 20);
@@ -273,7 +274,7 @@ export function syncWorkToCelebrity(work, options = {}) {
     const card = '<article class="card"><a href="works/' + work.id + '.html" class="card-link"><div class="cover verified"><img src="assets/covers/' + encodeURIComponent(coverFileName) + '" alt="' + escapeHtml(work.name) + ' 封面" style="object-position:' + cropX + '% ' + cropY + '%;transform:scale(' + scale + ');transform-origin:' + cropX + '% ' + cropY + '%;"><small>作品封面</small></div><div class="card-body"><p class="eyebrow">' + escapeHtml(work.platform || '橙光') + ' · ' + escapeHtml(work.status || '连载中') + '</p><h3>' + escapeHtml(work.name) + '</h3><span class="stars" aria-label="推荐指数 ' + escapeHtml(work.rating || '暂无评分') + '">' + escapeHtml(work.rating || '暂无评分') + '</span><div class="chips">' + chips + '</div></div></a></article>';
     for (const group of targets) {
       const shelf = $('[data-celebrity-shelf]').filter((_, el) => String($(el).attr('data-celebrity-shelf') || '').trim() === group).first();
-      shelf.find('.celebrity-grid').first().prepend(card);
+      shelf.find('.celebrity-grid').first().prepend(coverFileName ? card : card.replace(/<div class="cover verified">.*?<\/div>/,'<div class="cover fallback"><span>待补封面</span></div>'));
     }
   }
 
@@ -308,7 +309,7 @@ export function createNewWork(inputData) {
   if (error) return {success:false,error};
 
   // 1. 保存封面图片
-  let coverFileName = `${newId}.png`;
+  let coverFileName = null;
   if (inputData.coverImageBase64) {
     const savedName = saveCoverImage(newId, inputData.coverImageBase64);
     if (savedName) coverFileName = savedName;
@@ -320,7 +321,7 @@ export function createNewWork(inputData) {
 
   // 2. 更新 new-cover-mapping.json
   const coverMap = readJsonSafe(COVER_MAPPING_FILE);
-  coverMap[newId] = { file: coverFileName };
+  if(coverFileName) coverMap[newId] = { file: coverFileName };
   writeJsonSafe(COVER_MAPPING_FILE, coverMap);
 
   // 3. 更新 cover-overrides.json
@@ -367,7 +368,7 @@ export function createNewWork(inputData) {
 }
 
 // 删除已有作品及其本地生成资源
-export function deleteExistingWork(workId) {
+export function deleteExistingWork(workId,keepCover=false) {
   const id = String(workId || '').trim();
   if (!/^work-\d+$/i.test(id)) return { success: false, error: '作品 ID 格式无效' };
 
@@ -392,7 +393,7 @@ export function deleteExistingWork(workId) {
   const detailPath = path.join(WORKS_DIR, id + '.html');
   if (fs.existsSync(detailPath)) fs.unlinkSync(detailPath);
 
-  if (mappedCover) {
+  if (mappedCover && !keepCover) {
     const safeCoverName = path.basename(mappedCover);
     const coverPath = path.join(COVERS_DIR, safeCoverName);
     if (fs.existsSync(coverPath)) fs.unlinkSync(coverPath);

@@ -6,3 +6,5 @@ Thumbs.db
 node_modules/
 admin-config.json
 .studio-*.log
+
+.studio-work-*.backup

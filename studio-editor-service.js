@@ -53,6 +53,8 @@ export function readEditableWork(id) {
   const repo = $('article.repo').first().clone();
   repo.children('.kicker').first().remove();
   repo.children('h1').first().remove();
+  repo.find('p.empty').filter((_,el)=>$(el).text().includes('这部作品暂未导出详细 Repo')).remove();
+  repo.find('p').filter((_,el)=>$(el).text().startsWith('馆主正在整理这部作品的深度 Repo 游玩手记与角色分线评述')).remove();
   result.repoHtml = repo.html() || '';
   return result;
 }
@@ -80,7 +82,8 @@ export function editExistingWork(id, input) {
     data.coverUrl = 'assets/covers/' + encodeURIComponent(filename);
   }
   const overrides = readMap('cover-overrides.json');
-  overrides[id] = { x:Number(data.cropX), y:Number(data.cropY), zoom:Number(data.zoom) };
+  const adjustCover = ['cropX','cropY','zoom','coverImageBase64'].some(key=>input[key]!=null);
+  if (adjustCover) overrides[id] = { ...overrides[id],x:Number(data.cropX), y:Number(data.cropY), zoom:Number(data.zoom) };
   const detailPath = path.join(root, 'works', id + '.html');
   const cropStyle = coverStyle(data);
   const detail = renderDetail(fs.readFileSync(detailPath,'utf8'),work,data,input,original);
@@ -116,7 +119,7 @@ export function editExistingWork(id, input) {
     writes.push([file, page.html()]);
   }
   writeWorksArray(works);
-  writeMap('cover-overrides.json', overrides);
+  if(adjustCover) writeMap('cover-overrides.json', overrides);
   for (const [file, html] of writes) fs.writeFileSync(file, html);
   syncWorkToCelebrity(work, { cropX: data.cropX, cropY: data.cropY, zoom: data.zoom });
   return { success:true, work, detailUrl:'works/' + id + '.html' };

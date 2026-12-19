@@ -1,9 +1,10 @@
+import {trash,recycle,recover} from '../../studio-trash.js'
 import {summarize} from '../../studio-index.js'
 import {load as parse} from 'cheerio'
 import {generateWorkDetailHtml} from '../../admin-service.js'
 import {renderDetail} from '../../studio-editor-service.js'
 import { files, changes } from './memory.js'
-import { readWorksArray, getNextWorkId, createNewWork, deleteExistingWork } from '../../admin-service.js'
+import { readWorksArray, getNextWorkId, createNewWork } from '../../admin-service.js'
 import { readEditableWork, editExistingWork, readTagLibrary, saveTag } from '../../studio-editor-service.js'
 import { safeRepo } from '../../repo-html.js'
 
@@ -35,7 +36,7 @@ async function login(key) {
   tree = commit.commit.tree.sha
   const root = await api('/git/trees/' + tree)
   pages = root.tree.map(item => item.path).filter(n => n.endsWith('.html') && n !== 'studio.html')
-  await load(['studio-index.json','works-data.js','studio-tags.json','new-cover-mapping.json','cover-overrides.json','repo-mapping.json'])
+  await load(['studio-trash.json','studio-index.json','works-data.js','studio-tags.json','new-cover-mapping.json','cover-overrides.json','repo-mapping.json'])
   if (!readWorksArray().length) throw Error('作品库读取失败，已停止编辑。')
   return {success:true, token:'online'}
 }
@@ -86,12 +87,29 @@ async function route(path,method,data) {
     await load(['index.html','works.html','celebrity.html'])
     return createNewWork(data)
   }
+  if(path==='batch'&&method==='POST'){
+    for(const {id,patch} of data.items){
+      const result=await route('works/'+id,'PUT',patch)
+      if(!result.success)throw Error(id+' '+result.error)
+    }
+    return {success:true}
+  }
+  if(path==='trash')return {items:Object.values(trash()).map(({time,work})=>({time,id:work.id,name:work.name}))}
   const id = path.split('/')[1]
+  if(path.startsWith('trash/') && /^work-\d+$/.test(id)){
+    const item=trash()[id]
+    if(!item)throw Error('记录不存在')
+    if(method==='DELETE')return recover(id,false)
+    if(method!=='POST')throw Error('操作不支持')
+    await load(pages)
+    const html=await api('/contents/works/'+id+'.html?ref='+item.revision,'GET',undefined,true)
+    return recover(id,true,html)
+  }
   if (!/^work-\d+$/.test(id) || !readWorksArray().some(w => w.id === id)) throw Error('找不到作品')
   await load(['works/'+id+'.html'])
   if (method === 'GET') return {success:true,work:readEditableWork(id)}
   await load(pages)
-  return method === 'DELETE' ? deleteExistingWork(id) : editExistingWork(id,data)
+  return method === 'DELETE' ? recycle(id,head) : editExistingWork(id,data)
 }
 export async function request(url, options={}) {
   if (busy) return Response.json({error:'正在处理上一次操作，请稍后再试。'},{status:409})

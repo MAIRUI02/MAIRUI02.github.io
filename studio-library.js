@@ -1,4 +1,4 @@
-function archiveDesk({works,cover,go,edit,redraw,escape,notes,refresh}) {
+function archiveDesk({crop,works,cover,go,edit,redraw,escape,notes,refresh}) {
   const $=desk.el, h=escape
   function stamp(w){
     if(w.edited)return w.edited
@@ -16,8 +16,10 @@ function archiveDesk({works,cover,go,edit,redraw,escape,notes,refresh}) {
     go('manage')
   }
   function tile(w){
-    const src=cover(w.id)
-    return '<button class="book-link" data-open="'+w.id+'">'+(src?'<img loading="lazy" alt="" src="'+h(src)+'">':'<small>待补封面</small>')+
+    const src=cover(w.id),c=crop(w.id)||{}
+    const pos=Number(c.x??50)+'% '+Number(c.y??20)+'%'
+    const style='object-position:'+pos+';transform-origin:'+pos+';transform:scale('+Number(c.zoom??100)/100+')'
+    return '<button class="book-link" data-open="'+w.id+'">'+(src?'<span class="book-cover"><img style="'+style+'" loading="lazy" alt="" src="'+h(src)+'"></span>':'<small>待补封面</small>')+
       '<span>'+h(w.name)+'</span><small>'+h(w.playStatus||'未记录')+'</small></button>'
   }
   function home(){
@@ -52,7 +54,7 @@ function archiveDesk({works,cover,go,edit,redraw,escape,notes,refresh}) {
       row.innerHTML='<span>'+new Date(time).toLocaleString()+' · '+h(work.name)+' '+h(work.rating||'')+'</span><button class="studio-btn">查看</button><button class="studio-btn">恢复到编辑器</button>'
       row.children[1].onclick=()=>{
         const preview=$('pagePreview')
-        preview.querySelector('iframe').srcdoc=StudioOnline.preview(work,null,coverData||new URL(work.coverUrl||cover(id),location.href).href)
+        preview.querySelector('iframe').srcdoc=StudioOnline.preview(work,null,coverData||(work.coverUrl?new URL(work.coverUrl,location.href).href:''))
         preview.showModal()
       }
       row.lastChild.onclick=()=>{if(confirm('载入此版本？检查内容并保存后才会生效。')){dialog.close();edit(id,null,{...work,coverData})}}

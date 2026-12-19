@@ -1,3 +1,4 @@
+import {trash,recycle,recover} from './studio-trash.js';
 import {localIndex} from './studio-index.js';
 import express from 'express';
 import { createHash } from 'node:crypto';
@@ -14,8 +15,7 @@ import {
   readWorksArray,
   getNextWorkId,
   createNewWork,
-  updateExistingWork,
-  deleteExistingWork
+  updateExistingWork
 } from './admin-service.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -184,16 +184,26 @@ app.put('/api/admin/works/:id', requireAdminAuth, (req, res) => {
   }
 });
 
-app.delete('/api/admin/works/:id', requireAdminAuth, (req, res) => {
+app.get('/api/admin/trash',requireAdminAuth,(req,res)=>{
+  res.json({items:Object.values(trash()).map(({time,work})=>({time,id:work.id,name:work.name}))})
+})
+app.all('/api/admin/trash/:id',requireAdminAuth,(req,res)=>{
+  if(!['POST','DELETE'].includes(req.method))return res.sendStatus(405)
+  try{res.json(recover(req.params.id,req.method==='POST'))}
+  catch(e){res.status(400).json({error:e.message})}
+})
+app.post('/api/admin/trash/:id/recycle',requireAdminAuth,moveToTrash);
+app.delete('/api/admin/works/:id', requireAdminAuth,moveToTrash);
+function moveToTrash(req,res){
   try {
-    const result = deleteExistingWork(req.params.id);
+    const result = recycle(req.params.id);
     if (!result.success) return res.status(404).json(result);
     return res.json(result);
   } catch (err) {
     console.error('Error deleting work:', err);
     return res.status(500).json({ error: err.message || '删除失败' });
   }
-});
+}
 
 // 馆主专属工作台直达路由
 app.get(['/studio', '/admin'], (req, res) => {

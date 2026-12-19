@@ -96,6 +96,7 @@ function mountNotes(host, profile=false) {
         delete el.dataset.pnOriginal;
       }
     });
+    clone.querySelectorAll('details.pn-toggle').forEach(n=>n.removeAttribute('open'));
     return clone.innerHTML;
   }
   function count(){
@@ -511,7 +512,12 @@ function mountNotes(host, profile=false) {
     }
   }
   if(!profile) open('new');
-  return {restoreVersion(html){
+  function template(title){
+    const head=make('<h2></h2>');head.textContent=title
+    const para=make(blank)
+    body.append(head,para);hydrate(head);hydrate(para);focus(para);change()
+  }
+  return {template,fold,restoreVersion(html){
     const t=document.createElement('template');t.innerHTML=html.trim();
     render(t.content.firstElementChild?.matches('.pn')?t.content.firstElementChild.innerHTML:html);change();
   },photos,movePhoto,deletePhoto,replacePhoto,addPhotos,open,value,saved,restore(html){render(html);change();},snapshot:serialize,reset(){saved();open('new');}};

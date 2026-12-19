@@ -571,19 +571,25 @@
     <div class="studio-nav__right">
       <span style="font-size:12px;color:var(--studio-muted);" id="authStatusText">已登录</span>
       <button type="button" class="studio-btn" id="changePasscodeBtn">修改口令</button>
-      <button type="button" class="studio-btn" id="logoutBtn">退出</button>
+      <button type="button" class="studio-btn" id="theme">夜间</button><button type="button" class="studio-btn" id="logoutBtn">退出</button>
     </div>
   </header>
 
   <div id="progress" role="status" hidden><span></span><button aria-label="关闭提示" onclick="this.parentElement.hidden=true">✕</button></div>
   <dialog id="pagePreview"><header>详情页预览<button class="studio-btn" onclick="this.closest('dialog').close()">返回编辑</button></header><iframe title="详情页预览" sandbox="allow-same-origin"></iframe></dialog>
   <main class="studio-container">
-    <nav class="studio-tabs" aria-label="工作台导航"><button class="studio-tab-btn" data-tab="home">工作台首页</button><strong>作品管理</strong><button class="studio-tab-btn" data-tab="manage">全部作品 (<span id="totalWorksCount">…</span>)</button><button class="studio-tab-btn" data-tab="create">新增作品</button><button class="studio-tab-btn" data-tab="drafts">草稿箱</button><button class="studio-tab-btn" data-tab="gallery">封面与图库</button><button class="studio-tab-btn" data-tab="profile">馆主介绍</button><button class="studio-tab-btn" data-tab="settings">网站设置与备份</button></nav>
-    <select id="navPicker" aria-label="切换栏目"><option value="home">工作台首页</option><option value="manage">全部作品</option><option value="create">新增作品</option><option value="drafts">草稿箱</option><option value="gallery">封面与图库</option><option value="profile">馆主介绍</option><option value="settings">网站设置与备份</option></select>
+    <nav class="studio-tabs" aria-label="工作台导航"><button class="studio-tab-btn" data-tab="home">工作台首页</button><strong>作品管理</strong><button class="studio-tab-btn" data-tab="manage">全部作品 (<span id="totalWorksCount">…</span>)</button><button class="studio-tab-btn" data-tab="create">新增作品</button><button class="studio-tab-btn" data-tab="drafts">草稿箱</button><button class="studio-tab-btn" data-tab="trash">回收站</button><strong>手记管理</strong><button class="studio-tab-btn" data-tab="published">已发布手记</button><button class="studio-tab-btn" data-tab="unwritten">未填写手记</button><button class="studio-tab-btn" data-tab="templates">手记模板</button><button class="studio-tab-btn" data-tab="gallery">封面与图库</button><button class="studio-tab-btn" data-tab="tags">标签管理</button><button class="studio-tab-btn" data-tab="profile">馆主介绍</button><button class="studio-tab-btn" data-tab="settings">网站设置与备份</button></nav>
+    <select id="navPicker" aria-label="切换栏目"><option value="home">工作台首页</option><option value="manage">全部作品</option><option value="create">新增作品</option><option value="fresh" hidden>另建新作品</option><option value="drafts">草稿箱</option><option value="trash">回收站</option><option value="published">已发布手记</option><option value="unwritten">未填写手记</option><option value="templates">手记模板</option><option value="gallery">封面与图库</option><option value="tags">标签管理</option><option value="profile">馆主介绍</option><option value="settings">网站设置与备份</option></select>
     <div class="studio-header">
       <h1 class="studio-title" id="deskTitle">工作台首页</h1>
       <p class="studio-subtitle">保存至本机，上传后公开显示。</p>
     </div>
+    <section class="studio-tab-pane studio-card" id="tab-trash" hidden><h2>已移出的作品</h2><div id="trashList"></div></section>
+    <section class="studio-tab-pane studio-card" id="tab-templates" hidden><p>选取小标题，追加到当前编辑的手记末尾。未打开作品时会加入新作品草稿。</p><div class="desk-line" id="templates"></div></section>
+    <section class="studio-tab-pane studio-card" id="tab-tags" hidden>
+      <div class="desk-line"><input id="newTag" placeholder="输入新标签"><button class="studio-btn" id="newTagBtn">添加标签</button></div>
+      <p>点击标签查看关联作品，可在作品库中批量调整。</p><div id="tagList" class="desk-line"></div>
+    </section>
     <section id="tab-home" class="studio-tab-pane">
       <div id="stats"></div>
       <div class="home-columns"><div class="studio-card"><h2>最近编辑</h2><div id="recent"></div></div>
@@ -604,7 +610,7 @@
           <div class="studio-grid-2">
             <div class="studio-field">
               <label for="workName">作品全名 * <small>(自动添加《》书名号)</small></label>
-              <input type="text" id="workName" class="studio-input" placeholder="例如：【HP】夏花安魂曲" required>
+              <input type="text" id="workName" class="studio-input" placeholder="例如：【HP】夏花安魂曲" required><small id="duplicate" role="status"></small>
             </div>
             <div class="studio-field">
               <label for="workPlatform">游戏/发布平台</label>
@@ -821,6 +827,9 @@
 
           <div class="studio-field">
             <label id="notesLabel">安利寄语与评述正文 <small>空行键入 / 插入内容块 · Ctrl + Enter 退出当前块</small></label>
+            <div class="desk-line"><select aria-label="手记模板" id="templatePick"></select>
+              <button class="studio-btn" type="button" id="insertTemplate">插入模板</button>
+              <button class="studio-btn" type="button" id="spoiler">插入剧透</button></div>
             <details id="photoPanel"><summary>手记图库 · 多图上传与排序</summary>
             <p>自动压缩至最长边 1920 像素，GIF 保留原图。可拖动排序或点前移、后移。</p>
             <input id="multiPhotos" type="file" multiple accept="image/*"><div id="imageList"></div></details>
@@ -832,8 +841,9 @@
         <div class="submit-bar">
           <span id="draftState"></span>
           <button type="button" class="studio-btn" id="previewPage">预览详情</button>
-          <button type="button" class="studio-btn" id="cancelEditBtn" hidden>取消编辑</button>
-          <button type="reset" class="studio-btn" id="resetBtn">重置表单</button>
+          <button type="button" class="studio-btn" id="cancelEditBtn" hidden>取消</button>
+          <button type="reset" class="studio-btn" id="resetBtn">重置</button>
+          <button type="button" id="cancelNew" class="studio-btn">取消</button>
           <button type="submit" class="studio-btn studio-btn--primary" id="publishBtn" style="padding:10px 24px;font-size:15px;">
             保存新作品到本机
           </button>
@@ -849,7 +859,7 @@
           <input type="search" id="manageSearchInput" class="studio-input" placeholder="搜索书名、标签、角色…" style="max-width:280px;font-size:12.5px;padding:5px 10px;">
         </div>
 
-        <div class="desk-line"><label for="order">排列方式</label><select id="order"><option value="">档案编号</option><option value="recent">最近编辑</option><option value="added">最近录入</option><option value="high">评分从高到低</option><option value="low">评分从低到高</option><option value="title">作品名称</option></select></div>
+        <div class="desk-line"><select aria-label="收藏与置顶" id="flagFilter"><option value="">全部标记</option><option value="star">我的收藏</option><option value="pin">已置顶</option></select><select id="order" aria-label="排列方式"><option value="">档案编号</option><option value="recent">最近编辑</option><option value="added">最近录入</option><option value="high">评分从高到低</option><option value="low">评分从低到高</option><option value="title">作品名称</option></select></div>
         <div id="filters">
           <select id="filter-platform" aria-label="平台"></select><select id="filter-status" aria-label="作品状态"></select>
           <select id="filter-playStatus" aria-label="游玩状态"></select><select id="filter-rating" aria-label="评分"></select>
@@ -857,6 +867,14 @@
           <select id="missing" aria-label="资料检查"><option value="">资料检查</option><option value="全部">全部待补</option><option value="封面">缺封面</option><option value="手记">缺手记</option><option value="评分">缺评分</option><option value="标签">缺标签</option><option value="已写">已写手记</option></select>
           <button id="clearFilters" class="studio-btn">清空筛选</button><output id="matched"></output>
         </div>
+        <details id="batch"><summary>批量管理 · <span id="selection">已选 0 部</span></summary>
+          <div class="desk-line"><button class="studio-btn" id="selectPage">全选筛选结果</button><button class="studio-btn" id="unselect">取消全选</button>
+            <select id="batchMode" aria-label="标签操作"><option value="add">追加标签</option><option value="replace">替换标签</option></select>
+            <input id="batchTags" placeholder="多个标签用逗号隔开">
+            <select id="batchPlatform" aria-label="批量平台"><option value="">保持平台</option></select>
+            <select id="batchStatus" aria-label="批量状态"><option value="">保持作品状态</option></select>
+            <button class="studio-btn studio-btn--primary" id="doBatch">应用修改</button>
+          </div></details>
         <div style="overflow-x:auto;">
           <table class="works-table">
             <thead>
@@ -931,6 +949,7 @@
   <script src="play-notes.js?v=desk1"></script>
   <script src="studio-core.js"></script>
   <script src="studio-library.js"></script>
+  <script src="studio-tools.js"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -979,7 +998,7 @@
           const data = await res.json();
           if (data.authenticated) {
             authOverlay.style.display = 'none';
-            loadInitialData();
+            drafts.offer(); loadInitialData();
           } else {
             authOverlay.style.display = 'flex';
           }
@@ -1005,7 +1024,7 @@
             currentToken = data.token;
             if (!online) localStorage.setItem(STORAGE_KEY, currentToken);
             authOverlay.style.display = 'none';
-            showToast('馆主验证成功，欢迎回来！');
+            drafts.offer();
             loadInitialData();
           } else {
             alert(data.error || '口令错误，请重试');
@@ -1077,6 +1096,9 @@
       // 2. 选项卡切换
       document.querySelectorAll('.studio-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if(['published','unwritten'].includes(btn.dataset.tab)){
+            library.showFilter(btn.dataset.tab==='published'?'已写':'手记');return;
+          }
           document.querySelectorAll('.studio-tab-btn').forEach(b => b.classList.remove('is-active'));
           document.querySelectorAll('.studio-tab-pane').forEach(p => p.hidden = true);
 
@@ -1085,7 +1107,9 @@
           document.getElementById('tab-' + tabId).hidden = false;
 
           if(tabId!=='create') drafts.flush();
-          library.enter(tabId);
+          if(tabId==='create'&&editingId&&!opening)finishEditing(false);
+          library.enter(tabId); tools.enter(tabId);
+          if(tabId==='create'&&editingId)$id('deskTitle').textContent='编辑作品';
           if (tabId === 'profile') loadProfile();
           if (tabId === 'manage') {
             redraw();
@@ -1131,7 +1155,9 @@
 
       const tagCloud = document.getElementById('quickTagsCloud');
       const builtinTags = [...tagCloud.querySelectorAll('[data-tag]')].map(el => el.dataset.tag);
+      let tagOptions=[];
       function renderTagLibrary(tags) {
+        tagOptions=tags;
         tagCloud.replaceChildren();
         [...new Set([...builtinTags,...tags])].forEach(tag => {
           const chip = document.createElement('button');
@@ -1277,55 +1303,62 @@
           document.getElementById('totalWorksCount').textContent = allWorksData.length;
           if (!editingId) document.getElementById('nextIdBadge').textContent = `分配档案号：${data.nextId}`;
         } catch (e) {
-          console.error(e);
+          desk.report('加载失败 · '+e.message,true);
         }
       }
 
       // 7. 表单提交发布
       const createForm = document.getElementById('createWorkForm');
       const detailInputs = ['wordCount','currentChapter','totalChapters','era','originalRoles','playablePeople'];
-      let editingId = null;
+      let editingId = null,opening=false;
       const notes = mountNotes(document.getElementById('notes'));
       document.getElementById('resetBtn').addEventListener('click', () => {
         drafts.discard(); selectedTags=[]; renderSelectedTags(); notes.reset();
+        library.images(); $id('duplicate').textContent='';setTimeout(updatePreviewTransform,0);
         coverBase64 = null;
         preview('', '选择图片后预览');
       });
-      function finishEditing() {
+      function finishEditing(reload=true) {
         drafts.flush();
         editingId = null;
+        $id('navPicker').querySelector('[value=create]').textContent='新增作品';
+        $id('navPicker').querySelector('[value=fresh]').hidden=true;
         createForm.reset();
         selectedTags = []; renderSelectedTags(); coverBase64 = null;
         notes.open('new'); drafts.offer();
         document.getElementById('cancelEditBtn').hidden = true;
-        document.getElementById('resetBtn').hidden = false;
+        $id('duplicate').textContent='';
+        $id('deskTitle').textContent='新增作品';
+        library.images();
+        $id('cancelNew').hidden=document.getElementById('resetBtn').hidden = false;
         document.getElementById('publishBtn').textContent = (online ? '发布新作品' : '保存新作品到本机');
         preview('', '选择图片后预览'); updatePreviewTransform();
-        loadInitialData();
+        if(reload)loadInitialData();
       }
-      document.getElementById('cancelEditBtn').addEventListener('click', finishEditing);
+      $id('cancelNew').onclick=()=>{finishEditing(false);go('manage')};
+      document.getElementById('cancelEditBtn').addEventListener('click', ()=>{finishEditing();go('manage')});
       document.getElementById('manageTableBody').addEventListener('click', async e => {
         const deleteButton = e.target.closest('[data-delete-work]');
         if (deleteButton) {
           const id = deleteButton.dataset.deleteWork;
           const workName = deleteButton.dataset.workName || id;
-          if (!confirm(`确定要删除「${workName}」吗？\n\n这会从作品库、作品详情页及封面映射中移除该作品。此操作无法在 Studio 内撤销。`)) return;
+          if (!confirm(`将「${workName}」移入回收站？作品会从前台移除，可在回收站恢复。`)) return;
           deleteButton.disabled = true;
           deleteButton.textContent = '删除中…';
           try {
-            const res = await fetch('/api/admin/works/' + encodeURIComponent(id), { method: 'DELETE', headers: { Authorization: `Bearer ${currentToken}` } });
+            const res = await fetch(online?'/api/admin/works/' + encodeURIComponent(id):'/api/admin/trash/'+encodeURIComponent(id)+'/recycle', { method: online?'DELETE':'POST', headers: { Authorization: `Bearer ${currentToken}` } });
             const contentType = res.headers.get('content-type') || '';
             if (!contentType.includes('application/json')) {
               throw new Error('本地后台仍是旧版本。请关闭 Studio 窗口后重新运行 start-studio.bat，再刷新页面重试。');
             }
             const result = await res.json();
             if (!res.ok || !result.success) throw new Error(result.error || '删除失败');
-            recentCovers.delete(id);
-            if (editingId === id) finishEditing();
+            tools.deselect(id);
+            if (editingId === id) finishEditing(false);
             allWorksData = allWorksData.filter(w => w.id !== id);
             document.getElementById('totalWorksCount').textContent = allWorksData.length;
             loadWorksTable(document.getElementById('manageSearchInput').value.trim());
-            showToast(`已删除：${result.deletedName || workName}`);
+            showToast(`已移至回收站：${result.deletedName || workName}`);
             loadInitialData();
           } catch (err) {
             alert('删除失败：' + err.message);
@@ -1349,8 +1382,11 @@
           const result = await res.json();
           if (!res.ok) throw new Error(result.error || '读取作品失败');
           const w = version || result.work;
+          $id('photoPanel').open=false;
           await drafts.flush();
           editingId = w.id;
+          $id('navPicker').querySelector('[value=create]').textContent='编辑中 · '+w.name;
+          $id('navPicker').querySelector('[value=fresh]').hidden=false;
           const ids = {name:'workName',platform:'workPlatform',status:'workStatus',rating:'workRating',playStatus:'workPlayStatus',house:'workHouse',sexuality:'workSexuality',playTime:'workPlayTime',characters:'workCharacters',cropX:'cropX',cropY:'cropY',zoom:'cropZoom'};
           for (const key of detailInputs) document.getElementById(key).value = w[key] ?? '';
           for (const [key,id] of Object.entries(ids)) {
@@ -1370,10 +1406,10 @@
           else drafts.offer();
           library.images();
           document.getElementById('cancelEditBtn').hidden = false;
-          document.getElementById('resetBtn').hidden = true;
+          $id('cancelNew').hidden=document.getElementById('resetBtn').hidden = true;
           document.getElementById('publishBtn').textContent = (online ? '保存并发布修改' : '保存修改到本机');
           document.getElementById('nextIdBadge').textContent = '正在编辑：' + w.id;
-          document.querySelector('[data-tab="create"]').click();
+          go('create');
           $id('deskTitle').textContent='编辑作品';
         } catch(err) { alert(err.message); }
       }
@@ -1392,7 +1428,9 @@
 
         const payload = collect();
         createForm.inert=true;
+        document.querySelector('.studio-tabs').inert=$id('navPicker').disabled=true;
         try {
+          await drafts.flush();
           if (new Blob([JSON.stringify(payload)]).size > 25 * 1024 * 1024) throw new Error('内容超过 25 MB，请缩小图片或使用网址。');
           const res = await fetch('/api/admin/works' + (editingId ? '/' + encodeURIComponent(editingId) : ''), {
             method: editingId ? 'PUT' : 'POST',
@@ -1406,19 +1444,21 @@
 
           if (result.success) {
             if (payload.coverImageBase64) recentCovers.set(result.work.id, payload.coverImageBase64);
-            await drafts.discard(); notes.saved();
+            await drafts.discard().catch(()=>showToast('已保存，未能清理本机草稿')); notes.saved();
             if (online) showToast('作品已提交，等待网站部署。');
             else showToast('已保存到本机，上传 GitHub 后网站才会更新。');
             if (!online && confirm(`作品已保存到本机（${result.work.id}）。上传 GitHub 后网站才会更新。\n\n是否立即打开该作品详情页进行查阅？`)) {
               window.open(result.detailUrl, '_blank');
             }
-            finishEditing();
+            const existing=!!editingId; finishEditing();if(existing)go('manage');
           } else {
             alert('发布失败：' + (result.error || '未知错误'));
           }
         } catch (err) {
+          desk.report('保存失败 · '+err.message,true);
           alert(err.message || '请求出错，请重试');
         } finally {
+          document.querySelector('.studio-tabs').inert=$id('navPicker').disabled=false;
           createForm.inert=false; publishBtn.disabled = false;
           publishBtn.textContent = editingId ? (online ? '保存并发布修改' : '保存修改到本机') : (online ? '发布新作品' : '保存新作品到本机');
         }
@@ -1431,7 +1471,7 @@
           ? allWorksData.filter(w => [w.name, w.platform, w.status, w.rating, ...(w.tags||[]), w.characters].join(' ').toLowerCase().includes(filter.toLowerCase()))
           : allWorksData;
 
-        const list=library.sort(desk.filter(matches,studioCover));
+        const list=tools.filter(library.sort(desk.filter(matches,studioCover)));
         $id('matched').textContent=list.length+' 部';
         if (list.length === 0) {
           tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--studio-muted);">未找到符合条件的作品记录</td></tr>`;
@@ -1442,14 +1482,14 @@
           <tr>
             <td><code>${w.id}</code></td>
             <td><span class="table-thumb">待补封面</span></td>
-            <td><strong>${escapeStudio(w.name)}</strong><br><button class="text-btn" data-history="${w.id}">历史版本</button></td>
+            <td><strong>${escapeStudio(w.name)}</strong><div class="row-tools">${tools.row(w)}<button class="text-btn" data-history="${w.id}">历史版本</button></div></td>
             <td>${escapeStudio(w.platform || '-')}</td>
             <td><span style="font-size:11px;background:#f2ede4;padding:2px 6px;border-radius:2px;">${escapeStudio(w.status || '-')}</span></td>
             <td class="quick-fields"></td>
             <td style="max-width:200px;font-size:11px;color:#705e52;">${escapeStudio((w.tags||[]).slice(0,3).join(', '))}</td>
             <td style="text-align:center;">
               <button type="button" class="studio-btn" data-edit-work="${w.id}" style="padding:3px 8px;font-size:11.5px">编辑</button>
-              <a href="works/${w.id}.html" target="_blank" class="studio-btn" style="padding:3px 8px;font-size:11.5px;text-decoration:none;">详情 ↗</a>
+              <a href="works/${w.id}.html" target="_blank" rel="noopener" class="studio-btn" style="padding:3px 8px;font-size:11.5px;text-decoration:none;">详情 ↗</a>
               <button type="button" class="studio-btn studio-btn--danger" data-delete-work="${w.id}" data-work-name="${escapeStudio(w.name)}" style="padding:3px 8px;font-size:11.5px">删除</button>
             </td>
           </tr>
@@ -1528,7 +1568,7 @@
             });
             const result = await response.json();
             if (!result.success) throw new Error(work.id + ' 读取失败，未导出不完整备份');
-            records.push({ ...work, repoHtml: result.work.repoHtml });
+            records.push({ ...work,...result.work });
           }
           const url = URL.createObjectURL(new Blob([JSON.stringify(records, null, 2)], {type:'application/json'}));
           const a = document.createElement('a');
@@ -1574,12 +1614,12 @@
       function restoreDraft(d){
         for(const id of fieldIds) $id(id).value=d.fields[id]??'';
         selectedTags=d.tags; renderSelectedTags();coverBase64=d.cover;
-        preview(d.cover||studioCover(editingId));updatePreviewTransform();notes.restore(d.html);
+        preview(d.cover||studioCover(editingId));updatePreviewTransform();notes.restore(d.html);library.images();
       }
       function redraw(){loadWorksTable($id('manageSearchInput').value.trim())}
       $id('filters').onchange=redraw;
       $id('clearFilters').onclick=()=>{
-        $id('manageSearchInput').value='';
+        $id('flagFilter').value=''; $id('manageSearchInput').value='';
         $id('filters').querySelectorAll('select').forEach(n=>n.selectedIndex=0);redraw();
       };
       async function admin(path,method='GET',body){
@@ -1600,16 +1640,23 @@
       $id('previewPage').onclick=async()=>{
         try{
           const data=collect();
+          if(!editingId&&data.name&&!/^《.*》$/.test(data.name))data.name='《'+data.name+'》';
           const html=editingId?(online?StudioOnline.source(editingId):await window.fetch('works/'+editingId+'.html',{cache:'no-store'}).then(r=>r.text())):null;
           const dialog=$id('pagePreview');
           dialog.querySelector('iframe').srcdoc=StudioOnline.preview(data,html,previewImg.hidden?'':previewImg.src);
           dialog.showModal();
         }catch(e){alert(e.message)}
       };
-      const go=tab=>document.querySelector('[data-tab="'+tab+'"]').click();
-      const library=archiveDesk({works:()=>allWorksData,cover:studioCover,go,edit:openWork,redraw,escape:escapeStudio,notes,refresh:loadInitialData});
+      function go(tab){
+        const prior=opening;
+        if(tab==='fresh')tab='create';
+        else if(tab==='create')opening=true;
+        document.querySelector('[data-tab="'+tab+'"]').click();
+        opening=prior;
+      }
+      const library=archiveDesk({crop:id=>crops[id],works:()=>allWorksData,cover:studioCover,go,edit:openWork,redraw,escape:escapeStudio,notes,refresh:loadInitialData});
+      const tools=deskTools({go,works:()=>allWorksData,admin,refresh:loadInitialData,notes,redraw,edit:openWork,editing:()=>editingId,library,tags:()=>tagOptions,escape:escapeStudio,online});
       go('home');
-      drafts.offer();
       // 初始化检查认证
       checkAuth();
     })();
