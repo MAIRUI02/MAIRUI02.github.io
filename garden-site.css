@@ -16,13 +16,8 @@ body[data-garden] :is(h1,h2,h3){font-family:var(--g-type);letter-spacing:.045em}
 .gn-menu{display:none;border:none;font:23px sans-serif;background:transparent;padding:6px}
 .gn-sections{position:relative;--glide-ease:cubic-bezier(.22,1,.36,1)}
 .gn-sections .gn-trigger{
-  display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;
+  display:block;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;
 }
-.gn-trigger::after{
-  content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
-  transform:translateY(-2px) rotate(45deg);transition:transform .34s var(--glide-ease);
-}
-.gn-trigger[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 .garden-nav .gn-trigger[aria-expanded=true]{color:#804052}
 /* 透明上内边距连接触发按钮与面板。 */
 #gn-panel{
@@ -138,7 +133,8 @@ body[data-garden=celebrity] .garden-nav{border-color:#e6d5d6}
 body[data-garden]::before,.profile-meter,.profile-role,.search-console::before,.favorites-page-header::before {display:none!important}
  .search-console__bar,.archive-page--masterworks #masterworks {border:none;box-shadow:none;background:none}
 body[data-garden] .search-console__bar{padding:0;gap:8px;border:none;box-shadow:none;background:transparent}
-body[data-garden] .garden-nav :is(a,summary){font-family:var(--g-type);font-size:16px}
+body[data-garden] .garden-nav :is(a,summary,.gn-trigger){font-family:var(--g-type);font-size:16px}
+body[data-garden] .garden-nav .gn-trigger{line-height:1.5;font-weight:400}
 body[data-garden] .garden-nav .gn-brand{font-size:clamp(20px,2vw,30px)}
 body[data-garden] .garden-nav .gn-saved {font-size:15px}
 body[data-garden] .profile-avatar {border:0;border-radius:55% 55% 10px 10px;overflow:hidden}
@@ -205,7 +201,7 @@ body[data-garden] :is(.card,.work-head) .cover:not(:has(img))::after {content:'�
  @keyframes gn-open{from{opacity:0;transform:translateY(-5px)}}
 }
 @media(prefers-reduced-motion:reduce){
- .gn-trigger::after,#gn-panel,.gn-options,.gn-glide,.garden-nav .gn-options a{transition:none!important}
+ #gn-panel,.gn-options,.gn-glide,.garden-nav .gn-options a{transition:none!important}
 }
 
 body[data-garden=masterworks] #masterworks {margin:0 auto}
