@@ -971,9 +971,6 @@ body[data-archive-view="favorites"] .fav-journal-flower{position:absolute;right:
 body[data-archive-view="favorites"] #fav-poster-btn{color:#fff9ee;background:#763e3a;border-color:#763e3a;font-weight:600}
 body[data-archive-view="favorites"] #fav-catalog .fav-journal-card{position:relative;isolation:isolate;min-width:0;overflow:hidden}
 body[data-archive-view="favorites"] .fav-journal-fastener{position:absolute;z-index:4;display:block}
-.fav-journal-fastener--tape{top:5px;left:8px;width:58px;height:18px;background:repeating-linear-gradient(45deg,#cbb58e88 0 3px,#e6d0a866 3px 7px);transform:rotate(-7deg);clip-path:polygon(0 9%,96% 0,100% 20%,96% 40%,100% 80%,96% 99%,0 92%,4% 60%,0 40%);border-block:1px solid #a48b6450}
-.fav-journal-fastener--clip{left:13px;top:3px;width:13px;height:34px;border:2px solid #9b7a45;box-shadow:1px 1px 0 #e2ca8f inset;border-radius:10px;transform:rotate(-12deg);background:transparent}
-.fav-journal-fastener--clip::after{content:"";position:absolute;inset:3px 3px -1px;border:1px solid #b18b4a;border-top:0;border-radius:0 0 7px 7px}
 body[data-archive-view="favorites"] .favorites-empty-view{background:repeating-linear-gradient(0deg,#fbf7ef 0,#fbf7ef 27px,#e5d9c9 28px,#fbf7ef 29px);border:1px solid #cdbda5;overflow:hidden}
 body[data-archive-view="favorites"] .favorites-empty-view[hidden]{display:none}
 body[data-archive-view="favorites"] .fav-empty-collage{position:relative;width:120px;height:120px;display:block;margin:0 auto 14px;animation:none;padding:0}
@@ -983,11 +980,21 @@ body[data-archive-view="favorites"] .fav-empty-collage{position:relative;width:1
  body[data-archive-view="favorites"]:is([data-garden],body) .favorites-page-header{padding:22px 82px 22px 18px}
  body[data-archive-view="favorites"] .fav-journal-flower{right:5px;width:66px;height:85%;opacity:.85}
  body[data-archive-view="favorites"] .favorites-controls__left{min-width:0}
- body[data-archive-view="favorites"] .fav-journal-fastener--tape{width:42px;height:13px}
- body[data-archive-view="favorites"] .fav-journal-fastener--clip{width:10px;height:24px}
 }
 
 .fav-poster-modal [hidden]{display:none!important}
 #favPosterDownloadBtn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 #favPosterPages{font-size:12px;color:#69584b}
 #favPosterPage{font:inherit;padding:5px;background:#f8f1e5;border:1px solid #cdbda5;border-radius:4px;color:#5a4034}
+
+body[data-archive-view="favorites"] .favorites-page-hero .favorites-page-header,
+body[data-archive-view="favorites"] #fav-empty-view{
+ background:linear-gradient(#fffcf394,#fffcf394),url("assets/favorites/favoriteslibrary_card_bg.png") center top/cover;
+}
+#fav-catalog .fav-journal-card .fav-journal-fastener{
+ left:0;top:0;width:clamp(40px,20%,75px);height:auto;max-height:65px;object-fit:contain;transform:rotate(-9deg);opacity:.95;
+}
+#fav-catalog .fav-journal-card:nth-child(4n+3) .fav-journal-fastener{clip-path:inset(5% 0 0)}
+.fav-smile{position:absolute;width:45px;left:27px;top:32px;mix-blend-mode:multiply;pointer-events:none;user-select:none}
+.fav-empty-frame{clip-path:inset(7% 0 0)}
+.fav-journal-flower,.fav-empty-flower{clip-path:inset(0 0 6%)}

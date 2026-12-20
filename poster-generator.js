@@ -71,10 +71,9 @@
     }
     let map={};
     try{const r=await fetch(root+'new-cover-mapping.json',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(r.ok)map=await r.json()}catch{}
-    const [background,flower,seal,...covers]=await Promise.all([
-      loadImage(root+'assets/favorites/favoriteslibrary_card_bg.jpg'),
-      loadImage(root+'assets/stickers/common/botanical_02.png'),
-      loadImage(root+'assets/stickers/common/stationery_05.png'),
+    const [background,flower,seal,stars,tapeArt,clipArt,oval,...covers]=await Promise.all([
+      loadImage(root+'assets/favorites/favoriteslibrary_card_bg.png'),
+      ...['05','04','08','03','09','01'].map(n=>loadImage(root+'assets/favorites/stickers_cut_v2/sticker_'+n+'.webp')),
       ...list.map(async w=>{
         const file=map[w.id]?.file;
         const fallback=window.gardenCover?.(w.id);
@@ -92,15 +91,15 @@
     ctx.fillStyle='#f8f1e5';ctx.fillRect(0,0,width,height);
     if(background){
       const tileH=width*background.naturalHeight/background.naturalWidth;
-      ctx.save();ctx.globalAlpha=.45;
-      for(let y=0;y<height;y+=tileH)ctx.drawImage(background,0,y,width,tileH);
+      ctx.save();ctx.globalAlpha=.20;
+      for(let y=23;y<height;y+=tileH)ctx.drawImage(background,0,y,width,tileH);
       ctx.restore();
     }
-    for(let y=36;y<height;y+=32)line(22,y,width-22,y,'#e0d3bf');
+    if(!background)for(let y=36;y<height;y+=32)line(22,y,width-22,y,'#e0d3bf');
     ctx.strokeStyle='#b9a68c';ctx.lineWidth=2;ctx.strokeRect(17,17,width-34,height-34);
     line(25,header-20,width-25,header-20,'#8a514c',2);
     ctx.textAlign='left';ctx.fillStyle='#824741';ctx.font='bold 21px Georgia, serif';ctx.fillText("MY BOOKMARKS",pad,62);
-    ctx.fillStyle='#322b24';ctx.font='bold 43px "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('我的心选清单',pad,125);
+    ctx.fillStyle='#322b24';ctx.font='bold 43px "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('我的心选清单',pad,117);
     ctx.fillStyle='#5a6251';ctx.font='24px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';
     ctx.fillText('共 '+favoritesList.length+' 部'+(pages>1?' · 第 '+(page+1)+' / '+pages+' 页':''),pad,166);
     // Date label, like a small library checkout ticket.
@@ -108,11 +107,14 @@
     ctx.fillStyle='#7e6653';ctx.font='19px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText('整理于 '+new Date().toLocaleDateString('zh-CN'),pad+10,210);
     if(flower)imageFit(flower,width-226,32,174,200,0.09);
     else {ctx.fillStyle='#8b7658';ctx.font='32px serif';ctx.fillText('✧',width-92,82)}
+    imageFit(stars,307,55,90,90,-.09);
     const tape=(x,y)=>{
+      if(tapeArt)return imageFit(tapeArt,x-48,y-27,96,76,-.2);
       ctx.save();ctx.translate(x,y);ctx.rotate(-.13);ctx.globalCompositeOperation='multiply';ctx.fillStyle='#c6aa7790';ctx.fillRect(-43,-12,86,24);
       for(let i=-38;i<41;i+=12)line(i,-12,i+7,12,'#f6e5bd90',4);ctx.restore()
     };
     const clip=(x,y)=>{
+      if(clipArt)return imageFit(clipArt,x-32,y-34,80,80,.08);
       ctx.save();ctx.translate(x,y);ctx.rotate(-.15);ctx.strokeStyle='#997943';ctx.lineWidth=4;
       roundRect(ctx,-12,-24,24,65,12);ctx.stroke();roundRect(ctx,-5,-16,10,48,5);ctx.stroke();ctx.restore()
     };
@@ -145,12 +147,7 @@
     const fy=height-footer;line(pad,fy+14,width-pad,fy+14,'#9f8b71',1.5);
     ctx.fillStyle='#65584b';ctx.textAlign='left';ctx.font='bold 24px "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('閲読器作品記録 · 访客私人心选',pad,fy+72);
     ctx.font='20px Georgia, serif';ctx.fillStyle='#8a7968';ctx.fillText('keyanrenshi.xyz',pad,fy+108);
-    // A restrained burgundy oval ink seal, with optional existing paper sticker behind it.
-    if(seal)imageFit(seal,width-194,fy+29,130,115,-.2);
-    ctx.save();ctx.translate(width-109,fy+89);ctx.rotate(-Math.PI/15);ctx.globalAlpha=.86;
-    ctx.strokeStyle='#943b40';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,69,33,0,0,Math.PI*2);ctx.stroke();
-    ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,62,27,0,0,Math.PI*2);ctx.stroke();
-    ctx.fillStyle='#943b40';ctx.textAlign='center';ctx.font='bold 20px "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('馆藏心选',0,7);ctx.restore();
+    imageFit(page%2 ? oval||seal : seal||oval,width-192,fy+16,160,129,-Math.PI/15);
     const png=canvas.toDataURL('image/png');if(png==='data:,')throw Error('设备不支持此画布大小');return png;
   }
 
