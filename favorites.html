@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="retro.css">
   <link rel="stylesheet" href="archive-nav.css">
-  <link rel="stylesheet" href="favorites.css?v=journal7">
+  <link rel="stylesheet" href="favorites.css?v=journal8">
 <link rel="stylesheet" href="random-draw-modal.css"><link rel="stylesheet" href="garden-site.css"></head>
 <body id="top" data-archive-view="favorites">
   <nav class="archive-nav" aria-label="网站导航"><a class="archive-nav__brand" href="index.html">閲読器作品記録</a><a class="archive-nav__link" data-nav-key="profile" data-tooltip="馆主档案" aria-label="馆主档案" href="profile.html"><span class="archive-nav__label">馆主档案</span></a><a class="archive-nav__link" data-nav-key="masterworks" data-tooltip="私心神作" aria-label="私心神作" href="masterworks.html"><span class="archive-nav__label">私心神作</span></a><a class="archive-nav__link" data-nav-key="works" data-tooltip="作品一览" aria-label="作品一览" href="index.html#works"><span class="archive-nav__label">作品一览</span></a><a class="archive-nav__link" data-nav-key="hp" data-tooltip="霍格沃茨特快" aria-label="霍格沃茨特快" href="hogwarts.html"><span class="archive-nav__label">霍格沃茨特快</span></a><a class="archive-nav__link" data-nav-key="celebrity" data-tooltip="真人区" aria-label="真人区" href="celebrity.html"><span class="archive-nav__label">真人区</span></a><a class="archive-nav__link" data-nav-key="favorites" data-tooltip="我的收藏" aria-label="我的收藏" href="favorites.html"><span class="archive-nav__label">我的收藏</span><span class="archive-nav__fav-count" hidden>0</span></a><a class="archive-nav__link" data-nav-key="search" data-tooltip="搜索与随机" aria-label="搜索与随机" href="search.html"><span class="archive-nav__label">搜索与随机</span></a></nav>
@@ -100,6 +100,15 @@
         return solidStars;
       }
 
+      const stickerDir = 'assets/favorites/stickers_cut_v2/';
+      const cornerStickers = [
+        ['tape', 'sticker_03.png'],
+        ['clip', 'sticker_06.png'],
+        ['leaf', 'sticker_07.png'],
+        ['clip', 'sticker_09.png']
+      ];
+      const tapeMarks = ['sticker_11.png', 'sticker_12.png'];
+
       function render() {
         const list = window.ArchiveFavorites.getFavoritesList();
         countBadge.textContent = `${list.length} 部作品`;
@@ -147,10 +156,15 @@
         }
 
         catalogEl.innerHTML = filtered.map((w, i) => {
+          const [kind, sticker] = cornerStickers[i % cornerStickers.length];
+          const mark = kind === 'tape' && tapeMarks[Math.floor(i / cornerStickers.length) % tapeMarks.length];
           const chips = (w.tags || []).slice(0, 4).map(t => `<span>${t}</span>`).join('');
           return `
             <article class="card fav-journal-card" data-work-id="${w.id}">
-              <img aria-hidden="true" draggable="false" class="fav-journal-fastener" alt="" src="assets/favorites/stickers_cut_v2/${["sticker_03.png","sticker_06.png","sticker_03.png","sticker_09.png"][i%4]}">
+              <span aria-hidden="true" class="fav-journal-fastener is-${kind}">
+                <img alt="" draggable="false" src="${stickerDir}${sticker}">
+                ${mark ? '<img class="tape-mark" alt="" draggable="false" src="' + stickerDir + mark + '">' : ''}
+              </span>
               <a href="works/${w.id}.html" class="card-link">
                 <div class="cover verified">
                   ${window.gardenCover(w.id)?'<img src="'+window.gardenCover(w.id)+'" alt="" loading="lazy">':'<span>磕研人士</span>'}

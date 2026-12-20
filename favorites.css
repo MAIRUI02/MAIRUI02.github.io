@@ -1024,17 +1024,36 @@ body[data-archive-view="favorites"] :is(.journal-stars,.fav-journal-flower,.fav-
   position:absolute; display:block; z-index:2;
   pointer-events:none; user-select:none; mix-blend-mode:normal;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));
-  width:clamp(56px,6vw,68px); height:auto;
-  top:-14px; left:-10px; transform:rotate(-28deg); opacity:.92;
+  opacity:.92;
 }
-#fav-catalog .fav-journal-card:nth-child(even) > .fav-journal-fastener {
-  top:-16px; left:50%; transform:translateX(-50%);
-  width:auto; height:clamp(38px,4vw,44px); opacity:.96;
+.fav-journal-fastener img {
+  display:block; width:100%; height:100%; pointer-events:none; user-select:none;
 }
-@media(max-width:400px) {
-  #fav-catalog .fav-journal-card:nth-child(even) > .fav-journal-fastener {
-    left:min(50%,calc(100% - 68px));
-  }
+/* The source contains three stacked strips. Show just the middle strip. */
+.fav-journal-fastener.is-tape {
+  top:-5px; left:-11px; width:clamp(56px,6vw,68px); aspect-ratio:3.6;
+  transform:rotate(-28deg);
+}
+.fav-journal-fastener.is-tape > img:first-child {
+  object-fit:cover; object-position:50% 41%;
+}
+.fav-journal-fastener .tape-mark {
+  position:absolute; top:50%; left:50%; width:40%; height:auto;
+  transform:translate(-50%,-50%) rotate(20deg);
+}
+#fav-catalog .fav-journal-fastener.is-clip {
+  top:-19px; left:5px; height:clamp(38px,4vw,44px); opacity:.96;
+}
+.fav-journal-fastener.is-clip img { width:auto; }
+.fav-journal-fastener.is-leaf {
+  top:-23px; left:-8px; width:clamp(30px,3.5vw,38px);
+  transform:rotate(15deg);
+}
+/* Exclude the stray red sliver above the botanical tape. */
+.fav-journal-fastener.is-leaf img {height:auto; clip-path:inset(5% 0 0)}
+@media(max-width:760px) {
+  .fav-journal-fastener.is-leaf {top:-19px}
+  #fav-catalog .fav-journal-fastener.is-clip {left:0; top:-17px}
 }
 @media(max-width:300px){
   body[data-garden] #fav-catalog {grid-template-columns:minmax(0,1fr)}
