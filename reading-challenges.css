@@ -308,3 +308,36 @@
   gap: 8px;
   margin-top: 10px;
 }
+
+.rc-tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.rc-bookmarklet {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--rp-sage-deep, #5e7054);
+  background: rgba(139, 154, 128, 0.14);
+  color: var(--rp-sage-deep, #5e7054);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: grab;
+}
+
+.rc-bookmarklet:hover {
+  background: rgba(139, 154, 128, 0.24);
+}
+
+.rc-steps code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #ebe6da;
+  font-size: 0.72rem;
+}

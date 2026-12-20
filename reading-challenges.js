@@ -348,6 +348,65 @@
     if (dirty) saveChallenges(list);
   }
 
+  function get66rpgExtractorScript() {
+    return `(async()=>{try{const f=new URLSearchParams(location.search).get('folder');if(!f){alert('请在橙光收藏夹页面（网址带 ?folder=数字）运行');return;}const t=Date.now(),b='/ajax/friend/',o=location.origin;const fj=await fetch(b+'get_fav_folder.json?v='+t+'&folder='+f+'&token=&client=&_='+t,{credentials:'include'}).then(r=>r.json()).catch(()=>null);let games=[],total=0;for(let p=1;p<=10;p++){const gj=await fetch(b+'game_infos.json?folder='+f+'&page='+p+'&limit=50&sort=1&search=&token=&client=&_='+t,{credentials:'include'}).then(r=>r.json());if(!gj||gj.status!==1||!gj.data){if(p===1)throw new Error(gj&&gj.msg||'请先登录橙光后重试');break;}if(p===1)total=Number(gj.data.count||0);const arr=gj.data.games||[];if(!arr.length)break;games.push(...arr);if(games.length>=total)break;}const fd=(fj&&fj.data)||{};const out={title:fd.fname||fd.name||fd.folder_name||(fd.info&&fd.info.name)||('橙光收藏夹 #'+f),folderId:f,sourceUrl:o+'/favorites?folder='+f,games:games.filter(g=>g&&g.gindex&&g.gname).map(g=>({id:String(g.gindex),name:String(g.gname).trim(),author:String(g.author_name||'').trim(),thumb:String(g.real_thumb||'').replace(/\\\\\\//g,'/'),complete:String(g.is_complete||'')==='1',url:o+'/game/'+g.gindex}))};const s=JSON.stringify(out);let ok=false;try{await navigator.clipboard.writeText(s);ok=true;}catch(e){}if(!ok){const ta=document.createElement('textarea');ta.value=s;document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove();}if(ok){alert('已复制 '+out.games.length+' 部作品（含封面与作者）！请回到私人阅览室粘贴导入。');}else{prompt('自动复制受限，请按 Ctrl+C 复制以下内容：',s);}}catch(e){alert('提取失败：'+(e&&e.message||e));}})();`;
+  }
+
+  function parseImportedPayload(raw, fallbackTitle, defaultSource) {
+    const text = String(raw || '').trim();
+    if (!text) return null;
+    if (text.startsWith('{') || text.startsWith('[')) {
+      const parsed = JSON.parse(text);
+      const arr = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed.games)
+          ? parsed.games
+          : Array.isArray(parsed.items)
+            ? parsed.items
+            : [];
+      const items = arr
+        .filter((g) => g && (g.name || g.gname))
+        .map((g, idx) => {
+          const name = String(g.name || g.gname).trim();
+          const gid = String(g.id || g.gindex || `j-${Date.now()}-${idx}`);
+          return {
+            id: gid,
+            name,
+            author: String(g.author || g.author_name || '').trim(),
+            thumb: String(g.thumb || g.real_thumb || '').replace(/\\\//g, '/'),
+            url: String(g.url || ''),
+            workId: g.workId || findMatchingWorkId(name),
+            done: Boolean(g.done),
+          };
+        });
+      if (!items.length) return null;
+      return {
+        title: (fallbackTitle && fallbackTitle.trim()) || (!Array.isArray(parsed) && parsed.title) || '导入的收藏夹',
+        source: defaultSource || (!Array.isArray(parsed) && parsed.folderId ? '66rpg' : 'manual'),
+        sourceUrl: (!Array.isArray(parsed) && parsed.sourceUrl) || '',
+        folderId: (!Array.isArray(parsed) && parsed.folderId) || '',
+        items,
+      };
+    }
+    const lines = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (!lines.length) return null;
+    return {
+      title: (fallbackTitle && fallbackTitle.trim()) || '我的清坑清单',
+      source: 'manual',
+      sourceUrl: '',
+      folderId: '',
+      items: lines.map((name, idx) => ({
+        id: `m-${Date.now()}-${idx}`,
+        name,
+        author: '',
+        thumb: '',
+        url: '',
+        workId: findMatchingWorkId(name),
+        done: false,
+      })),
+    };
+  }
+
   function ensureDialog() {
     if (dialogEl) return dialogEl;
     dialogEl = document.createElement('dialog');
@@ -355,15 +414,15 @@
     dialogEl.setAttribute('aria-label', '新建收藏夹挑战');
     document.body.append(dialogEl);
 
-    let mode = '66rpg';
+    let mode = 'favorites';
 
     function draw() {
       dialogEl.innerHTML = `
         <h3>新建收藏夹阅读挑战</h3>
         <div class="rc-tabs">
-          <button type="button" class="rc-tab" data-rc-tab="66rpg" aria-pressed="${mode === '66rpg'}">橙光收藏夹链接</button>
           <button type="button" class="rc-tab" data-rc-tab="favorites" aria-pressed="${mode === 'favorites'}">关联我的书签</button>
-          <button type="button" class="rc-tab" data-rc-tab="manual" aria-pressed="${mode === 'manual'}">粘贴书名清单</button>
+          <button type="button" class="rc-tab" data-rc-tab="66rpg" aria-pressed="${mode === '66rpg'}">橙光收藏夹导入</button>
+          <button type="button" class="rc-tab" data-rc-tab="manual" aria-pressed="${mode === 'manual'}">粘贴书名 / JSON</button>
         </div>
         <div class="rc-body"></div>
         <p class="rc-error" hidden></p>
@@ -382,46 +441,51 @@
       dialogEl.querySelector('[data-rc-cancel]').onclick = () => dialogEl.close();
 
       if (mode === '66rpg') {
+        const scriptCode = get66rpgExtractorScript();
         body.innerHTML = `
-          <label class="rc-field">橙光公开精选集链接（或 folder ID）
-            <input name="folder" placeholder="https://www.66rpg.com/favorites?folder=25557927">
-          </label>
-          <p class="rc-hint">只要在当前浏览器登录过橙光，就会自动直连读取该收藏夹里的全部作品与封面；如果读取失败，也可以切到「粘贴书名清单」手动导入。</p>`;
-        submitBtn.onclick = async () => {
+          <p class="rc-hint">因橙光限制跨站读取，请先在已登录的橙光收藏夹页面运行提取脚本，会自动带回<strong>封面图、作者和直达链接</strong>：</p>
+          <div class="rc-tool-row">
+            <button type="button" class="rp-tool-btn" data-rc-copy-script>复制橙光提取脚本</button>
+            <a class="rc-bookmarklet" href="javascript:${encodeURIComponent(scriptCode)}" title="拖到浏览器书签栏，在橙光收藏夹页点一下即可提取">拖到书签栏：提取橙光收藏夹</a>
+          </div>
+          <p class="rc-hint rc-steps">① 在橙光收藏夹页按 <code>F12</code> 打开控制台并粘贴运行（或直接点书签栏工具）<br>② 切回本页粘贴到下方框内，点击「生成挑战」</p>
+          <label class="rc-field">粘贴提取结果（支持带封面的 JSON 或纯书名）
+            <textarea name="payload" rows="4" placeholder='{"title":"我的收藏夹","games":[...]}'></textarea>
+          </label>`;
+        submitBtn.disabled = false;
+        const copyBtn = body.querySelector('[data-rc-copy-script]');
+        copyBtn.onclick = async () => {
+          let ok = false;
+          try { await navigator.clipboard.writeText(scriptCode); ok = true; } catch {}
+          if (!ok) {
+            const ta = document.createElement('textarea');
+            ta.value = scriptCode;
+            document.body.append(ta);
+            ta.select();
+            try { ok = document.execCommand('copy'); } catch {}
+            ta.remove();
+          }
+          copyBtn.textContent = ok ? '已复制脚本 ✓' : '复制失败，请拖动书签';
+          setTimeout(() => { copyBtn.textContent = '复制橙光提取脚本'; }, 2400);
+        };
+        submitBtn.onclick = () => {
           errEl.hidden = true;
-          const folderVal = body.querySelector('[name="folder"]').value.trim();
-          submitBtn.disabled = true;
-          submitBtn.textContent = '读取中...';
+          const raw = body.querySelector('[name="payload"]').value;
           try {
-            const data = await fetch66rpgFolder(folderVal);
-            const items = data.games.map(g => ({
-              id: g.id,
-              name: g.name,
-              author: g.author || '',
-              thumb: g.thumb || '',
-              url: g.url || '',
-              workId: findMatchingWorkId(g.name),
-              done: false,
-            }));
+            const parsed = parseImportedPayload(raw, '', '66rpg');
+            if (!parsed) {
+              errEl.textContent = '请先粘贴从橙光提取的 JSON 或作品名列表。';
+              errEl.hidden = false;
+              return;
+            }
             const list = getChallenges();
-            list.unshift({
-              id: 'ch-' + Date.now(),
-              title: data.title || `橙光收藏夹 #${data.folderId}`,
-              source: '66rpg',
-              sourceUrl: data.sourceUrl,
-              folderId: data.folderId,
-              items,
-              completedAt: 0,
-            });
+            list.unshift({ id: 'ch-' + Date.now(), ...parsed, completedAt: 0 });
             saveChallenges(list);
             dialogEl.close();
             render();
-          } catch (e) {
-            errEl.textContent = e.message || '导入失败';
+          } catch {
+            errEl.textContent = 'JSON 格式不完整，请重新复制橙光提取结果后粘贴。';
             errEl.hidden = false;
-          } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = '生成挑战';
           }
         };
       } else if (mode === 'favorites') {
@@ -450,37 +514,36 @@
         };
       } else {
         body.innerHTML = `
-          <label class="rc-field">挑战名称
+          <label class="rc-field">挑战名称（粘贴 JSON 时可留空自动识别）
             <input name="title" placeholder="例如：寒假清坑清单">
           </label>
-          <label class="rc-field">作品列表（一行一个书名）
+          <label class="rc-field">作品列表（一行一个书名，或直接粘贴橙光提取 JSON）
             <textarea name="names" rows="5" placeholder="姻缘劫
 安乐颂
 弥赛亚"></textarea>
           </label>
-          <p class="rc-hint">会自动尝试与站内作品库匹配；未收录的也可以直接手动勾选打卡。</p>`;
+          <p class="rc-hint">粘贴纯书名会自动匹配站内作品库；粘贴 JSON 会自动还原封面、作者与跳转链接。</p>`;
         submitBtn.disabled = false;
         submitBtn.onclick = () => {
-          const titleVal = body.querySelector('[name="title"]').value.trim() || '我的清坑清单';
-          const lines = body.querySelector('[name="names"]').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-          if (!lines.length) {
-            errEl.textContent = '请至少填写一部作品名称。';
+          errEl.hidden = true;
+          const titleVal = body.querySelector('[name="title"]').value.trim();
+          const raw = body.querySelector('[name="names"]').value;
+          try {
+            const parsed = parseImportedPayload(raw, titleVal, 'manual');
+            if (!parsed) {
+              errEl.textContent = '请至少填写一部作品名称或有效的 JSON。';
+              errEl.hidden = false;
+              return;
+            }
+            const list = getChallenges();
+            list.unshift({ id: 'ch-' + Date.now(), ...parsed, completedAt: 0 });
+            saveChallenges(list);
+            dialogEl.close();
+            render();
+          } catch {
+            errEl.textContent = 'JSON 格式不完整，请检查后重试。';
             errEl.hidden = false;
-            return;
           }
-          const items = lines.map((name, idx) => ({
-            id: `m-${Date.now()}-${idx}`,
-            name,
-            thumb: '',
-            url: '',
-            workId: findMatchingWorkId(name),
-            done: false,
-          }));
-          const list = getChallenges();
-          list.unshift({ id: 'ch-' + Date.now(), title: titleVal, source: 'manual', sourceUrl: '', items, completedAt: 0 });
-          saveChallenges(list);
-          dialogEl.close();
-          render();
         };
       }
     }
