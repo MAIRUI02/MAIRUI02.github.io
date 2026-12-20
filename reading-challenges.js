@@ -281,10 +281,11 @@
         row.className = 'rc-thumbs';
         for (const it of thumbs) {
           const img = document.createElement('img');
-          img.src = it.thumb;
+          img.src = String(it.thumb).replace(/^http:/i, 'https:');
           img.alt = it.name;
           img.loading = 'lazy';
           img.referrerPolicy = 'no-referrer';
+          img.onerror = () => { img.style.display = 'none'; };
           row.append(img);
         }
         card.append(row);
@@ -391,7 +392,7 @@
   }
 
   function get66rpgExtractorScript() {
-    return `(async()=>{try{const f=new URLSearchParams(location.search).get('folder');if(!f){alert('请在橙光收藏夹页面（网址带 ?folder=数字）运行');return;}const t=Date.now(),b='/ajax/friend/',o=location.origin;const fj=await fetch(b+'get_fav_folder.json?v='+t+'&folder='+f+'&token=&client=&_='+t,{credentials:'include'}).then(r=>r.json()).catch(()=>null);let games=[],total=0;for(let p=1;p<=10;p++){const gj=await fetch(b+'game_infos.json?folder='+f+'&page='+p+'&limit=50&sort=1&search=&token=&client=&_='+t,{credentials:'include'}).then(r=>r.json());if(!gj||gj.status!==1||!gj.data){if(p===1)throw new Error(gj&&gj.msg||'请先登录橙光后重试');break;}if(p===1)total=Number(gj.data.count||0);const arr=gj.data.games||[];if(!arr.length)break;games.push(...arr);if(games.length>=total)break;}const fd=(fj&&fj.data)||{};const out={title:fd.fname||fd.name||fd.folder_name||(fd.info&&fd.info.name)||('橙光收藏夹 #'+f),folderId:f,sourceUrl:o+'/favorites?folder='+f,games:games.filter(g=>g&&g.gindex&&g.gname).map(g=>({id:String(g.gindex),name:String(g.gname).trim(),author:String(g.author_name||'').trim(),thumb:String(g.real_thumb||'').replace(/\\\\\\//g,'/'),complete:String(g.is_complete||'')==='1',url:o+'/game/'+g.gindex}))};const s=JSON.stringify(out);let ok=false;try{await navigator.clipboard.writeText(s);ok=true;}catch(e){}if(!ok){const ta=document.createElement('textarea');ta.value=s;document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove();}if(ok){alert('已复制 '+out.games.length+' 部作品（含封面与作者）！请回到私人阅览室粘贴导入。');}else{prompt('自动复制受限，请按 Ctrl+C 复制以下内容：',s);}}catch(e){alert('提取失败：'+(e&&e.message||e));}})();`;
+    return `(async()=>{try{const f=new URLSearchParams(location.search).get('folder');if(!f){alert('请在橙光收藏夹页面（网址带 ?folder=数字）运行');return;}const t=Date.now(),b='/ajax/friend/',o=location.origin;const fj=await fetch(b+'get_fav_folder.json?v='+t+'&folder='+f+'&token=&client=&_='+t,{credentials:'include'}).then(r=>r.json()).catch(()=>null);const seen=new Set(),games=[];for(let p=1;p<=50;p++){const gj=await fetch(b+'game_infos.json?folder='+f+'&page='+p+'&limit=10&sort=1&search=&token=&client=&_='+Date.now(),{credentials:'include'}).then(r=>r.json());if(!gj||gj.status!==1||!gj.data){if(p===1)throw new Error(gj&&gj.msg||'请先登录橙光后重试');break;}const arr=gj.data.games||gj.data.list||[];if(!arr.length)break;let added=0;for(const g of arr){const id=g&&g.gindex;if(!id||seen.has(String(id)))continue;seen.add(String(id));games.push(g);added++;}if(!added)break;}const fd=(fj&&fj.data)||{};const out={title:fd.fname||fd.name||fd.folder_name||(fd.info&&fd.info.name)||('橙光收藏夹 #'+f),folderId:f,sourceUrl:o+'/favorites?folder='+f,games:games.filter(g=>g&&g.gindex&&g.gname).map(g=>({id:String(g.gindex),name:String(g.gname).trim(),author:String(g.author_name||'').trim(),thumb:String(g.real_thumb||'').replace(/\\\\\\//g,'/').replace(/^http:/i,'https:'),complete:String(g.is_complete||'')==='1',url:o+'/game/'+g.gindex}))};const s=JSON.stringify(out);let ok=false;try{await navigator.clipboard.writeText(s);ok=true;}catch(e){}if(!ok){const ta=document.createElement('textarea');ta.value=s;document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove();}if(ok){alert('已复制 '+out.games.length+' 部作品（含封面与作者）！请回到私人阅览室粘贴导入。');}else{prompt('自动复制受限，请按 Ctrl+C 复制以下内容：',s);}}catch(e){alert('提取失败：'+(e&&e.message||e));}})();`;
   }
 
   function parseImportedPayload(raw, fallbackTitle, defaultSource) {
