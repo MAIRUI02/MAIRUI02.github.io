@@ -548,7 +548,19 @@
     }
     @media(max-width:375px){.studio-nav__pill{display:none}}
   </style>
-</head>
+<style>
+dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;padding:18px;box-sizing:border-box;border:1px solid #99857055;border-radius:16px;background:var(--studio-cream,#fffaf2);color:var(--studio-ink,#453930);margin:auto}
+.studioCoverPicker::backdrop{background:#22181370}
+.studioCoverPicker .pickerHead{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px;overflow-wrap:anywhere}
+.studioCoverPicker .pickerHead button{flex:none}
+.studioCoverPicker .coverBatch{margin:0;padding:0;border:0}
+.studioCoverPicker .cbList{max-height:40dvh}
+.studioCoverPicker .coverBatch [hidden],#editCoverPicker[hidden],#missingCovers[hidden]{display:none!important}
+.studioCoverPicker .coverBatch p{font-size:13px;line-height:1.7}
+.studioCoverPicker .coverBatch img{width:108px;height:144px}
+.studioCoverPicker .cbBar{gap:8px}
+@media(max-width:540px){.studioCoverPicker .cbInfo{flex-basis:100%}}
+</style></head>
 <body>
 
   <!-- 馆主口令验证弹窗 -->
@@ -795,7 +807,7 @@
         <!-- 3. 封面图上传与裁剪调节台 -->
         <div class="studio-card">
           <div class="studio-card__title">
-            <span>封面图片上传与视口对齐</span>
+            <span>封面图片上传与视口对齐</span><button type="button" id="editCoverPicker" hidden class="studio-btn">补封面</button>
           </div>
 
           <div class="cover-upload-area" id="coverDropZone">
@@ -873,7 +885,7 @@
           <select id="filter-playStatus" aria-label="游玩状态"></select><select id="filter-rating" aria-label="评分"></select>
           <select id="filter-tags" aria-label="标签"></select>
           <select id="missing" aria-label="资料检查"><option value="">资料检查</option><option value="全部">全部待补</option><option value="封面">缺封面</option><option value="手记">缺手记</option><option value="评分">缺评分</option><option value="标签">缺标签</option><option value="已写">已写手记</option></select>
-          <button id="clearFilters" class="studio-btn">清空筛选</button><output id="matched"></output>
+          <button id="clearFilters" class="studio-btn">清空筛选</button><output id="matched"></output><button type="button" id="missingCovers" class="studio-btn" hidden>批量补封面</button>
         </div>
         <details id="batch"><summary>批量管理 · <span id="selection">已选 0 部</span></summary>
           <div class="desk-line"><button class="studio-btn" id="selectPage">全选筛选结果</button><button class="studio-btn" id="unselect">取消全选</button>
@@ -958,7 +970,7 @@
   <script src="studio-core.js"></script>
   <script src="studio-library.js"></script>
   <script src="studio-tools.js"></script>
-  <script src="studio-cover-batch.js?v=3"></script>
+  <script src="studio-cover-batch.js?v=4"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -1387,6 +1399,7 @@
       function finishEditing(reload=true) {
         drafts.flush();
         editingId = null;
+        $id('editCoverPicker').hidden=true;
         $id('navPicker').querySelector('[value=create]').textContent='新增作品';
         $id('navPicker').querySelector('[value=fresh]').hidden=true;
         createForm.reset();
@@ -1451,6 +1464,7 @@
           $id('photoPanel').open=false;
           await drafts.flush();
           editingId = w.id;
+          $id('editCoverPicker').hidden=false;
           $id('navPicker').querySelector('[value=create]').textContent='编辑中 · '+w.name;
           $id('navPicker').querySelector('[value=fresh]').hidden=false;
           const ids = {name:'workName',platform:'workPlatform',status:'workStatus',rating:'workRating',playStatus:'workPlayStatus',house:'workHouse',sexuality:'workSexuality',playTime:'workPlayTime',characters:'workCharacters',cropX:'cropX',cropY:'cropY',zoom:'cropZoom'};
@@ -1539,6 +1553,11 @@
 
         const list=tools.filter(library.sort(desk.filter(matches,studioCover)));
         $id('matched').textContent=list.length+' 部';
+        const gaps=list.filter(w=>!studioCover(w.id))
+        const fill=$id('missingCovers')
+        fill.hidden=$id('missing').value!=='封面'||!gaps.length
+        fill.textContent='批量补封面（'+gaps.length+'）'
+        fill.onclick=()=>openCoverPicker(gaps,false,true)
         if (list.length === 0) {
           tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--studio-muted);">未找到符合条件的作品记录</td></tr>`;
           return;
@@ -1554,12 +1573,16 @@
             <td class="quick-fields"></td>
             <td style="max-width:200px;font-size:11px;color:#705e52;">${escapeStudio((w.tags||[]).slice(0,3).join(', '))}</td>
             <td style="text-align:center;">
+              ${!studioCover(w.id)?'<button type="button" class="studio-btn" data-fill-cover="'+w.id+'">补封面</button>':''}
               <button type="button" class="studio-btn" data-edit-work="${w.id}" style="padding:3px 8px;font-size:11.5px">编辑</button>
               <a href="works/${w.id}.html" target="_blank" rel="noopener" class="studio-btn" style="padding:3px 8px;font-size:11.5px;text-decoration:none;">详情 ↗</a>
               <button type="button" class="studio-btn studio-btn--danger" data-delete-work="${w.id}" data-work-name="${escapeStudio(w.name)}" style="padding:3px 8px;font-size:11.5px">删除</button>
             </td>
           </tr>
         `).join('');
+        tbody.querySelectorAll('[data-fill-cover]').forEach(btn=>{
+          btn.onclick=()=>openCoverPicker(list.filter(w=>w.id===btn.dataset.fillCover))
+        })
         tbody.querySelectorAll('.quick-fields').forEach((frame,i)=>{
           desk.quick(frame,list[i],'rating','workRating','评分',quickSave);
           desk.quick(frame,list[i],'playStatus','workPlayStatus','游玩状态',quickSave);
@@ -1567,7 +1590,13 @@
         tbody.querySelectorAll('.table-thumb').forEach((frame,index) => {
           const {id} = list[index];
           const src = studioCover(id);
-          if (!src) return;
+          if (!src) {
+            const b=document.createElement('button')
+            b.type='button';b.textContent='补封面';b.className='text-btn'
+            b.setAttribute('aria-label','补封面 · '+list[index].name)
+            b.onclick=()=>openCoverPicker([list[index]])
+            frame.replaceChildren(b);return
+          }
           const img = new Image();
           img.alt = '';
           img.loading = 'lazy';
@@ -1724,7 +1753,37 @@
       const tools=deskTools({go,works:()=>allWorksData,admin,refresh:loadInitialData,notes,redraw,edit:openWork,editing:()=>editingId,library,tags:()=>tagOptions,escape:escapeStudio,online});
       go('home');
       // 初始化检查认证
-      const batchGallery=window.studioCoverBatch?.({
+      const coverPools=new Map()
+      function openCoverPicker(rows,editing=false,group=false){
+        if(!rows.length)return
+        const single=group?null:rows[0]
+        const modal=document.createElement('dialog')
+        modal.className='studioCoverPicker'
+        modal.setAttribute('aria-label',group?'批量补封面':'补封面')
+        modal.innerHTML='<div class="pickerHead"><strong></strong><button type="button" class="studio-btn">关闭</button></div><div class="pickerBody"></div>'
+        modal.querySelector('strong').textContent=group?'批量补封面 · '+rows.length+' 部':'补封面 · '+single.name
+        modal.querySelector('button').onclick=()=>modal.close()
+        modal.onclose=()=>modal.remove()
+        document.body.append(modal)
+        const drawPicker=window.studioCoverBatch({
+          host:modal.querySelector('.pickerBody'),one:single,pools:coverPools,
+          works:()=>rows,cover:id=>editing&&coverBase64?coverBase64:studioCover(id),
+          file:id=>covers[id]?.file,admin,recent:recentCovers,stamp:id=>allWorksData.find(w=>w.id===id)?.edited,
+          refresh:async()=>{await loadInitialData();redraw()},
+          afterSave:items=>{modal.close();desk.report('已提交 '+items.length+' 部封面，部署后生效')},
+          apply:editing?data=>{
+            if(editingId!==single.id)throw Error('当前编辑作品已切换，请重新选择')
+            coverBase64=data;fileInput.value='';cropX.value=cropY.value=50;cropZoom.value=100
+            preview(data);updatePreviewTransform();drafts.mark();modal.close()
+          }:null
+        })
+        drawPicker();modal.showModal()
+      }
+      $id('editCoverPicker').onclick=()=>{
+        const w=allWorksData.find(w=>w.id===editingId)
+        if(w)openCoverPicker([w],true)
+      }
+      const batchGallery=window.studioCoverBatch?.({pools:coverPools,
         works:()=>allWorksData,cover:studioCover,file:id=>covers[id]?.file,admin,
         refresh:async()=>{await loadInitialData();library.enter('gallery')},
         recent:recentCovers,stamp:id=>allWorksData.find(w=>w.id===id)?.edited

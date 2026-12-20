@@ -44,11 +44,11 @@ function coverLabels(img){
   }
   return new Set(labels.filter(Boolean).map(coverTitle))
 }
-function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
-  const root=document.getElementById('tab-gallery')
+function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,apply,afterSave,pools=new Map()}){
+  const root=host||document.getElementById('tab-gallery')
   const panel=document.createElement('details')
   root.prepend(panel)
-  panel.ontoggle=()=>{if(panel.open&&!busy)draw()}
+  panel.ontoggle=()=>{if(!host&&panel.open&&!busy)draw()}
   panel.className='coverBatch'
   panel.innerHTML='<summary>批量获取封面 · 易次元 / 橙光 / Steam</summary>'+
     '<p>橙光和 Steam 可联网查找，结果须勾选后才会发布。易次元请导入整页。在官网打开书架、收藏或作品列表，滚动加载图片。用 Edge 按 Ctrl + S，选择「网页，单个文件」(.mhtml)，可一次导入多页。漏配时点击「从本页选图」。网页留在本机。</p>'+
@@ -58,25 +58,58 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
   style.textContent='.coverBatch{border:1px solid #99857055;padding:16px;border-radius:12px;margin-bottom:20px}.coverBatch summary{cursor:pointer;font-weight:700}.coverBatch .cbBar,.coverBatch .cbRow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.coverBatch .cbRow{padding:12px 0;border-top:1px solid #99857044}.coverBatch .cbInfo{flex:1 1 160px;overflow-wrap:anywhere}.coverBatch .cbList{max-height:55vh;overflow:auto;margin:12px 0}.coverBatch img{width:82px;height:112px;object-fit:contain;background:#8881}.coverBatch input[type=checkbox]{width:auto}.coverBatch [hidden]{display:none!important}.coverBatch button,.coverBatch select{width:auto;cursor:pointer;padding:7px 10px;border:1px solid #99857077;border-radius:8px;background:transparent;color:inherit}.coverBatch button:disabled{opacity:.45}.coverBatch [data-act=save]{background:#406553;color:white}.coverBatch [role=status]{white-space:pre-line}'
   panel.append(style)
   const q=s=>panel.querySelector(s),act=k=>q('[data-act='+k+']'),platform=q('select'),input=q('input[type=file]'),status=q('[role=status]')
-  const pools=new Map()
+  
   const pool=()=>{if(!pools.has(platform.value))pools.set(platform.value,new Set());return pools.get(platform.value)}
   const candidates=new Map(),selected=new Set(),choices=new Map(),done=new Map()
+  if(host){
+    panel.open=true
+    q('summary').hidden=true
+    const platforms=[...new Set(works().map(w=>w.platform))]
+    platform.replaceChildren(...platforms.map(p=>new Option(p||'其他',p)))
+    platform.hidden=platforms.length<2
+    act('all').parentElement.hidden=true
+    act('all').checked=true
+    act('pick').hidden=act('clear').hidden=!!one
+    if(one){
+      q('p').textContent=['Steam','橙光'].includes(one.platform)?'联网查找候选，或直接上传一张图片。':one.platform==='易次元'?'导入易次元书架的单个网页文件（.mhtml），或直接上传图片。未匹配时可从本页选图。':'上传一张本地封面图片。'
+      panel.querySelector('.cbBar + p:not([role])').textContent=apply?'选好后应用到编辑页，仍可调整裁剪。保存作品后才会发布。':'确认后只更新这部作品的封面，居中显示，缩放为 100%。'
+      const upload=document.createElement('button'),local=document.createElement('input')
+      upload.textContent='上传图片';upload.type='button'
+      local.type='file';local.accept='image/png,image/jpeg,image/webp';local.hidden=true
+      upload.onclick=()=>local.click()
+      local.onchange=()=>{
+        const f=local.files[0];local.value=''
+        if(f)run(async()=>{
+          if(f.size>6000000||!/^image\/(png|jpeg|webp)$/.test(f.type))throw Error('请选用 6 MB 以内的 PNG、JPG 或 WebP 图片')
+          const data=await new Promise((yes,no)=>{const reader=new FileReader();reader.onload=()=>yes(reader.result);reader.onerror=no;reader.readAsDataURL(f)})
+          if(!list(one).includes(data)&&!await add(one,data))throw Error('请使用至少 120 × 90 的有效图片，最多保留 8 张候选')
+          choices.set(one.id,list(one).indexOf(data))
+          return '已载入，请核对候选图。'
+        })
+      }
+      act('load').before(upload,local)
+    }
+  }
   const key=w=>'batch-cover-v1:'+w.id
   const version=w=>JSON.stringify([w.platform,w.name,file(w.id),stamp(w.id)])
   const handled=w=>!!(w.platform==='橙光'&&/-66rpg\./i.test(file(w.id)||''))||done.get(w.id)===version(w)
   const visible=()=>works().filter(w=>w.platform===platform.value&&(act('all').checked||!handled(w)))
   const list=w=>candidates.get(w.id)||[]
   const current=w=>list(w)[choices.get(w.id)||0]
-  const chosen=()=>visible().filter(w=>selected.has(w.id)&&current(w))
-  const count=()=>{act('save').textContent='保存并发布（'+chosen().length+'）';act('save').disabled=!chosen().length}
+  const chosen=()=>visible().filter(w=>(one||selected.has(w.id))&&current(w))
+  const count=()=>{act('save').textContent=one?(apply?'应用到编辑页':'保存并发布封面'):'保存并发布（'+chosen().length+'）';act('save').disabled=!chosen().length}
   function draw(msg=''){
     const rows=visible(),container=q('.cbList')
     container.replaceChildren()
     q('a').href=({'易次元':'https://avg.163.com/home','橙光':'https://www.66rpg.com/','Steam':'https://store.steampowered.com/'})[platform.value]
     const online=['橙光','Steam'].includes(platform.value)
+    if(host){
+      q('a').hidden=act('load').hidden=!online&&platform.value!=='易次元'
+      if(!one)q('p').textContent=online?'仅处理当前缺封面列表。联网查找后请核对并勾选。':'选择已保存的易次元书架网页（.mhtml），一次为列表里的作品配图。未命中时可从本页选图。'
+    }
     act('online').hidden=act('latest').hidden=!online
     act('steam').hidden=platform.value!=='Steam'
-    status.textContent=msg+'\n当前 '+rows.length+' 部 · 有候选 '+rows.filter(current).length+' 部 · 已标记 '+works().filter(w=>w.platform===platform.value&&handled(w)).length+' 部 · 导入图库 '+pool().size+' 张'
+    status.textContent=one?[one.platform,msg].filter(Boolean).join(' · '):msg+'\n当前 '+rows.length+' 部 · 有候选 '+rows.filter(current).length+' 部 · 已标记 '+works().filter(w=>w.platform===platform.value&&handled(w)).length+' 部 · 导入图库 '+pool().size+' 张'
     for(const w of rows){
       const row=document.createElement('div')
       row.className='cbRow'
@@ -88,14 +121,16 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
         note.textContent=[lookup.get(w.id),credit.get(current(w))].filter(Boolean).join(' · ')
         info.append(note)
         const single=document.createElement('button');single.type='button';single.textContent='查找'
-        single.onclick=()=>run(()=>searchOnline([w]));row.append(single)
+        if(one)single.hidden=true;single.onclick=()=>run(()=>searchOnline([w]));row.append(single)
       }
+      if(one)box.hidden=true
       box.setAttribute('aria-label','选择'+w.name)
       box.disabled=!current(w);box.checked=selected.has(w.id)
       box.onchange=()=>{if(box.checked)selected.add(w.id);else selected.delete(w.id);count()}
       const show=(node,src,alt)=>{const img=new Image();img.alt=alt;img.loading='lazy';img.src=src;node.replaceChildren(img)}
       if(cover(w.id))show(old,cover(w.id),'原封面')
       if(current(w))show(next,current(w),'候选封面')
+      if(one){for(const [slot,label] of [[old,'当前'],[next,'候选']]){const tag=document.createElement('small');tag.style.display='block';tag.textContent=label;slot.prepend(tag)}}
       if(list(w).length>1){
         const b=document.createElement('button');b.type='button';b.textContent='换一张 '+((choices.get(w.id)||0)+1)+'/'+list(w).length
         b.onclick=()=>{choices.set(w.id,((choices.get(w.id)||0)+1)%list(w).length);selected.delete(w.id);draw()}
@@ -256,9 +291,10 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
   act('load').onclick=()=>input.click()
   input.onchange=()=>{const files=[...input.files];input.value='';if(files.length)run(()=>ingest(files))}
   platform.onchange=act('all').onchange=act('clear').onclick=()=>{selected.clear();draw()}
-  act('pick').onclick=()=>{for(const w of visible())if(list(w).length===1&&!handled(w))selected.add(w.id);draw()}
+  act('pick').onclick=()=>{for(const w of visible())if(list(w).length===1&&(host||!handled(w)))selected.add(w.id);draw()}
   act('save').onclick=()=>run(async()=>{
     const rows=chosen()
+    if(apply&&rows.length===1){apply(current(rows[0]));return '已应用'}
     if(!rows.length||!confirm('将公开更新以下作品的封面，并重置裁剪：\n'+rows.map(w=>w.name).join('\n')))return '已取消'
     const items=rows.map(w=>({id:w.id,patch:{coverImageBase64:current(w),cropX:50,cropY:50,zoom:100}}))
     if(JSON.stringify(items).length>36000000)throw Error('图片较大，请减少本次勾选数量')
@@ -272,6 +308,7 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
       const updated=works().find(x=>x.id===w.id)
       if(updated){done.set(w.id,version(updated));try{localStorage.setItem(key(w),version(updated))}catch{}}
     }
+    afterSave?.(rows)
     return '已提交 '+rows.length+' 部，网站部署后生效。'
   })
   return ()=>{if(!busy){for(const w of works())try{const v=localStorage.getItem(key(w));if(v)done.set(w.id,v)}catch{}draw()}}
