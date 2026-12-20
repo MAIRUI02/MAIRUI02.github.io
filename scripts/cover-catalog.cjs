@@ -55,7 +55,7 @@ async function run(){
   const works=readWorks(fs.readFileSync('works-data.js','utf8'))
   const mapping=JSON.parse(fs.readFileSync('new-cover-mapping.json','utf8'))
   const event=process.env.GITHUB_EVENT_NAME==='repository_dispatch'?JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')).client_payload:null
-  const initial=process.env.GITHUB_EVENT_NAME==='push'&&JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')).commits.some(c=>[...c.modified,...c.added].includes('scripts/cover-catalog.cjs'))
+  const initial=process.env.COVER_CHECK==='yes'
   const ids=new Set(event?.ids?.slice(0,24)||[])
   const pending=event?works.filter(w=>ids.has(w.id)):works.filter(w=>w.platform==='Steam'||(initial&&norm(w.name)==='完结❤修仙学院有只妖')||!/-66rpg\./i.test(mapping[w.id]?.file||''))
   fs.mkdirSync('output',{recursive:true})
