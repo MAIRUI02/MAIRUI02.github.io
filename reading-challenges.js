@@ -142,49 +142,81 @@
     });
   }
 
+  // Also serialized into the bookmarklet. Keep all dependencies inside this function.
+  async function readFolder(folderId, request, favFrom = '') {
+    async function get(endpoint, params) {
+      const query = new URLSearchParams({ folder: folderId, ...params, _: Date.now() });
+      const res = await request('/ajax/friend/' + endpoint + '.json?' + query);
+      if (Number(res?.status) !== 1 || !res.data) {
+        throw new Error(res?.msg || '无法读取收藏夹，请检查登录状态和访问权限');
+      }
+      return res.data;
+    }
+
+    const info = await get('get_fav_folder', {});
+    const owner = info.owner === true || Number(info.owner) === 1;
+    const games = new Map();
+    let expected = Number(info.f_count) || 0;
+
+    async function collect(shared) {
+      for (let page = 1; ; page++) {
+        const params = { page, limit: 20 };
+        const data = shared
+          ? await get('get_friend_user_share_fav_game_list', { ...params, f_uid: info.uid, fav_from: favFrom })
+          : await get('game_infos', { ...params, sort: 1, search: '' });
+        expected = Math.max(expected, Number(data.count) || 0);
+        const rows = data.games ?? data.list;
+        if (!Array.isArray(rows)) throw new Error('第 ' + page + ' 页缺少作品列表');
+        if (!rows.length) break;
+        const before = games.size;
+        for (const g of rows) {
+          if (!g?.gindex || !g.gname) continue;
+          const id = String(g.gindex);
+          games.set(id, {
+            id, name: String(g.gname).trim(),
+            author: String(g.author_name || g.author_info?.uname || '').trim(),
+            thumb: String(g.real_thumb || '').replace(/\\\//g, '/').replace(/^http:/i, 'https:'),
+            updated: String(g.time_ymd || '').trim(),
+            complete: String(g.is_complete) === '1',
+            url: 'https://www.66rpg.com/game/' + id,
+          });
+        }
+        if (games.size === before) {
+          if (!expected || games.size < expected) throw new Error('第 ' + page + ' 页重复，已读取 ' + games.size + ' 部');
+          break;
+        }
+        if (Number(info.f_count) > 0 && games.size >= expected) break;
+      }
+    }
+
+    if (owner || !info.uid) {
+      try {
+        await collect(false);
+      } catch (error) {
+        if (!info.uid || Number(info.share) !== 1) throw error;
+        games.clear();
+      }
+      if (info.uid && Number(info.share) === 1 && (!games.size || games.size < expected)) {
+        games.clear();
+        await collect(true);
+      }
+    } else {
+      await collect(true);
+    }
+    if (games.size < expected) throw new Error('只读取到 ' + games.size + ' / ' + expected + ' 部，请检查橙光页面后重试');
+    if (!games.size) throw new Error('收藏夹中没有可读取的作品');
+    return {
+      folderId, title: info.f_name || info.fname || info.name || info.folder_name || info.info?.name || '橙光收藏夹 #' + folderId,
+      owner: info.uname || info.author_name || info.info?.uname || '',
+      sourceUrl: 'https://www.66rpg.com/favorites?folder=' + folderId,
+      count: games.size, games: [...games.values()],
+    };
+  }
+
   async function fetch66rpgFolder(rawInput) {
     const folderId = extractFolderId(rawInput);
     if (!folderId) throw new Error('请输入有效的橙光收藏夹链接（包含 folder=数字）或纯数字 ID。');
-    const now = Date.now();
-    const base = 'https://www.66rpg.com/ajax/friend/';
-    const fUrl = `${base}get_fav_folder.json?v=${now}&jsonCallBack=__CB__&folder=${folderId}&token=&client=&_=${now}`;
-    const lUrl = (p) => `${base}game_infos.json?jsonCallBack=__CB__&folder=${folderId}&page=${p}&limit=50&sort=1&search=&token=&client=&_=${now}`;
-    try {
-      const [fRes, g1] = await Promise.all([
-        loadJsonp(fUrl).catch(() => null),
-        loadJsonp(lUrl(1)),
-      ]);
-      if (!g1 || g1.status !== 1 || !g1.data) {
-        throw new Error(g1?.msg || '您没有登录或该收藏夹不可见');
-      }
-      const total = Number(g1.data.count || 0);
-      const rawGames = [...(g1.data.games || [])];
-      const maxPages = Math.min(5, Math.ceil(total / 50));
-      for (let p = 2; p <= maxPages; p++) {
-        const gp = await loadJsonp(lUrl(p)).catch(() => null);
-        if (gp?.data?.games?.length) rawGames.push(...gp.data.games);
-        else break;
-      }
-      const fd = fRes?.data || {};
-      return {
-        folderId,
-        title: fd.fname || fd.name || fd.folder_name || fd.info?.name || `橙光收藏夹 #${folderId}`,
-        owner: fd.uname || fd.author_name || fd.info?.uname || '',
-        count: total || rawGames.length,
-        sourceUrl: `https://www.66rpg.com/favorites?folder=${folderId}`,
-        games: rawGames.filter(g => g?.gindex && g?.gname).map(g => ({
-          id: String(g.gindex),
-          name: String(g.gname).trim(),
-          author: String(g.author_name || '').trim(),
-          thumb: String(g.real_thumb || '').replace(/\\\//g, '/'),
-          updated: String(g.time_ymd || '').trim(),
-          complete: String(g.is_complete || '') === '1',
-          url: `https://www.66rpg.com/game/${g.gindex}`,
-        })),
-      };
-    } catch (e) {
-      throw new Error(`未能直接读取（${e.message}）。请先在当前浏览器登录橙光后重试，或切到「粘贴书名清单」导入。`);
-    }
+    return readFolder(folderId, path => loadJsonp('https://www.66rpg.com' + path + '&jsonCallBack=__CB__'));
   }
 
   // ---------- UI ----------
@@ -391,8 +423,55 @@
     if (dirty) saveChallenges(list);
   }
 
+  async function extractOn66rpg(read) {
+    try {
+      const query = new URLSearchParams(location.search);
+      const id = query.get('folder');
+      if (!/^\d+$/.test(id || '')) throw new Error('请在橙光收藏夹页面运行');
+      const result = await read(id, async path => {
+        const response = await fetch(path, {
+          credentials: 'same-origin', cache: 'no-store',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        });
+        if (!response.ok) throw new Error('橙光请求失败 ' + response.status);
+        return response.json();
+      }, query.get('fav_from') || '');
+      const text = JSON.stringify(result);
+      let copied = false;
+      try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.append(ta);
+        ta.select();
+        try { copied = document.execCommand('copy'); } catch {} finally { ta.remove(); }
+      }
+      if (copied) alert('已复制「' + result.title + '」共 ' + result.count + ' 部作品，请回到私人阅览室粘贴导入。');
+      else prompt('自动复制受限，请按 Ctrl+C 复制以下内容：', text);
+    } catch (error) {
+      alert('提取失败：' + error.message);
+    }
+  }
+
   function get66rpgExtractorScript() {
-    return `(async()=>{try{const f=new URLSearchParams(location.search).get('folder');if(!f){alert('请在橙光收藏夹页面（网址带 ?folder=数字）运行');return;}const t=Date.now(),b='/ajax/friend/',o=location.origin;const fj=await fetch(b+'get_fav_folder.json?v='+t+'&folder='+f+'&token=&client=&_='+t,{credentials:'include'}).then(r=>r.json()).catch(()=>null);const seen=new Set(),games=[];for(let p=1;p<=50;p++){const gj=await fetch(b+'game_infos.json?folder='+f+'&page='+p+'&limit=10&sort=1&search=&token=&client=&_='+Date.now(),{credentials:'include'}).then(r=>r.json());if(!gj||gj.status!==1||!gj.data){if(p===1)throw new Error(gj&&gj.msg||'请先登录橙光后重试');break;}const arr=gj.data.games||gj.data.list||[];if(!arr.length)break;let added=0;for(const g of arr){const id=g&&g.gindex;if(!id||seen.has(String(id)))continue;seen.add(String(id));games.push(g);added++;}if(!added)break;}const fd=(fj&&fj.data)||{};const out={title:fd.fname||fd.name||fd.folder_name||(fd.info&&fd.info.name)||('橙光收藏夹 #'+f),folderId:f,sourceUrl:o+'/favorites?folder='+f,games:games.filter(g=>g&&g.gindex&&g.gname).map(g=>({id:String(g.gindex),name:String(g.gname).trim(),author:String(g.author_name||'').trim(),thumb:String(g.real_thumb||'').replace(/\\\\\\//g,'/').replace(/^http:/i,'https:'),complete:String(g.is_complete||'')==='1',url:o+'/game/'+g.gindex}))};const s=JSON.stringify(out);let ok=false;try{await navigator.clipboard.writeText(s);ok=true;}catch(e){}if(!ok){const ta=document.createElement('textarea');ta.value=s;document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove();}if(ok){alert('已复制 '+out.games.length+' 部作品（含封面与作者）！请回到私人阅览室粘贴导入。');}else{prompt('自动复制受限，请按 Ctrl+C 复制以下内容：',s);}}catch(e){alert('提取失败：'+(e&&e.message||e));}})();`;
+    return ('(' + extractOn66rpg + ')(' + readFolder + ');').replace(/\n\s*/g, ' ');
+  }
+
+  function mergeFolder(list, parsed) {
+    const existing = parsed.folderId && list.find(ch =>
+      ch.source === '66rpg' && String(ch.folderId) === String(parsed.folderId));
+    if (!existing) {
+      list.unshift({ id: 'ch-' + Date.now(), ...parsed, completedAt: 0 });
+      return;
+    }
+    const items = new Map(existing.items.map(item => [String(item.id), item]));
+    for (const item of parsed.items) {
+      const old = items.get(item.id);
+      items.set(item.id, old ? { ...old, ...item, done: old.done || item.done, workId: old.workId || item.workId } : item);
+    }
+    if (items.size > existing.items.length) existing.completedAt = 0;
+    existing.items = [...items.values()];
+    if (existing.title === '橙光收藏夹 #' + parsed.folderId) existing.title = parsed.title;
   }
 
   function parseImportedPayload(raw, fallbackTitle, defaultSource) {
@@ -486,7 +565,7 @@
       if (mode === '66rpg') {
         const scriptCode = get66rpgExtractorScript();
         body.innerHTML = `
-          <p class="rc-hint">因橙光限制跨站读取，请先在已登录的橙光收藏夹页面运行提取脚本，会自动带回<strong>封面图、作者和直达链接</strong>：</p>
+          <p class="rc-hint">请在橙光收藏夹页面运行新版提取脚本（旧书签需重新拖入）。<strong>再次导入同一收藏夹会补充作品，保留打卡进度。</strong></p>
           <div class="rc-tool-row">
             <button type="button" class="rp-tool-btn" data-rc-copy-script>复制橙光提取脚本</button>
             <a class="rc-bookmarklet" href="javascript:${encodeURIComponent(scriptCode)}" title="拖到浏览器书签栏，在橙光收藏夹页点一下即可提取">拖到书签栏：提取橙光收藏夹</a>
@@ -522,7 +601,7 @@
               return;
             }
             const list = getChallenges();
-            list.unshift({ id: 'ch-' + Date.now(), ...parsed, completedAt: 0 });
+            mergeFolder(list, parsed);
             saveChallenges(list);
             dialogEl.close();
             render();
