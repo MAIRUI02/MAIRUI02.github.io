@@ -1,7 +1,7 @@
 /**
  * Reading Challenges Module (收藏夹关联挑战)
  * Pure client-side localStorage persistence, integrates with:
- * - Cloudflare Worker proxy for 66rpg.com public favorites folders
+ * - Direct browser JSONP for 66rpg.com favorites folders (uses visitor's own login)
  * - window.ArchiveFavorites (站内「我的书签」)
  * - window.ArchiveReadingProgress (progress sync + challenge.mp3 sound)
  */
@@ -9,9 +9,6 @@
   'use strict';
 
   const STORAGE_KEY = 'archive_reading_challenges';
-  const WORKER_KEY = 'archive_66rpg_worker_url';
-  // Deploy cloudflare/66rpg-worker.js and fill your Worker URL here so all visitors can paste links directly:
-  const DEFAULT_WORKER_URL = '';
 
   const OWNER_PRESET = {
     id: 'preset-66rpg-25557927',
@@ -46,10 +43,6 @@
     try {
       localStorage.setItem(key, JSON.stringify(val));
     } catch {}
-  }
-
-  function getWorkerUrl() {
-    return (localStorage.getItem(WORKER_KEY) || DEFAULT_WORKER_URL || '').trim().replace(/\/+$/, '');
   }
 
   function getChallenges() {
@@ -129,17 +122,69 @@
     }
   }
 
+  function loadJsonp(url, timeoutMs = 8000) {
+    return new Promise((resolve, reject) => {
+      const cbName = '__rp66rpg_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+      const script = document.createElement('script');
+      let done = false;
+      const cleanup = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        delete window[cbName];
+        script.remove();
+      };
+      const timer = setTimeout(() => { cleanup(); reject(new Error('请求橙光接口超时')); }, timeoutMs);
+      window[cbName] = (data) => { cleanup(); resolve(data); };
+      script.onerror = () => { cleanup(); reject(new Error('无法直连橙光接口')); };
+      script.src = url.replace('__CB__', cbName);
+      document.head.append(script);
+    });
+  }
+
   async function fetch66rpgFolder(rawInput) {
     const folderId = extractFolderId(rawInput);
     if (!folderId) throw new Error('请输入有效的橙光收藏夹链接（包含 folder=数字）或纯数字 ID。');
-    const worker = getWorkerUrl();
-    if (!worker) throw new Error('尚未配置 Cloudflare Worker 地址。你可以先在下方填入已部署的 Worker URL，或改用「粘贴书名」创建。');
-    const resp = await fetch(`${worker}/?folder=${encodeURIComponent(folderId)}`);
-    const data = await resp.json().catch(() => null);
-    if (!resp.ok || !data || !Array.isArray(data.games)) {
-      throw new Error(data?.error || '未能读取该橙光收藏夹，请确认它是公开状态。');
+    const now = Date.now();
+    const base = 'https://www.66rpg.com/ajax/friend/';
+    const fUrl = `${base}get_fav_folder.json?v=${now}&jsonCallBack=__CB__&folder=${folderId}&token=&client=&_=${now}`;
+    const lUrl = (p) => `${base}game_infos.json?jsonCallBack=__CB__&folder=${folderId}&page=${p}&limit=50&sort=1&search=&token=&client=&_=${now}`;
+    try {
+      const [fRes, g1] = await Promise.all([
+        loadJsonp(fUrl).catch(() => null),
+        loadJsonp(lUrl(1)),
+      ]);
+      if (!g1 || g1.status !== 1 || !g1.data) {
+        throw new Error(g1?.msg || '您没有登录或该收藏夹不可见');
+      }
+      const total = Number(g1.data.count || 0);
+      const rawGames = [...(g1.data.games || [])];
+      const maxPages = Math.min(5, Math.ceil(total / 50));
+      for (let p = 2; p <= maxPages; p++) {
+        const gp = await loadJsonp(lUrl(p)).catch(() => null);
+        if (gp?.data?.games?.length) rawGames.push(...gp.data.games);
+        else break;
+      }
+      const fd = fRes?.data || {};
+      return {
+        folderId,
+        title: fd.fname || fd.name || fd.folder_name || fd.info?.name || `橙光收藏夹 #${folderId}`,
+        owner: fd.uname || fd.author_name || fd.info?.uname || '',
+        count: total || rawGames.length,
+        sourceUrl: `https://www.66rpg.com/favorites?folder=${folderId}`,
+        games: rawGames.filter(g => g?.gindex && g?.gname).map(g => ({
+          id: String(g.gindex),
+          name: String(g.gname).trim(),
+          author: String(g.author_name || '').trim(),
+          thumb: String(g.real_thumb || '').replace(/\\\//g, '/'),
+          updated: String(g.time_ymd || '').trim(),
+          complete: String(g.is_complete || '') === '1',
+          url: `https://www.66rpg.com/game/${g.gindex}`,
+        })),
+      };
+    } catch (e) {
+      throw new Error(`未能直接读取（${e.message}）。请先在当前浏览器登录橙光后重试，或切到「粘贴书名清单」导入。`);
     }
-    return data;
   }
 
   // ---------- UI ----------
@@ -274,9 +319,6 @@
           cb.checked = itemDone;
           cb.onchange = () => {
             it.done = cb.checked;
-            if (!cb.checked && it.workId) {
-              // keep linked record untouched, just uncheck local flag
-            }
             window.ArchiveReadingProgress?.playSound?.(cb.checked ? 'tick' : 'undo');
             saveChallenges(list);
             render();
@@ -313,7 +355,7 @@
     dialogEl.setAttribute('aria-label', '新建收藏夹挑战');
     document.body.append(dialogEl);
 
-    let mode = '66rpg'; // 66rpg | favorites | manual
+    let mode = '66rpg';
 
     function draw() {
       dialogEl.innerHTML = `
@@ -340,20 +382,14 @@
       dialogEl.querySelector('[data-rc-cancel]').onclick = () => dialogEl.close();
 
       if (mode === '66rpg') {
-        const wUrl = getWorkerUrl();
         body.innerHTML = `
           <label class="rc-field">橙光公开精选集链接（或 folder ID）
             <input name="folder" placeholder="https://www.66rpg.com/favorites?folder=25557927">
           </label>
-          <label class="rc-field">Cloudflare Worker 代理地址（一次配置，永久有效）
-            <input name="worker" value="${wUrl}" placeholder="https://your-worker.your-name.workers.dev">
-          </label>
-          <p class="rc-hint">部署仓库里的 <code>cloudflare/66rpg-worker.js</code> 后填入地址，访客粘贴任意公开橙光收藏夹即可自动同步作品列表与封面。</p>`;
+          <p class="rc-hint">只要在当前浏览器登录过橙光，就会自动直连读取该收藏夹里的全部作品与封面；如果读取失败，也可以切到「粘贴书名清单」手动导入。</p>`;
         submitBtn.onclick = async () => {
           errEl.hidden = true;
           const folderVal = body.querySelector('[name="folder"]').value.trim();
-          const workerVal = body.querySelector('[name="worker"]').value.trim();
-          if (workerVal) localStorage.setItem(WORKER_KEY, workerVal);
           submitBtn.disabled = true;
           submitBtn.textContent = '读取中...';
           try {
@@ -418,7 +454,9 @@
             <input name="title" placeholder="例如：寒假清坑清单">
           </label>
           <label class="rc-field">作品列表（一行一个书名）
-            <textarea name="names" rows="5" placeholder="姻缘劫&#10;安乐颂&#10;弥赛亚"></textarea>
+            <textarea name="names" rows="5" placeholder="姻缘劫
+安乐颂
+弥赛亚"></textarea>
           </label>
           <p class="rc-hint">会自动尝试与站内作品库匹配；未收录的也可以直接手动勾选打卡。</p>`;
         submitBtn.disabled = false;
@@ -494,7 +532,7 @@
     render();
   }
 
-  window.ArchiveReadingChallenges = { mount, render, fetch66rpgFolder, getWorkerUrl };
+  window.ArchiveReadingChallenges = { mount, render, fetch66rpgFolder };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 50));
