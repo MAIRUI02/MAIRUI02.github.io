@@ -1,12 +1,66 @@
 {
-  "request": "d277a529-ef62-4f59-bfb9-2c2392615294",
-  "time": "2026-12-20T04:09:59.102Z",
+  "request": "",
+  "time": "2026-12-20T04:14:30.785Z",
   "works": {
+    "work-030": {
+      "name": "《请月垂怜》",
+      "platform": "橙光",
+      "candidates": [],
+      "status": "search-error"
+    },
     "work-032": {
       "name": "《饭饭之交》",
       "platform": "橙光",
       "candidates": [],
       "status": "no-match"
+    },
+    "work-067": {
+      "name": "《处女之死》⚠️🈲nzd",
+      "platform": "橙光",
+      "candidates": [],
+      "status": "no-match"
+    },
+    "work-127": {
+      "name": "《人狼村之谜》",
+      "platform": "Steam",
+      "candidates": [
+        {
+          "manual": false,
+          "name": "人狼村之谜",
+          "app": 648100,
+          "file": "work-127-0.jpg",
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/648100/library_600x900_2x.jpg"
+        }
+      ],
+      "status": "ok"
+    },
+    "work-128": {
+      "name": "《洞石火》",
+      "platform": "Steam",
+      "candidates": [
+        {
+          "manual": false,
+          "name": "洞石火",
+          "app": 2738080,
+          "file": "work-128-0.jpg",
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2738080/library_600x900_2x.jpg"
+        }
+      ],
+      "status": "ok"
+    },
+    "work-132": {
+      "name": "《完结❤修仙学院有只妖》",
+      "platform": "橙光",
+      "candidates": [
+        {
+          "manual": false,
+          "name": "完结❤修仙学院有只妖",
+          "author": "配音小夏",
+          "file": "work-132-0.jpg",
+          "url": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg"
+        }
+      ],
+      "status": "ok"
     }
   }
 }
