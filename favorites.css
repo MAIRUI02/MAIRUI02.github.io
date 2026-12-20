@@ -959,7 +959,7 @@
 body[data-archive-view="favorites"]:is([data-garden],body) .favorites-page-header{
   isolation:isolate;overflow:hidden;border:1px solid #cdbda5;border-radius:8px;
   padding:28px clamp(20px,4vw,48px);padding-right:clamp(100px,20vw,190px);
-  background: repeating-linear-gradient(0deg,#f8f2e8 0,#f8f2e8 27px,#d9c9b380 28px,#f8f2e8 29px);
+  background:#fffdf8;
   box-shadow:2px 3px 0 #d8cdbc70;
 }
 body[data-archive-view="favorites"]:is([data-garden],body) .favorites-page-header::before{display:block!important;height:4px;background:#783d3b}
@@ -987,7 +987,6 @@ body[data-archive-view="favorites"] .fav-empty-collage{position:relative;width:1
 #favPosterPages{font-size:12px;color:#69584b}
 #favPosterPage{font:inherit;padding:5px;background:#f8f1e5;border:1px solid #cdbda5;border-radius:4px;color:#5a4034}
 
-body[data-archive-view="favorites"] .favorites-page-hero .favorites-page-header,
 body[data-archive-view="favorites"] #fav-empty-view{
  background:linear-gradient(#fffcf394,#fffcf394),url("assets/favorites/favoriteslibrary_card_bg.jpg") center top/cover;
 }
