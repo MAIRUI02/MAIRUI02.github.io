@@ -1,0 +1,58 @@
+name: Cover catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'works-data.js'
+      - 'scripts/cover-catalog.cjs'
+      - '.github/workflows/cover-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cover-catalog
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Search public titles
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cover" --ignore-scripts --no-audit --no-fund playwright-core@1.60.0
+          NODE_PATH="$RUNNER_TEMP/cover/node_modules" node scripts/cover-catalog.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: output/
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: output
+      - name: Publish candidates separately from main
+        working-directory: output
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -b cover-catalog
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/cover-catalog; then
+            git fetch --depth=1 origin cover-catalog
+            git reset --mixed FETCH_HEAD
+          fi
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh public cover candidates" || exit 1
+          git push origin HEAD:refs/heads/cover-catalog
