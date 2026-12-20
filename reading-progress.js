@@ -1,0 +1,1169 @@
+/**
+ * Reading Progress Positive-Feedback System (阅读进度正反馈系统)
+ * Pure client-side localStorage persistence, dual-mode (visitor / owner),
+ * ornate enamel achievement badges, 16-week Morandi heatmap, undo toast,
+ * continue-reading quick strip, progress filter, backup reminder, and receipt generator.
+ */
+(() => {
+  'use strict';
+
+  const PROGRESS_KEY = 'archive_reading_progress';
+  const LOG_KEY = 'archive_reading_log';
+  const META_KEY = 'archive_reading_meta';
+  const BADGE_KEY = 'archive_reading_badges';
+  const ASSET_BASE = 'assets/stickers/read/';
+  const UNITS = {
+    chapter: { label: '章', short: '章', step: 1 },
+    percent: { label: '百分比', short: '%', step: 5 },
+    hour: { label: '小时', short: 'h', step: 0.5 },
+    route: { label: '分线/结局', short: '线', step: 1 },
+  };
+  const STATUS_MAP = {
+    unread: '待读',
+    reading: '在读',
+    caught: '追平',
+    done: '读完',
+  };
+
+  // 24 Ornate Enamel Badges mapped to the sliced sheets in assets/stickers/read/
+  const BADGES = [
+    // Set 1: 坚持与量级 (s-3242382386)
+    { id: 'first_open', group: '坚持与量级', name: '初阅启封', desc: '完成首次阅读打卡', img: 'set1_01.png', check: s => s.totalLogs >= 1 },
+    { id: 'streak_3', group: '坚持与量级', name: '三日微光', desc: '连续阅读 3 天', img: 'set1_02.png', check: s => s.maxStreak >= 3 },
+    { id: 'streak_7', group: '坚持与量级', name: '七日长明', desc: '连续阅读 7 天', img: 'set1_03.png', check: s => s.maxStreak >= 7 },
+    { id: 'streak_14', group: '坚持与量级', name: '双周灯火', desc: '连续阅读 14 天', img: 'set1_04.png', check: s => s.maxStreak >= 14 },
+    { id: 'logs_10', group: '坚持与量级', name: '十页手记', desc: '累计推进 10 次', img: 'set1_05.png', check: s => s.totalLogs >= 10 },
+    { id: 'logs_30', group: '坚持与量级', name: '三十刻钟', desc: '累计推进 30 次', img: 'set1_06.png', check: s => s.totalLogs >= 30 },
+    { id: 'done_1', group: '坚持与量级', name: '首卷落印', desc: '标记读完 1 部作品', img: 'set1_07.png', check: s => s.doneCount >= 1 },
+    { id: 'done_5', group: '坚持与量级', name: '卷帙浩繁', desc: '标记读完 5 部作品', img: 'set1_08.png', check: s => s.doneCount >= 5 },
+    // Set 2: 作息与氛围彩蛋 (s-2811733898)
+    { id: 'night_owl', group: '作息与氛围', name: '守夜猫头鹰', desc: '23:00–04:00 间打卡', img: 'set2_01.png', check: s => s.flags.nightOwl },
+    { id: 'candle_late', group: '作息与氛围', name: '烛下夜读', desc: '21:00–23:00 间打卡', img: 'set2_02.png', check: s => s.flags.eveningRead },
+    { id: 'early_bird', group: '作息与氛围', name: '晨曦铃兰', desc: '05:00–09:00 间打卡', img: 'set2_03.png', check: s => s.flags.morningRead },
+    { id: 'afternoon_tea', group: '作息与氛围', name: '午后茶歇', desc: '14:00–17:00 间打卡', img: 'set2_04.png', check: s => s.flags.afternoonRead },
+    { id: 'weekend_sun', group: '作息与氛围', name: '假日晴窗', desc: '在周末推进阅读', img: 'set2_05.png', check: s => s.flags.weekendRead },
+    { id: 'halfway_mark', group: '作息与氛围', name: '半卷回响', desc: '任一作品进度达 50%', img: 'set2_06.png', check: s => s.hasHalf },
+    { id: 'sprint_mark', group: '作息与氛围', name: '终章冲刺', desc: '任一作品进度达 75%', img: 'set2_07.png', check: s => s.hasSprint },
+    { id: 'month_15', group: '作息与氛围', name: '月下书签', desc: '本月累计推进 15 次', img: 'set2_08.png', check: s => s.monthLogs >= 15 },
+    // Set 3: 分区/路线收集/破冰 (s-2654271571)
+    { id: 'area_ancient', group: '分区与破冰', name: '折扇古韵', desc: '记录 1 部古风区作品', img: 'set3_01.png', check: s => s.areas['古风区'] >= 1 },
+    { id: 'area_ancient_3', group: '分区与破冰', name: '青玉藏珍', desc: '记录 3 部古风区作品', img: 'set3_02.png', check: s => s.areas['古风区'] >= 3 },
+    { id: 'area_modern', group: '分区与破冰', name: '现代奇谭', desc: '记录 1 部现代区作品', img: 'set3_03.png', check: s => s.areas['现代区'] >= 1 },
+    { id: 'area_film', group: '分区与破冰', name: '光影入场券', desc: '记录 1 部光影区作品', img: 'set3_04.png', check: s => s.areas['光影区'] >= 1 },
+    { id: 'area_real', group: '分区与破冰', name: '星光留影', desc: '记录 1 部真人区作品', img: 'set3_05.png', check: s => s.areas['真人区'] >= 1 },
+    { id: 'caught_up', group: '分区与破冰', name: '追平前线', desc: '标记追平 1 部连载', img: 'set3_06.png', check: s => s.caughtCount >= 1 },
+    { id: 'route_lover', group: '分区与破冰', name: '多线旅人', desc: '记录 1 部含分线/结局的作品', img: 'set3_07.png', check: s => s.routeCount >= 1 },
+    { id: 'explorer_all', group: '分区与破冰', name: '破茧全览', desc: '记录 5 部及以上不同作品', img: 'set3_08.png', check: s => s.trackedCount >= 5 },
+  ];
+
+  const BADGE_GROUPS = ['全部', '坚持与量级', '作息与氛围', '分区与破冰'];
+
+  const worksList = () => window.WORKS || window.WORKS_DATA || [];
+  const worksById = () => {
+    const map = new Map();
+    for (const w of worksList()) map.set(w.id, w);
+    return map;
+  };
+
+  function safeRead(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function safeWrite(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      console.warn('localStorage write failed:', key, e);
+    }
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function dateKeyOf(d = new Date()) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function monthPrefixOf(d = new Date()) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-`;
+  }
+  function cleanTitle(name) {
+    return String(name || '').trim().replace(/^《([^》]+)》.*$/, '$1') || name || '';
+  }
+  function categoryOf(work) {
+    const tags = work?.tags || [];
+    for (const area of ['光影区', '真人区', '古风区', '现代区']) {
+      if (tags.includes(area)) return area;
+    }
+    if (tags.includes('古风')) return '古风区';
+    return '其他作品';
+  }
+  function reducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  // ---------- Storage Access ----------
+  function getProgressMap() { return safeRead(PROGRESS_KEY, {}); }
+  function saveProgressMap(m) { safeWrite(PROGRESS_KEY, m); }
+  function getLogMap() { return safeRead(LOG_KEY, {}); }
+  function saveLogMap(m) { safeWrite(LOG_KEY, m); }
+  function getMeta() { return safeRead(META_KEY, { mode: 'visitor', lastExportAt: 0, flags: {} }); }
+  function saveMeta(m) { safeWrite(META_KEY, m); }
+  function getUnlockedBadges() { return safeRead(BADGE_KEY, {}); }
+  function saveUnlockedBadges(b) { safeWrite(BADGE_KEY, b); }
+
+  // ---------- Owner Static Record Parsing ----------
+  function parseOwnerRecord(work) {
+    if (!work) return null;
+    const ps = String(work.playStatus || '').trim();
+    const curCh = Number(work.currentChapter);
+    const totCh = Number(work.totalChapters);
+    const timeMatch = String(work.playTime || '').match(/(\d+(?:\.\d+)?)/);
+    let status = 'unread';
+    if (/读完|已完|通关/.test(ps) && !/单线|等待下周目/.test(ps)) status = 'done';
+    else if (/追平/.test(ps)) status = 'caught';
+    else if (/在读|进行|游玩中|单线/.test(ps) || curCh > 0) status = 'reading';
+
+    if (curCh > 0 || totCh > 0) {
+      return {
+        status,
+        unit: 'chapter',
+        current: curCh || 0,
+        total: totCh || 0,
+        updatedAt: work.updated ? Date.parse(work.updated.replace(/\//g, '-')) || 0 : 0,
+        fromOwner: true,
+      };
+    }
+    if (/单线/.test(ps)) {
+      return { status: 'reading', unit: 'route', current: 1, total: 2, updatedAt: 0, fromOwner: true };
+    }
+    if (timeMatch && (status === 'done' || status === 'reading')) {
+      const h = Number(timeMatch[1]);
+      return {
+        status,
+        unit: 'hour',
+        current: h,
+        total: status === 'done' ? h : 0,
+        updatedAt: work.updated ? Date.parse(work.updated.replace(/\//g, '-')) || 0 : 0,
+        fromOwner: true,
+      };
+    }
+    if (status === 'done' || status === 'caught' || status === 'reading') {
+      return {
+        status,
+        unit: 'percent',
+        current: status === 'done' || status === 'caught' ? 100 : 0,
+        total: 100,
+        updatedAt: work.updated ? Date.parse(work.updated.replace(/\//g, '-')) || 0 : 0,
+        fromOwner: true,
+      };
+    }
+    return null;
+  }
+
+  let currentMode = getMeta().mode === 'owner' ? 'owner' : 'visitor';
+  let activeFilter = 'all'; // all | reading | unread | done | tracked
+  let activeBadgeTab = '全部';
+  let lastUndo = null;
+  let lastSlamWorkId = null;
+
+  function getRecord(workId, mode = currentMode) {
+    if (!workId) return null;
+    if (mode === 'owner') {
+      return parseOwnerRecord(worksById().get(workId));
+    }
+    const map = getProgressMap();
+    return map[workId] || null;
+  }
+
+  function computePercent(rec) {
+    if (!rec) return null;
+    if (rec.status === 'done') return 100;
+    if (rec.unit === 'percent') {
+      if (rec.current > 0) return Math.min(100, Math.round(rec.current));
+      return rec.status === 'caught' ? 100 : 0;
+    }
+    if (rec.total && rec.total > 0) {
+      return Math.min(100, Math.round((Number(rec.current || 0) / Number(rec.total)) * 100));
+    }
+    if (rec.status === 'caught') return 100;
+    return null;
+  }
+
+  function stageInfo(rec) {
+    if (!rec) return { key: 'unread', label: '', short: '', cls: '' };
+    if (rec.status === 'done') return { key: 'done', label: '已读完', short: '完', cls: 'is-done' };
+    if (rec.status === 'caught') return { key: 'caught', label: '已追平', short: '平', cls: 'is-caught' };
+    const pct = computePercent(rec);
+    if (pct !== null && pct >= 75) return { key: 'sprint', label: '冲刺中', short: '冲', cls: '' };
+    if (pct !== null && pct >= 50) return { key: 'half', label: '已过半', short: '半', cls: '' };
+    if (rec.status === 'reading' || (rec.current || 0) > 0) return { key: 'reading', label: '在读', short: '读', cls: '' };
+    return { key: 'unread', label: '待读', short: '', cls: '' };
+  }
+
+  function formatProgressText(rec) {
+    if (!rec) return '未记录 · 点击 +1 开启你的阅读打卡';
+    const unit = UNITS[rec.unit] || UNITS.chapter;
+    const pct = computePercent(rec);
+    if (rec.unit === 'percent') {
+      return `${Math.round(rec.current || pct || 0)}% · ${STATUS_MAP[rec.status] || '在读'}`;
+    }
+    const curStr = rec.current != null ? String(rec.current) : '0';
+    const totStr = rec.total > 0 ? ` / ${rec.total}` : '';
+    const pctStr = pct !== null ? ` (${pct}%)` : '';
+    return `${curStr}${totStr} ${unit.short}${pctStr}`;
+  }
+
+  // ---------- Stats & Badge Evaluation ----------
+  function computeStats() {
+    const progress = getProgressMap();
+    const log = getLogMap();
+    const meta = getMeta();
+    const wMap = worksById();
+    const entries = Object.entries(progress);
+    const areas = { '古风区': 0, '现代区': 0, '光影区': 0, '真人区': 0, '其他作品': 0 };
+    let doneCount = 0, caughtCount = 0, routeCount = 0, hasHalf = false, hasSprint = false;
+    for (const [id, rec] of entries) {
+      if (rec.status === 'done') doneCount++;
+      if (rec.status === 'caught') caughtCount++;
+      if (rec.unit === 'route') routeCount++;
+      const pct = computePercent(rec);
+      if (pct !== null && pct >= 50) hasHalf = true;
+      if (pct !== null && pct >= 75) hasSprint = true;
+      const w = wMap.get(id);
+      if (w) areas[categoryOf(w)] = (areas[categoryOf(w)] || 0) + 1;
+    }
+
+    const keys = Object.keys(log).filter(k => (log[k] || 0) > 0).sort();
+    const totalLogs = keys.reduce((sum, k) => sum + Number(log[k] || 0), 0);
+    const mp = monthPrefixOf();
+    const monthLogs = keys.filter(k => k.startsWith(mp)).reduce((sum, k) => sum + Number(log[k] || 0), 0);
+
+    // Current streak
+    let streak = 0;
+    const cursor = new Date();
+    if (!log[dateKeyOf(cursor)]) cursor.setDate(cursor.getDate() - 1);
+    while (log[dateKeyOf(cursor)] > 0) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+
+    // Max streak
+    let maxStreak = 0, run = 0, prevMs = null;
+    for (const k of keys) {
+      const [y, m, d] = k.split('-').map(Number);
+      const ms = Date.UTC(y, m - 1, d);
+      if (prevMs !== null && ms - prevMs === 86400000) run++;
+      else run = 1;
+      if (run > maxStreak) maxStreak = run;
+      prevMs = ms;
+    }
+
+    return {
+      trackedCount: entries.length,
+      doneCount,
+      caughtCount,
+      routeCount,
+      hasHalf,
+      hasSprint,
+      areas,
+      totalLogs,
+      monthLogs,
+      streak,
+      maxStreak,
+      flags: meta.flags || {},
+    };
+  }
+
+  function recordTimeFlags() {
+    const meta = getMeta();
+    meta.flags = meta.flags || {};
+    const now = new Date();
+    const h = now.getHours();
+    const day = now.getDay();
+    if (h >= 23 || h < 4) meta.flags.nightOwl = true;
+    if (h >= 21 && h < 23) meta.flags.eveningRead = true;
+    if (h >= 5 && h < 9) meta.flags.morningRead = true;
+    if (h >= 14 && h < 17) meta.flags.afternoonRead = true;
+    if (day === 0 || day === 6) meta.flags.weekendRead = true;
+    saveMeta(meta);
+  }
+
+  function checkAndUnlockBadges(silent = false) {
+    const stats = computeStats();
+    const unlocked = getUnlockedBadges();
+    const newlyUnlocked = [];
+    for (const b of BADGES) {
+      if (!unlocked[b.id] && b.check(stats)) {
+        unlocked[b.id] = { unlockedAt: Date.now() };
+        newlyUnlocked.push(b);
+      }
+    }
+    if (newlyUnlocked.length) {
+      saveUnlockedBadges(unlocked);
+      if (!silent) {
+        const first = newlyUnlocked[0];
+        showToast(
+          newlyUnlocked.length === 1
+            ? `解锁新徽章「${first.name}」`
+            : `解锁 ${newlyUnlocked.length} 枚新徽章：「${first.name}」等`,
+          { badgeImg: ASSET_BASE + first.img, duration: 3600 }
+        );
+      }
+    }
+    return newlyUnlocked;
+  }
+
+  function needsBackupReminder() {
+    const tracked = Object.keys(getProgressMap()).length;
+    if (tracked < 5) return false;
+    const { lastExportAt = 0 } = getMeta();
+    if (!lastExportAt) return true;
+    return (Date.now() - lastExportAt) > 30 * 86400000;
+  }
+
+  // ---------- Mutations + Undo ----------
+  function emitChange(workId, dateKey) {
+    window.dispatchEvent(new CustomEvent('archive:progress:changed', {
+      detail: { workId, dateKey, mode: currentMode },
+    }));
+  }
+
+  function applyUpdate(workId, nextRec, { logDelta = 1, message = '', slam = false, undoable = true } = {}) {
+    if (currentMode === 'owner') {
+      // Automatically switch visitor to personal mode on edit so owner static data stays untouched
+      currentMode = 'visitor';
+      const m = getMeta();
+      m.mode = 'visitor';
+      saveMeta(m);
+    }
+    const progress = getProgressMap();
+    const log = getLogMap();
+    const today = dateKeyOf();
+    const prevRec = progress[workId] ? { ...progress[workId] } : null;
+    const prevLogVal = Number(log[today] || 0);
+    const prevStage = stageInfo(prevRec).key;
+
+    if (undoable) {
+      lastUndo = { workId, prevRec, dateKey: today, prevLogVal };
+    }
+
+    if (nextRec === null) {
+      delete progress[workId];
+    } else {
+      nextRec.updatedAt = Date.now();
+      progress[workId] = nextRec;
+    }
+    saveProgressMap(progress);
+
+    if (logDelta > 0) {
+      log[today] = prevLogVal + logDelta;
+      saveLogMap(log);
+      recordTimeFlags();
+    }
+
+    const nextStage = stageInfo(nextRec).key;
+    const crossedStage = slam || (nextRec && ['half', 'sprint', 'done', 'caught'].includes(nextStage) && nextStage !== prevStage);
+    if (crossedStage) lastSlamWorkId = workId;
+
+    const unlocked = checkAndUnlockBadges(false);
+    emitChange(workId, today);
+    updateHubIncremental(today);
+
+    if (message && !unlocked.length) {
+      showToast(message, { undo: undoable });
+    }
+  }
+
+  function undoLast() {
+    if (!lastUndo) return;
+    const { workId, prevRec, dateKey, prevLogVal } = lastUndo;
+    lastUndo = null;
+    const progress = getProgressMap();
+    const log = getLogMap();
+    if (prevRec === null) delete progress[workId];
+    else progress[workId] = prevRec;
+    saveProgressMap(progress);
+    if (prevLogVal <= 0) delete log[dateKey];
+    else log[dateKey] = prevLogVal;
+    saveLogMap(log);
+    emitChange(workId, dateKey);
+    updateHubIncremental(dateKey);
+    showToast('已撤销上一次操作', { duration: 1800 });
+  }
+
+  function quickIncrement(workId) {
+    const existing = getRecord(workId, 'visitor');
+    const unitKey = existing?.unit || (worksById().get(workId)?.totalChapters ? 'chapter' : 'chapter');
+    const unit = UNITS[unitKey] || UNITS.chapter;
+    const ownerHint = parseOwnerRecord(worksById().get(workId));
+    const baseTotal = existing?.total || (unitKey === 'chapter' && ownerHint?.unit === 'chapter' ? ownerHint.total : (unitKey === 'percent' ? 100 : 0));
+    const cur = Number(existing?.current || 0);
+    let nextCur = Math.round((cur + unit.step) * 10) / 10;
+    let nextStatus = existing?.status || 'reading';
+    if (nextStatus === 'unread') nextStatus = 'reading';
+    let slam = false;
+    if (baseTotal > 0 && nextCur >= baseTotal) {
+      nextCur = baseTotal;
+      nextStatus = 'done';
+      slam = true;
+    }
+    const nextRec = {
+      status: nextStatus,
+      unit: unitKey,
+      current: nextCur,
+      total: baseTotal,
+      updatedAt: Date.now(),
+    };
+    const w = worksById().get(workId);
+    const label = cleanTitle(w?.name || workId);
+    applyUpdate(workId, nextRec, {
+      logDelta: 1,
+      slam,
+      message: slam ? `《${label}》已读完，落印纪念！` : `《${label}》+${unit.step}${unit.short} → ${nextCur}${baseTotal ? '/' + baseTotal : ''}`,
+    });
+    return nextRec;
+  }
+
+  function setStatus(workId, status) {
+    const existing = getRecord(workId, 'visitor') || { unit: 'chapter', current: 0, total: 0 };
+    const nextRec = { ...existing, status, updatedAt: Date.now() };
+    if (status === 'done') {
+      if (nextRec.unit === 'percent') { nextRec.current = 100; nextRec.total = 100; }
+      else if (nextRec.total > 0) nextRec.current = nextRec.total;
+    }
+    const w = worksById().get(workId);
+    const label = cleanTitle(w?.name || workId);
+    applyUpdate(workId, nextRec, {
+      logDelta: 1,
+      slam: status === 'done' || status === 'caught',
+      message: `《${label}》已标记为「${STATUS_MAP[status] || status}」`,
+    });
+    return nextRec;
+  }
+
+  function saveManual(workId, { unit, current, total, status }) {
+    const u = UNITS[unit] ? unit : 'chapter';
+    const cur = Math.max(0, Number(current) || 0);
+    const tot = u === 'percent' ? 100 : Math.max(0, Number(total) || 0);
+    let st = STATUS_MAP[status] ? status : (cur > 0 ? 'reading' : 'unread');
+    if (tot > 0 && cur >= tot && st === 'reading') st = 'done';
+    const nextRec = { status: st, unit: u, current: cur, total: tot, updatedAt: Date.now() };
+    const w = worksById().get(workId);
+    applyUpdate(workId, nextRec, {
+      logDelta: 1,
+      slam: st === 'done' || st === 'caught',
+      message: `已更新《${cleanTitle(w?.name || workId)}》的阅读进度`,
+    });
+    return nextRec;
+  }
+
+  function matchesFilter(work) {
+    if (!work || activeFilter === 'all') return true;
+    const rec = getRecord(work.id, currentMode);
+    if (activeFilter === 'tracked') return Boolean(rec);
+    if (activeFilter === 'reading') return rec && (rec.status === 'reading' || rec.status === 'caught');
+    if (activeFilter === 'done') return rec && rec.status === 'done';
+    if (activeFilter === 'unread') return !rec || rec.status === 'unread';
+    return true;
+  }
+
+  // ---------- Toast ----------
+  let toastEl = null;
+  let toastTimer = null;
+  function showToast(msg, opts = {}) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'rp-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.append(toastEl);
+    }
+    toastEl.replaceChildren();
+    if (opts.badgeImg) {
+      const img = document.createElement('img');
+      img.className = 'rp-toast-badge';
+      img.src = opts.badgeImg;
+      img.alt = '';
+      toastEl.append(img);
+    }
+    const text = document.createElement('span');
+    text.textContent = msg;
+    toastEl.append(text);
+    if (opts.undo && lastUndo) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rp-toast-undo';
+      btn.textContent = '撤销';
+      btn.onclick = () => {
+        toastEl.classList.remove('is-show');
+        undoLast();
+      };
+      toastEl.append(btn);
+    }
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), opts.duration || 3600);
+  }
+
+  // ---------- Export / Import ----------
+  function exportBackup() {
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      progress: getProgressMap(),
+      log: getLogMap(),
+      badges: getUnlockedBadges(),
+      meta: getMeta(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `阅读进度备份-${dateKeyOf()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const m = getMeta();
+    m.lastExportAt = Date.now();
+    saveMeta(m);
+    updateHubFull();
+    showToast('已导出本地阅读进度备份 JSON', { duration: 2400 });
+  }
+
+  function triggerImport() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'application/json,.json';
+    input.onchange = () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (!data || typeof data.progress !== 'object') throw new Error('invalid');
+          const mergedProg = { ...getProgressMap(), ...data.progress };
+          const mergedLog = { ...getLogMap() };
+          if (data.log && typeof data.log === 'object') {
+            for (const [k, v] of Object.entries(data.log)) {
+              mergedLog[k] = Math.max(Number(mergedLog[k] || 0), Number(v || 0));
+            }
+          }
+          saveProgressMap(mergedProg);
+          saveLogMap(mergedLog);
+          if (data.badges && typeof data.badges === 'object') {
+            saveUnlockedBadges({ ...getUnlockedBadges(), ...data.badges });
+          }
+          checkAndUnlockBadges(true);
+          window.dispatchEvent(new CustomEvent('archive:progress:changed', { detail: { workId: null, mode: currentMode } }));
+          updateHubFull();
+          showToast(`已导入 ${Object.keys(data.progress).length} 部作品进度`, { duration: 2600 });
+        } catch {
+          showToast('备份文件格式不正确，请确认是本页导出的 JSON', { duration: 3000 });
+        }
+      };
+      reader.readAsText(file);
+    };
+    input.click();
+  }
+
+  // ---------- Receipt Generator (Canvas PNG) ----------
+  let receiptDialog = null;
+  function openReceipt() {
+    if (!receiptDialog) {
+      receiptDialog = document.createElement('dialog');
+      receiptDialog.className = 'rp-receipt-dialog';
+      receiptDialog.setAttribute('aria-label', '我的阅读小票');
+      receiptDialog.innerHTML = `
+        <div class="rp-receipt-head">
+          <h3>我的阅读小票</h3>
+          <button type="button" class="rp-tool-btn" data-rp-close>关闭</button>
+        </div>
+        <div class="rp-receipt-canvas-wrap"><canvas width="360" height="520"></canvas></div>
+        <div class="rp-receipt-actions">
+          <button type="button" class="rp-tool-btn" data-rp-print>打印</button>
+          <a class="rp-tool-btn rp-tool-btn--primary" data-rp-dl download="我的阅读小票-${dateKeyOf()}.png">下载 PNG 小票</a>
+        </div>`;
+      document.body.append(receiptDialog);
+      receiptDialog.querySelector('[data-rp-close]').onclick = () => receiptDialog.close();
+      receiptDialog.querySelector('[data-rp-print]').onclick = () => window.print();
+    }
+    const canvas = receiptDialog.querySelector('canvas');
+    drawReceiptCanvas(canvas);
+    receiptDialog.querySelector('[data-rp-dl]').href = canvas.toDataURL('image/png');
+    receiptDialog.showModal();
+  }
+
+  function drawReceiptCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const stats = computeStats();
+    const unlocked = getUnlockedBadges();
+    const unlockedList = BADGES.filter(b => unlocked[b.id]);
+    const now = new Date();
+    const monthTitle = `${now.getFullYear()} 年 ${now.getMonth() + 1} 月`;
+
+    ctx.fillStyle = '#faf7f0';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#d6d3c7';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(10, 10, W - 20, H - 20);
+
+    // Header
+    ctx.fillStyle = '#373c36';
+    ctx.font = 'bold 20px "Noto Serif SC", "Songti SC", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('私人阅览室 · 阅读小票', W / 2, 54);
+    ctx.fillStyle = '#646b60';
+    ctx.font = '12px sans-serif';
+    ctx.fillText(`${monthTitle}  ·  NO.${pad2(now.getMonth() + 1)}${pad2(now.getDate())}`, W / 2, 78);
+
+    // Dashed divider
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(28, 96);
+    ctx.lineTo(W - 28, 96);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Rows
+    const rows = [
+      ['本月推进次数', `${stats.monthLogs} 次`],
+      ['累计打卡次数', `${stats.totalLogs} 次`],
+      ['当前连续阅读', `${stats.streak} 天`],
+      ['最长连读记录', `${stats.maxStreak} 天`],
+      ['正在记录作品', `${stats.trackedCount} 部`],
+      ['已读完落印', `${stats.doneCount} 部`],
+      ['已解锁徽章', `${unlockedList.length} / ${BADGES.length} 枚`],
+    ];
+    ctx.textAlign = 'left';
+    let y = 132;
+    for (const [k, v] of rows) {
+      ctx.fillStyle = '#646b60';
+      ctx.font = '14px sans-serif';
+      ctx.fillText(k, 34, y);
+      ctx.fillStyle = '#373c36';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(v, W - 34, y);
+      ctx.textAlign = 'left';
+      y += 32;
+    }
+
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(28, y + 6);
+    ctx.lineTo(W - 28, y + 6);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Badges summary
+    ctx.fillStyle = '#373c36';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('已点亮徽章', 34, y + 36);
+    ctx.fillStyle = '#5e7054';
+    ctx.font = '12px sans-serif';
+    const names = unlockedList.slice(0, 6).map(b => b.name).join(' · ') || '首次打卡即可解锁「初阅启封」';
+    ctx.fillText(names.slice(0, 26), 34, y + 60);
+    if (names.length > 26) ctx.fillText(names.slice(26, 52), 34, y + 80);
+
+    // Vintage red stamp
+    ctx.save();
+    ctx.translate(W - 88, H - 92);
+    ctx.rotate(-0.18);
+    ctx.strokeStyle = '#a1443f';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(-42, -18, 84, 36);
+    ctx.fillStyle = '#a1443f';
+    ctx.font = 'bold 15px "Songti SC", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('已阅留痕', 0, 6);
+    ctx.restore();
+
+    ctx.fillStyle = '#8b9a80';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('数据仅保存在你的浏览器本地 · 愿文字予你回响', W / 2, H - 30);
+  }
+
+  // ---------- Hub UI Rendering ----------
+  let hubEl = null;
+  let filterBarEl = null;
+  const heatCells = new Map();
+
+  function buildHeatCells() {
+    const grid = hubEl?.querySelector('.rp-heat-grid');
+    if (!grid) return;
+    grid.replaceChildren();
+    heatCells.clear();
+    const log = currentMode === 'owner' ? buildOwnerSyntheticLog() : getLogMap();
+    const today = new Date();
+    const todayKey = dateKeyOf(today);
+    const totalDays = 16 * 7; // 16 weeks
+    const start = new Date(today);
+    start.setDate(today.getDate() - (totalDays - 1));
+
+    for (let i = 0; i < totalDays; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const dk = dateKeyOf(d);
+      const count = Number(log[dk] || 0);
+      const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'rp-heat-cell' + (dk === todayKey ? ' is-today' : '');
+      cell.dataset.date = dk;
+      cell.dataset.level = String(level);
+      cell.setAttribute('aria-label', `${dk}：推进 ${count} 次`);
+      cell.title = `${dk} · 推进 ${count} 次`;
+      grid.append(cell);
+      heatCells.set(dk, cell);
+    }
+  }
+
+  function buildOwnerSyntheticLog() {
+    const out = {};
+    for (const w of worksList()) {
+      const m = String(w.updated || '').match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);
+      if (m) {
+        const dk = `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+        out[dk] = (out[dk] || 0) + 1;
+      }
+    }
+    return out;
+  }
+
+  function renderContinueStrip() {
+    const wrap = hubEl?.querySelector('.rp-continue');
+    if (!wrap) return;
+    const wMap = worksById();
+    const source = currentMode === 'owner'
+      ? worksList().map(w => ({ id: w.id, rec: parseOwnerRecord(w) })).filter(x => x.rec && x.rec.status !== 'done')
+      : Object.entries(getProgressMap()).map(([id, rec]) => ({ id, rec })).filter(x => x.rec && x.rec.status !== 'done');
+
+    source.sort((a, b) => (b.rec.updatedAt || 0) - (a.rec.updatedAt || 0));
+    const top = source.slice(0, 4);
+    wrap.hidden = !top.length;
+    if (!top.length) return;
+    const list = wrap.querySelector('.rp-continue-list');
+    list.replaceChildren();
+    for (const { id, rec } of top) {
+      const w = wMap.get(id);
+      if (!w) continue;
+      const item = document.createElement('div');
+      item.className = 'rp-continue-item';
+      const openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'rp-continue-open';
+      const pct = computePercent(rec);
+      openBtn.innerHTML = `
+        <span class="rp-continue-name"></span>
+        <span class="rp-continue-meta"></span>
+        <span class="rp-continue-bar"><span style="width:${pct !== null ? pct : 12}%"></span></span>`;
+      openBtn.querySelector('.rp-continue-name').textContent = cleanTitle(w.name);
+      openBtn.querySelector('.rp-continue-meta').textContent = formatProgressText(rec);
+      openBtn.onclick = () => {
+        const spineBtn = document.querySelector(`.shelf-book[data-work-id="${id}"]`);
+        if (spineBtn) spineBtn.click();
+        else location.href = `works/${id}.html`;
+      };
+      item.append(openBtn);
+      if (currentMode === 'visitor') {
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.className = 'rp-continue-plus';
+        const step = (UNITS[rec.unit] || UNITS.chapter).step;
+        plus.textContent = `+${step}`;
+        plus.setAttribute('aria-label', `为 ${cleanTitle(w.name)} 推进 +${step}`);
+        plus.onclick = () => quickIncrement(id);
+        item.append(plus);
+      }
+      list.append(item);
+    }
+  }
+
+  function renderBadges() {
+    const details = hubEl?.querySelector('.rp-badges-details');
+    if (!details) return;
+    const unlocked = getUnlockedBadges();
+    const count = BADGES.filter(b => unlocked[b.id]).length;
+    details.querySelector('.rp-badges-summary small').textContent = `已点亮 ${count} / ${BADGES.length} 枚`;
+
+    const tabs = details.querySelector('.rp-badge-tabs');
+    tabs.replaceChildren();
+    for (const g of BADGE_GROUPS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rp-badge-tab';
+      btn.textContent = g;
+      btn.setAttribute('aria-pressed', String(activeBadgeTab === g));
+      btn.onclick = () => { activeBadgeTab = g; renderBadges(); };
+      tabs.append(btn);
+    }
+
+    const grid = details.querySelector('.rp-badge-grid');
+    grid.replaceChildren();
+    for (const b of BADGES) {
+      if (activeBadgeTab !== '全部' && b.group !== activeBadgeTab) continue;
+      const isOpen = Boolean(unlocked[b.id]);
+      const card = document.createElement('div');
+      card.className = 'rp-badge-card' + (isOpen ? ' is-unlocked' : '');
+      const dateStr = isOpen ? dateKeyOf(new Date(unlocked[b.id].unlockedAt)) : '';
+      card.title = isOpen ? `${b.name} · ${dateStr} 解锁` : `${b.name}：${b.desc}`;
+      card.innerHTML = `<img src="${ASSET_BASE + b.img}" alt="${b.name}" loading="lazy"><span class="rp-badge-name"></span><span class="rp-badge-desc"></span>`;
+      card.querySelector('.rp-badge-name').textContent = b.name;
+      card.querySelector('.rp-badge-desc').textContent = isOpen ? `${dateStr} 点亮` : b.desc;
+      grid.append(card);
+    }
+  }
+
+  function updateHubStatsAndColdStart() {
+    if (!hubEl) return;
+    const statsEl = hubEl.querySelector('.rp-hub-stats');
+    const ownerBanner = hubEl.querySelector('.rp-owner-banner');
+    const coldStart = hubEl.querySelector('.rp-cold-start');
+    const backupDot = hubEl.querySelector('.rp-backup-dot');
+
+    if (currentMode === 'owner') {
+      const ownerTracked = worksList().filter(w => parseOwnerRecord(w)).length;
+      const ownerDone = worksList().filter(w => parseOwnerRecord(w)?.status === 'done').length;
+      statsEl.innerHTML = `馆主记录：<strong>${ownerTracked}</strong> 部有状态 · <strong>${ownerDone}</strong> 部已读完（只读预览）`;
+      ownerBanner.hidden = false;
+      coldStart.hidden = true;
+    } else {
+      const s = computeStats();
+      statsEl.innerHTML = `本月推进 <strong>${s.monthLogs}</strong> 次 · 连续 <strong>${s.streak}</strong> 天 · 已记 <strong>${s.trackedCount}</strong> 部`;
+      ownerBanner.hidden = true;
+      coldStart.hidden = s.totalLogs > 0;
+    }
+    if (backupDot) backupDot.hidden = !needsBackupReminder();
+
+    hubEl.querySelectorAll('.rp-mode-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === currentMode));
+    });
+  }
+
+  function updateHubIncremental(dateKey) {
+    if (!hubEl) return;
+    updateHubStatsAndColdStart();
+    renderContinueStrip();
+    renderBadges();
+    if (currentMode === 'visitor' && dateKey && heatCells.has(dateKey)) {
+      const log = getLogMap();
+      const count = Number(log[dateKey] || 0);
+      const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+      const cell = heatCells.get(dateKey);
+      cell.dataset.level = String(level);
+      cell.setAttribute('aria-label', `${dateKey}：推进 ${count} 次`);
+      cell.title = `${dateKey} · 推进 ${count} 次`;
+      if (!reducedMotion()) {
+        cell.classList.remove('is-pulse');
+        void cell.offsetWidth;
+        cell.classList.add('is-pulse');
+      }
+    }
+  }
+
+  function updateHubFull() {
+    if (!hubEl) return;
+    updateHubStatsAndColdStart();
+    renderContinueStrip();
+    buildHeatCells();
+    renderBadges();
+  }
+
+  function mountHub() {
+    if (hubEl) return;
+    const anchor = document.querySelector('.book-library') || document.getElementById('catalog');
+    if (!anchor) return;
+
+    // Progress Filter Bar
+    filterBarEl = document.createElement('div');
+    filterBarEl.className = 'rp-filter-bar';
+    filterBarEl.setAttribute('aria-label', '按阅读进度筛选');
+    filterBarEl.innerHTML = `<span class="rp-filter-label">我的进度</span>`;
+    const filterDefs = [
+      ['all', '全部'],
+      ['reading', '在读 / 追平'],
+      ['unread', '待读'],
+      ['done', '已读完'],
+      ['tracked', '我记过的'],
+    ];
+    for (const [val, label] of filterDefs) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'rp-filter-chip';
+      chip.dataset.rpFilter = val;
+      chip.textContent = label;
+      chip.setAttribute('aria-pressed', String(activeFilter === val));
+      chip.onclick = () => {
+        activeFilter = val;
+        filterBarEl.querySelectorAll('.rp-filter-chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.rpFilter === val)));
+        window.dispatchEvent(new Event('archive:progress:filter'));
+      };
+      filterBarEl.append(chip);
+    }
+
+    // Main Hub Panel
+    hubEl = document.createElement('section');
+    hubEl.className = 'rp-hub';
+    hubEl.setAttribute('aria-label', '阅读进度与打卡足迹');
+    hubEl.innerHTML = `
+      <div class="rp-hub-head">
+        <div class="rp-hub-title-group">
+          <h3 class="rp-hub-title">阅读打卡与徽章</h3>
+          <p class="rp-hub-stats"></p>
+        </div>
+        <div class="rp-hub-actions">
+          <div class="rp-mode-switch" role="group" aria-label="记录视角切换">
+            <button type="button" class="rp-mode-btn" data-mode="visitor" aria-pressed="true">我的记录</button>
+            <button type="button" class="rp-mode-btn" data-mode="owner" aria-pressed="false">馆主记录</button>
+          </div>
+          <button type="button" class="rp-tool-btn rp-tool-btn--primary" data-rp-receipt>生成小票</button>
+          <button type="button" class="rp-tool-btn" data-rp-export>导出备份<span class="rp-backup-dot" hidden title="建议定期导出本地备份"></span></button>
+          <button type="button" class="rp-tool-btn" data-rp-import>导入</button>
+        </div>
+      </div>
+      <p class="rp-owner-banner" hidden>当前正在浏览馆主静态阅读记录；切回「我的记录」或点击任意作品「+1」即可建立你自己的本地书架进度，互不覆盖。</p>
+      <div class="rp-continue" hidden>
+        <p class="rp-subhead"><span>继续阅读</span></p>
+        <div class="rp-continue-list"></div>
+      </div>
+      <div class="rp-heat-wrap">
+        <div class="rp-heat-scroll"><div class="rp-heat-grid" role="list" aria-label="近16周阅读打卡热力图"></div></div>
+        <div class="rp-heat-foot">
+          <span>近 16 周 · 每次推进自动落格留痕</span>
+          <span class="rp-heat-legend">少
+            <i style="background:var(--rp-heat-0)"></i>
+            <i style="background:var(--rp-heat-1)"></i>
+            <i style="background:var(--rp-heat-2)"></i>
+            <i style="background:var(--rp-heat-3)"></i>
+            <i style="background:var(--rp-heat-4)"></i>多
+          </span>
+        </div>
+        <div class="rp-cold-start">
+          <img src="${ASSET_BASE}deco_01.png" alt="" aria-hidden="true">
+          <p><strong>你的阅读手账还是全新的一页。</strong><br>点击任意作品，在弹窗里按下「+1 推进」就能点亮今日格子，并立即解锁「初阅启封」珐琅徽章。</p>
+        </div>
+      </div>
+      <details class="rp-badges-details">
+        <summary class="rp-badges-summary"><span>阅读成就徽章册</span><small></small></summary>
+        <div class="rp-badge-tabs"></div>
+        <div class="rp-badge-grid"></div>
+      </details>`;
+
+    anchor.before(hubEl, filterBarEl);
+
+    hubEl.querySelectorAll('.rp-mode-btn').forEach(btn => {
+      btn.onclick = () => {
+        currentMode = btn.dataset.mode === 'owner' ? 'owner' : 'visitor';
+        const m = getMeta();
+        m.mode = currentMode;
+        saveMeta(m);
+        updateHubFull();
+        window.dispatchEvent(new CustomEvent('archive:progress:changed', { detail: { workId: null, mode: currentMode } }));
+      };
+    });
+    hubEl.querySelector('[data-rp-receipt]').onclick = openReceipt;
+    hubEl.querySelector('[data-rp-export]').onclick = exportBackup;
+    hubEl.querySelector('[data-rp-import]').onclick = triggerImport;
+
+    updateHubFull();
+  }
+
+  // ---------- Bookshelf Spine Decorator ----------
+  function decorateSpine(button, workId) {
+    if (!button) return;
+    const spine = button.querySelector('.shelf-spine');
+    if (!spine) return;
+    const rec = getRecord(workId, currentMode);
+    let bar = spine.querySelector('.rp-spine-progress');
+    let stageEl = spine.querySelector('.rp-spine-stage');
+
+    const pct = computePercent(rec);
+    const stage = stageInfo(rec);
+
+    if (pct !== null && (pct > 0 || rec?.status === 'done' || rec?.status === 'caught')) {
+      if (!bar) {
+        bar = document.createElement('span');
+        bar.className = 'rp-spine-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = '<span></span>';
+        spine.append(bar);
+      }
+      bar.classList.toggle('is-done', rec?.status === 'done');
+      bar.firstElementChild.style.width = `${Math.max(4, pct)}%`;
+    } else if (bar) {
+      bar.remove();
+    }
+
+    if (stage.short) {
+      if (!stageEl) {
+        stageEl = document.createElement('span');
+        stageEl.className = 'rp-spine-stage';
+        stageEl.setAttribute('aria-hidden', 'true');
+        spine.append(stageEl);
+      }
+      stageEl.textContent = stage.short;
+      stageEl.title = stage.label;
+      stageEl.className = `rp-spine-stage ${stage.cls}`.trim();
+    } else if (stageEl) {
+      stageEl.remove();
+    }
+  }
+
+  // ---------- Detail Dialog Widget ----------
+  function renderDialogWidget(container, work) {
+    if (!container || !work) return;
+    let box = container.querySelector('.rp-dialog-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'rp-dialog-box';
+      const metaEl = container.querySelector('.shelf-detail-meta');
+      if (metaEl) metaEl.after(box);
+      else container.prepend(box);
+    }
+
+    const rec = getRecord(work.id, currentMode);
+    const pct = computePercent(rec) ?? 0;
+    const stage = stageInfo(rec);
+    const unitKey = rec?.unit || (work.totalChapters ? 'chapter' : 'chapter');
+    const unit = UNITS[unitKey] || UNITS.chapter;
+    const isSlam = lastSlamWorkId === work.id;
+    if (isSlam) lastSlamWorkId = null;
+
+    box.replaceChildren();
+    const head = document.createElement('div');
+    head.className = 'rp-dlg-head';
+    head.innerHTML = `<span class="rp-dlg-label">${currentMode === 'owner' ? '馆主阅读进度（点击操作将转为我的记录）' : '我的阅读进度'}</span>`;
+    if (stage.label) {
+      const pill = document.createElement('span');
+      pill.className = `rp-stage-pill ${stage.cls}`.trim();
+      pill.textContent = stage.label;
+      head.append(pill);
+    }
+    box.append(head);
+
+    const bar = document.createElement('div');
+    bar.className = 'rp-dlg-bar';
+    bar.innerHTML = `<span style="width:${pct}%"></span>`;
+    box.append(bar);
+
+    const summary = document.createElement('p');
+    summary.className = 'rp-dlg-summary';
+    summary.textContent = formatProgressText(rec);
+    box.append(summary);
+
+    const controls = document.createElement('div');
+    controls.className = 'rp-dlg-controls';
+    const plusBtn = document.createElement('button');
+    plusBtn.type = 'button';
+    plusBtn.className = 'rp-dlg-btn rp-dlg-btn--plus';
+    plusBtn.textContent = `+${unit.step} ${unit.short} 推进`;
+    plusBtn.onclick = () => {
+      quickIncrement(work.id);
+      renderDialogWidget(container, work);
+    };
+    const caughtBtn = document.createElement('button');
+    caughtBtn.type = 'button';
+    caughtBtn.className = 'rp-dlg-btn';
+    caughtBtn.textContent = '追平';
+    caughtBtn.onclick = () => {
+      setStatus(work.id, 'caught');
+      renderDialogWidget(container, work);
+    };
+    const doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'rp-dlg-btn rp-dlg-btn--done';
+    doneBtn.textContent = '标记读完';
+    doneBtn.onclick = () => {
+      setStatus(work.id, 'done');
+      renderDialogWidget(container, work);
+    };
+    controls.append(plusBtn, caughtBtn, doneBtn);
+    box.append(controls);
+
+    // Collapsible manual editor
+    const edit = document.createElement('details');
+    edit.className = 'rp-dlg-edit';
+    edit.innerHTML = `
+      <summary>手动调整单位 / 章节 / 状态</summary>
+      <form class="rp-dlg-form">
+        <label>单位
+          <select name="unit">
+            <option value="chapter">章</option>
+            <option value="percent">百分比 (%)</option>
+            <option value="hour">小时</option>
+            <option value="route">分线/结局</option>
+          </select>
+        </label>
+        <label>当前进度
+          <input name="current" type="number" step="0.5" min="0" value="${rec?.current ?? 0}">
+        </label>
+        <label>总计（可选）
+          <input name="total" type="number" step="0.5" min="0" value="${rec?.total ?? (work.totalChapters || 0)}">
+        </label>
+        <label>状态
+          <select name="status">
+            <option value="unread">待读</option>
+            <option value="reading">在读</option>
+            <option value="caught">追平</option>
+            <option value="done">读完</option>
+          </select>
+        </label>
+        <div class="rp-dlg-form-actions">
+          <button type="submit" class="rp-tool-btn rp-tool-btn--primary">保存进度</button>
+        </div>
+      </form>`;
+    const form = edit.querySelector('form');
+    form.unit.value = unitKey;
+    form.status.value = rec?.status || 'reading';
+    form.onsubmit = e => {
+      e.preventDefault();
+      saveManual(work.id, {
+        unit: form.unit.value,
+        current: form.current.value,
+        total: form.total.value,
+        status: form.status.value,
+      });
+      renderDialogWidget(container, work);
+    };
+    box.append(edit);
+
+    // Vintage red-ink stamp when completed or caught up
+    if (rec && (rec.status === 'done' || rec.status === 'caught')) {
+      const stamp = document.createElement('span');
+      stamp.className = 'rp-stamp' + (isSlam && !reducedMotion() ? ' is-slam' : '');
+      stamp.textContent = rec.status === 'done' ? (rec.unit === 'route' ? '通关' : '已阅') : '追平';
+      stamp.setAttribute('aria-hidden', 'true');
+      box.append(stamp);
+    }
+  }
+
+  // ---------- Public API ----------
+  window.ArchiveReadingProgress = {
+    getMode: () => currentMode,
+    getRecord,
+    computePercent,
+    stageInfo,
+    quickIncrement,
+    setStatus,
+    saveManual,
+    matchesFilter,
+    decorateSpine,
+    renderDialogWidget,
+    openReceipt,
+    exportBackup,
+    mountHub,
+    getBadges: () => BADGES,
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountHub);
+  } else {
+    mountHub();
+  }
+})();

@@ -45,7 +45,7 @@
     let count = 0;
     cards.forEach(card => {
       const w = metadata.get(idOf(card));
-      const matches = w && (!q || window.storyTerms(w).includes(q)) && (!platform || w.platform === platform) && (!status || w.status === status) && (!rating || w.rating === rating) && [...selected].every(t=>w.tags.includes(t));
+      const matches = w && (!q || window.storyTerms(w).includes(q)) && (!platform || w.platform === platform) && (!status || w.status === status) && (!rating || w.rating === rating) && [...selected].every(t=>w.tags.includes(t)) && (!window.ArchiveReadingProgress || window.ArchiveReadingProgress.matchesFilter(w));
       card.hidden = !matches || ++count > limit;
       if(!card.hidden) card.querySelectorAll('img').forEach(img=>img.loading='eager');
     });
@@ -307,5 +307,7 @@
     limit=Math.max(12,Math.min(144,Number(params.get('limit'))||12));
     refresh();ready=true;
   }
+  window.addEventListener('archive:progress:filter', () => { limit = 12; refresh(); });
+  window.addEventListener('archive:progress:changed', e => { if (!e.detail?.workId) refresh(); });
   restore();window.addEventListener('popstate',restore);window.addEventListener('pageshow',restore);updateSaved();
 })();

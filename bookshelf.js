@@ -224,6 +224,7 @@
     dialog.querySelector('.shelf-detail-category').textContent = category(work);
     dialog.querySelector('.shelf-detail-meta').textContent = [work.platform, work.status, work.playStatus].filter(Boolean).join(' · ');
     dialog.querySelector('.shelf-detail-rating').textContent = work.rating ? `推荐指数 ${work.rating}` : '暂未评分';
+    window.ArchiveReadingProgress?.renderDialogWidget(dialog.querySelector('.shelf-detail-copy'), work);
     const tags = dialog.querySelector('.shelf-detail-tags');
     tags.replaceChildren(...(work.tags || []).map(tag => {
       const b = document.createElement('button');
@@ -282,6 +283,19 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !dialog.open) { clearTimeout(openingTimer); opener?.classList.remove('is-pulled'); }
   });
+  function syncAllProgressSpines() {
+    records.forEach(r => window.ArchiveReadingProgress?.decorateSpine(r.button, r.work.id));
+  }
+  window.addEventListener('archive:progress:changed', e => {
+    const id = e.detail?.workId;
+    if (id) {
+      const rec = records.find(r => r.work.id === id);
+      if (rec) window.ArchiveReadingProgress?.decorateSpine(rec.button, id);
+    } else {
+      syncAllProgressSpines();
+    }
+  });
   syncSpineCovers();
   render();
+  syncAllProgressSpines();
 })();
