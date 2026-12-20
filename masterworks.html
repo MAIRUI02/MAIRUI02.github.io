@@ -37,9 +37,36 @@ body[data-garden=masterworks] #masterworks .section-heading {
 }
 #masterworks .gn-number::after {flex:1;margin-right:54px}
 body[data-garden=masterworks] .gallery-dots {
-  z-index:410;pointer-events:auto;max-height:70vh;overflow-y:auto;scrollbar-width:none;padding:5px;
+  --ease:cubic-bezier(.22,.8,.26,1);
+  z-index:410;right:clamp(6px,calc(50vw - 728px),32px);gap:0;
+  pointer-events:auto;max-height:70vh;overflow-y:auto;scrollbar-width:none;
 }
-body[data-garden=masterworks] .gallery-dots__dot {flex:none}
+body[data-garden=masterworks] .gallery-dots__dot {
+  --wave:0;
+  --strength:max(var(--wave),var(--active,0));
+  flex:none;width:88px;height:34px;justify-content:flex-end;padding:0 3px;
+  color:#e6be80;opacity:calc(.54 + .46 * var(--strength));
+  transition:opacity .24s var(--ease),color .24s var(--ease);
+}
+body[data-garden=masterworks] .gallery-dots__dot::after {
+  width:12px;height:1px;border:0;border-radius:0;background:currentColor;
+  transform-origin:right;transform:scaleX(calc(1 + 2 * var(--strength)));
+  transition:transform .32s var(--ease);
+}
+body[data-garden=masterworks] .gallery-dots__dot span {
+  font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:right;
+  transform:translateX(calc(-24px * var(--strength))) scale(calc(1 + .12 * var(--strength)));
+  transition:transform .32s var(--ease);
+}
+body[data-garden=masterworks] .gallery-dots__dot.is-current {
+  --active:.68;color:#ffda91;opacity:1;
+}
+body[data-garden=masterworks] .gallery-dots__dot:is(:hover,:focus-visible) {
+  --active:1;color:#fff2cf;
+}
+body[data-garden=masterworks] .gallery-dots__dot:focus-visible {
+  outline:1px solid #ffd998;outline-offset:-2px;
+}
 #masterworks .gallery-empty {text-align:center}
 #masterworks .featured .card {display:block}
 body[data-garden=masterworks] #masterworks .card:last-child {min-height:calc(100svh - 120px)}
@@ -79,12 +106,15 @@ body[data-garden=masterworks] #masterworks .card .cover:not(.phone-banner) img {
   #masterworks .card.repo-marked .gn-more {margin:32px 78px 0 0}
   body[data-garden=masterworks] #masterworks .card .cover {order:0}
   body[data-garden=masterworks] #masterworks .archive-fav-btn {top:calc(56.25cqw + 48px)!important}
-  #masterworks .featured {width:84%;margin-left:6%}
-  body[data-garden=masterworks] .gallery-dots {display:flex;right:0;gap:6px}
-  body[data-garden=masterworks] .gallery-dots__dot {font-size:0;gap:0;padding:9px}
+  body[data-garden=masterworks] .gallery-dots {display:none}
 
 }
-@media(prefers-reduced-motion:reduce){#masterworks .card .repo-badge {transition:none}}
+@media(prefers-reduced-motion:reduce){
+  #masterworks .card .repo-badge,
+  body[data-garden=masterworks] .gallery-dots__dot,
+  body[data-garden=masterworks] .gallery-dots__dot span,
+  body[data-garden=masterworks] .gallery-dots__dot::after {transition:none}
+}
 </style></head><body data-garden="masterworks" id="top" data-archive-view="masterworks"><nav class="archive-nav" aria-label="网站导航"><a class="archive-nav__brand" href="index.html">閲読器作品記録</a><a class="archive-nav__link" data-nav-key="profile" data-tooltip="馆主档案" aria-label="馆主档案" href="profile.html"><span class="archive-nav__label">馆主档案</span></a><a class="archive-nav__link" data-nav-key="masterworks" data-tooltip="私心神作" aria-label="私心神作" href="masterworks.html"><span class="archive-nav__label">私心神作</span></a><a class="archive-nav__link" data-nav-key="works" data-tooltip="作品一览" aria-label="作品一览" href="works.html"><span class="archive-nav__label">作品一览</span></a><a class="archive-nav__link" data-nav-key="hp" data-tooltip="霍格沃茨特快" aria-label="霍格沃茨特快" href="hogwarts.html"><span class="archive-nav__label">霍格沃茨特快</span></a><a class="archive-nav__link" data-nav-key="celebrity" data-tooltip="真人区" aria-label="真人区" href="celebrity.html"><span class="archive-nav__label">真人区</span></a><a class="archive-nav__link" data-nav-key="draw" data-tooltip="抽一部" aria-label="抽一部" href="random.html"><span class="archive-nav__label">抽一部</span></a><a class="archive-nav__link" data-nav-key="search" data-tooltip="搜索" aria-label="搜索" href="search.html"><span class="archive-nav__label">搜索</span></a></nav><main class="archive-page archive-page--masterworks"><section id="masterworks" class="shelves masterpiece-gallery"><div class="section-heading"><img class="gallery-scene" alt="" src="assets/banners/masterworks/masterworks_banner.png" fetchpriority="high"><p class="kicker">CURATED SHELF</p><h2>独属于我的蒙娜丽莎，<br>我早已遇见</h2></div><div class="grid featured"></div></section></main>
 <footer>閲読器作品記録 · 个人维护的互动作品 Repo 档案馆</footer>
 <script src="works-data.js"></script>
@@ -172,7 +202,29 @@ document.querySelectorAll("#masterworks .gilt").forEach(frame => {
   frame.replaceWith(frame.querySelector(".cover"));
 });
 const dots = document.querySelector("#masterworks .gallery-dots");
-if (dots) document.body.append(dots);
+if (dots) {
+  document.body.append(dots);
+  const ticks = Array.from(dots.children);
+  for (const tick of ticks) {
+    const label = document.createElement("span");
+    label.textContent = tick.textContent;
+    tick.replaceChildren(label);
+  }
+  // 用指针到每行中心的距离控制波幅，刻度右端和点击区域保持固定。
+  dots.addEventListener("pointermove", event => {
+    if (event.pointerType === "touch") return;
+    const first = ticks[0].getBoundingClientRect();
+    const position = (event.clientY - first.top) / first.height - .5;
+    ticks.forEach((tick, index) => {
+      const distance = Math.abs(index - position);
+      const wave = Math.max(0, 1 - distance / 2.5);
+      tick.style.setProperty("--wave", wave * wave * (3 - 2 * wave));
+    });
+  });
+  dots.addEventListener("pointerleave", () => {
+    for (const tick of ticks) tick.style.removeProperty("--wave");
+  });
+}
 document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.classList.remove("garden-loading");
 }, {once:true});
