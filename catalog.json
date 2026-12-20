@@ -1,12 +1,38 @@
 {
-  "request": "b444cafc-7892-41be-a548-45a430cd4a7a",
-  "time": "2026-12-20T04:17:06.264Z",
+  "request": "",
+  "time": "2026-12-20T04:19:51.355Z",
   "works": {
+    "work-030": {
+      "name": "《请月垂怜》",
+      "platform": "橙光",
+      "candidates": [],
+      "status": "no-match"
+    },
+    "work-032": {
+      "name": "《饭饭之交》",
+      "platform": "橙光",
+      "candidates": [],
+      "status": "no-match"
+    },
+    "work-067": {
+      "name": "《处女之死》⚠️🈲nzd",
+      "platform": "橙光",
+      "candidates": [],
+      "status": "no-match"
+    },
     "work-127": {
       "name": "《人狼村之谜》",
       "platform": "Steam",
-      "candidates": [],
-      "status": "no-match"
+      "candidates": [
+        {
+          "manual": false,
+          "name": "人狼村之谜",
+          "app": 648100,
+          "file": "work-127-0.jpg",
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/648100/library_600x900_2x.jpg"
+        }
+      ],
+      "status": "ok"
     },
     "work-128": {
       "name": "《洞石火》",
