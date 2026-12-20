@@ -289,6 +289,48 @@
     saveMeta(meta);
   }
 
+  // ---------- Audio Manager ----------
+  const AUDIO_BASE = 'assets/audio/';
+  const AUDIO_CONFIG = {
+    tick: { file: 'tick.mp3', volume: 0.28 },
+    badge: { file: 'badge.mp3', volume: 0.38 },
+    stamp: { file: 'stamp.mp3', volume: 0.35 },
+    challenge: { file: 'challenge.mp3', volume: 0.4 },
+    undo: { file: 'undo.mp3', volume: 0.25 },
+  };
+  const audioPool = {};
+  function isSoundEnabled() {
+    return getMeta().sound !== false;
+  }
+  function setSoundEnabled(on) {
+    const m = getMeta();
+    m.sound = Boolean(on);
+    saveMeta(m);
+    const btn = hubEl?.querySelector('[data-rp-sound]');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(m.sound));
+      btn.textContent = m.sound ? '音效开' : '已静音';
+      btn.title = m.sound ? '点击静音阅读反馈音效' : '点击开启阅读反馈音效';
+    }
+  }
+  function playSound(key) {
+    if (!isSoundEnabled()) return;
+    const cfg = AUDIO_CONFIG[key];
+    if (!cfg) return;
+    try {
+      let audio = audioPool[key];
+      if (!audio) {
+        audio = new Audio(AUDIO_BASE + cfg.file);
+        audio.preload = 'auto';
+        audioPool[key] = audio;
+      }
+      audio.volume = cfg.volume;
+      audio.currentTime = 0;
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+  }
+
   function checkAndUnlockBadges(silent = false) {
     const stats = computeStats();
     const unlocked = getUnlockedBadges();
@@ -303,11 +345,12 @@
       saveUnlockedBadges(unlocked);
       if (!silent) {
         const first = newlyUnlocked[0];
+        playSound('badge');
         showToast(
           newlyUnlocked.length === 1
             ? `解锁新徽章「${first.name}」`
             : `解锁 ${newlyUnlocked.length} 枚新徽章：「${first.name}」等`,
-          { badgeImg: ASSET_BASE + first.img, duration: 3600 }
+          { badgeImg: ASSET_BASE + first.img, duration: 4000, achievement: true }
         );
       }
     }
@@ -368,6 +411,9 @@
     if (crossedStage) lastSlamWorkId = workId;
 
     const unlocked = checkAndUnlockBadges(false);
+    if (!unlocked.length) {
+      playSound(slam || (nextRec && (nextRec.status === 'done' || nextRec.status === 'caught') && nextStage !== prevStage) ? 'stamp' : 'tick');
+    }
     emitChange(switching ? null : workId, today);
     if (switching) updateHubFull();
     else updateHubIncremental(today);
@@ -389,6 +435,7 @@
     if (prevLogVal <= 0) delete log[dateKey];
     else log[dateKey] = prevLogVal;
     saveLogMap(log);
+    playSound('undo');
     emitChange(workId, dateKey);
     updateHubIncremental(dateKey);
     showToast('已撤销上一次操作', { duration: 1800 });
@@ -482,6 +529,7 @@
       document.body.append(toastEl);
     }
     toastEl.replaceChildren();
+    toastEl.classList.toggle('is-achievement', Boolean(opts.achievement || opts.badgeImg));
     if (opts.badgeImg) {
       const img = document.createElement('img');
       img.className = 'rp-toast-badge';
@@ -993,6 +1041,7 @@
             <button type="button" class="rp-mode-btn" data-mode="owner" aria-pressed="false">馆主记录</button>
           </div>
           <button type="button" class="rp-tool-btn rp-tool-btn--primary" data-rp-receipt>生成小票</button>
+          <button type="button" class="rp-tool-btn" data-rp-sound aria-pressed="true" title="点击静音阅读反馈音效">音效开</button>
           <button type="button" class="rp-tool-btn" data-rp-export>导出备份<span class="rp-backup-dot" hidden title="建议定期导出本地备份"></span></button>
           <button type="button" class="rp-tool-btn" data-rp-import>导入</button>
         </div>
@@ -1043,7 +1092,9 @@
 
     hubEl.querySelectorAll('.rp-mode-btn').forEach(btn => {
       btn.onclick = () => {
-        currentMode = btn.dataset.mode === 'owner' ? 'owner' : 'visitor';
+        const nextMode = btn.dataset.mode === 'owner' ? 'owner' : 'visitor';
+        if (nextMode !== currentMode) playSound('undo');
+        currentMode = nextMode;
         const m = getMeta();
         m.mode = currentMode;
         saveMeta(m);
@@ -1052,6 +1103,17 @@
       };
     });
     hubEl.querySelector('[data-rp-receipt]').onclick = openReceipt;
+    const soundBtn = hubEl.querySelector('[data-rp-sound]');
+    if (soundBtn) {
+      soundBtn.setAttribute('aria-pressed', String(isSoundEnabled()));
+      soundBtn.textContent = isSoundEnabled() ? '音效开' : '已静音';
+      soundBtn.title = isSoundEnabled() ? '点击静音阅读反馈音效' : '点击开启阅读反馈音效';
+      soundBtn.onclick = () => {
+        const next = !isSoundEnabled();
+        setSoundEnabled(next);
+        if (next) playSound('tick');
+      };
+    }
     hubEl.querySelector('[data-rp-export]').onclick = exportBackup;
     hubEl.querySelector('[data-rp-import]').onclick = triggerImport;
 
@@ -1241,6 +1303,9 @@
     openReceipt,
     exportBackup,
     mountHub,
+    playSound,
+    setSoundEnabled,
+    isSoundEnabled,
     getBadges: () => BADGES,
   };
 
