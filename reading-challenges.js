@@ -228,11 +228,42 @@
       const title = document.createElement('h4');
       title.className = 'rc-card-name';
       title.textContent = ch.title;
+      title.title = '双击可修改名称';
       const tag = document.createElement('span');
       tag.className = 'rc-source-tag';
       tag.textContent = sourceLabel(ch.source);
       head.append(title, tag);
       card.append(head);
+
+      const startRename = () => {
+        if (head.querySelector('.rc-name-input')) return;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'rc-name-input';
+        input.value = ch.title;
+        input.maxLength = 60;
+        input.setAttribute('aria-label', '修改挑战名称');
+        let finished = false;
+        const finish = (save) => {
+          if (finished) return;
+          finished = true;
+          const next = input.value.trim();
+          if (save && next && next !== ch.title) {
+            ch.title = next;
+            saveChallenges(list);
+          }
+          render();
+        };
+        input.onkeydown = (ev) => {
+          if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
+          else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+        };
+        input.onblur = () => finish(true);
+        title.replaceWith(input);
+        input.focus();
+        input.select();
+      };
+      title.ondblclick = startRename;
 
       const meta = document.createElement('div');
       meta.className = 'rc-meta';
@@ -294,6 +325,16 @@
       }
       actions.append(left);
 
+      const right = document.createElement('div');
+      right.className = 'rc-right-actions';
+
+      const renameBtn = document.createElement('button');
+      renameBtn.type = 'button';
+      renameBtn.className = 'rp-tool-btn';
+      renameBtn.textContent = '改名';
+      renameBtn.onclick = startRename;
+      right.append(renameBtn);
+
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'rp-tool-btn';
@@ -303,7 +344,8 @@
         saveChallenges(getChallenges().filter(x => x.id !== ch.id));
         render();
       };
-      actions.append(delBtn);
+      right.append(delBtn);
+      actions.append(right);
       card.append(actions);
 
       if (isOpen) {
