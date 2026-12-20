@@ -852,7 +852,8 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
             <label id="notesLabel">安利寄语与评述正文 <small>空行键入 / 插入内容块 · Ctrl + Enter 退出当前块</small></label>
             <div class="desk-line"><select aria-label="手记模板" id="templatePick"></select>
               <button class="studio-btn" type="button" id="insertTemplate">插入模板</button>
-              <button class="studio-btn" type="button" id="spoiler">插入剧透</button></div>
+              <button class="studio-btn" type="button" id="spoiler">插入剧透</button>
+              <button class="studio-btn" type="button" id="importNotionBtn">导入 Notion</button></div>
             <details id="photoPanel"><summary>手记图库 · 多图上传与排序</summary>
             <p>自动压缩至最长边 1920 像素，GIF 保留原图。可拖动排序或点前移、后移。</p>
             <input id="multiPhotos" type="file" multiple accept="image/*"><div id="imageList"></div></details>
@@ -967,7 +968,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
 
   <link rel="stylesheet" href="play-notes.css">
   <script src="garden-covers.js"></script>
-  <link rel="stylesheet" href="studio-desk.css?v=cover7">
+  <link rel="stylesheet" href="studio-desk.css?v=cover8">
   <script src="studio-online.js?v=cover7"></script>
   <script src="play-notes.js?v=desk1"></script>
   <script src="studio-core.js?v=cover7"></script>
@@ -975,6 +976,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
   <script src="studio-tools.js"></script>
   <script src="studio-cover-import.js?v=20261220"></script>
   <script src="studio-cover-batch.js?v=7"></script>
+  <script src="studio-notion-import.js?v=1"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -1442,6 +1444,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
       const detailInputs = ['originCoverUrl','sourceUrl','sourceId','wordCount','currentChapter','totalChapters','era','originalRoles','playablePeople'];
       let editingId = null,opening=false;
       const notes = mountNotes(document.getElementById('notes'));
+      $id('importNotionBtn').onclick = () => window.StudioNotionImport?.open({ notes, toast: showToast });
       document.getElementById('resetBtn').addEventListener('click', () => {
         ++coverLoadSequence; coverProcessing=false; drafts.discard(); selectedTags=[]; renderSelectedTags(); notes.reset();
         library.images(); $id('duplicate').textContent='';setTimeout(updatePreviewTransform,0);
