@@ -1,25 +1,7 @@
 {
-  "request": "",
-  "time": "2026-12-20T04:03:01.830Z",
+  "request": "53212d6c-8a1d-41fc-b054-07c02c0f11c4",
+  "time": "2026-12-20T04:05:24.042Z",
   "works": {
-    "work-030": {
-      "name": "《请月垂怜》",
-      "platform": "橙光",
-      "candidates": [],
-      "status": "no-match"
-    },
-    "work-032": {
-      "name": "《饭饭之交》",
-      "platform": "橙光",
-      "candidates": [],
-      "status": "no-match"
-    },
-    "work-067": {
-      "name": "《处女之死》⚠️🈲nzd",
-      "platform": "橙光",
-      "candidates": [],
-      "status": "no-match"
-    },
     "work-127": {
       "name": "《人狼村之谜》",
       "platform": "Steam",
@@ -42,19 +24,6 @@
           "app": 2738080,
           "file": "work-128-0.jpg",
           "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2738080/library_600x900_2x.jpg"
-        }
-      ],
-      "status": "ok"
-    },
-    "work-132": {
-      "name": "《完结❤修仙学院有只妖》",
-      "platform": "橙光",
-      "candidates": [
-        {
-          "name": "完结❤修仙学院有只妖",
-          "author": "配音小夏",
-          "file": "work-132-0.jpg",
-          "url": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg"
         }
       ],
       "status": "ok"
