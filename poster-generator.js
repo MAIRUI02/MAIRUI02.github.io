@@ -71,9 +71,9 @@
     }
     let map={};
     try{const r=await fetch(root+'new-cover-mapping.json',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(r.ok)map=await r.json()}catch{}
-    const [background,flower,seal,stars,tapeArt,clipArt,oval,...covers]=await Promise.all([
-      loadImage(root+'assets/favorites/favoriteslibrary_card_bg.png'),
-      ...['05','04','08','03','09','01'].map(n=>loadImage(root+'assets/favorites/stickers_cut_v2/sticker_'+n+'.webp')),
+    const [background,art,...covers]=await Promise.all([
+      loadImage(root+'assets/favorites/favoriteslibrary_card_bg.jpg'),
+      Promise.all(Array.from({length:14},(_,i)=>loadImage(root+'assets/favorites/stickers_cut_v2/sticker_'+String(i+1).padStart(2,'0')+'.png'))),
       ...list.map(async w=>{
         const file=map[w.id]?.file;
         const fallback=window.gardenCover?.(w.id);
@@ -81,6 +81,7 @@
         return (src&&await loadImage(src)) || await loadImage(root+'assets/covers/'+w.id+'.png') || await loadImage(root+'assets/covers/'+w.id+'.jpg')
       })
     ]);
+    const [oval,tag,tape,wax,flower,clip,leaves,stars,angled,solid,hollow,heart,stamp,tiny]=art;
     const line=(x,y,x2,y2,color='#d7c7b2',lineWidth=1)=>{ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()};
     const imageFit=(img,x,y,w,h,angle=0)=>{
       if(!img)return;
@@ -102,22 +103,21 @@
     ctx.fillStyle='#322b24';ctx.font='bold 43px "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('我的心选清单',pad,117);
     ctx.fillStyle='#5a6251';ctx.font='24px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';
     ctx.fillText('共 '+favoritesList.length+' 部'+(pages>1?' · 第 '+(page+1)+' / '+pages+' 页':''),pad,166);
-    // Date label, like a small library checkout ticket.
-    ctx.fillStyle='#f6ebd9';ctx.fillRect(pad,184,235,38);ctx.strokeStyle='#bfab92';ctx.strokeRect(pad,184,235,38);
-    ctx.fillStyle='#7e6653';ctx.font='19px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText('整理于 '+new Date().toLocaleDateString('zh-CN'),pad+10,210);
-    if(flower)imageFit(flower,width-226,32,174,200,0.09);
-    else {ctx.fillStyle='#8b7658';ctx.font='32px serif';ctx.fillText('✧',width-92,82)}
-    imageFit(stars,307,55,90,90,-.09);
-    const tape=(x,y)=>{
-      if(tapeArt)return imageFit(tapeArt,x-48,y-27,96,76,-.2);
-      ctx.save();ctx.translate(x,y);ctx.rotate(-.13);ctx.globalCompositeOperation='multiply';ctx.fillStyle='#c6aa7790';ctx.fillRect(-43,-12,86,24);
-      for(let i=-38;i<41;i+=12)line(i,-12,i+7,12,'#f6e5bd90',4);ctx.restore()
-    };
-    const clip=(x,y)=>{
-      if(clipArt)return imageFit(clipArt,x-32,y-34,80,80,.08);
-      ctx.save();ctx.translate(x,y);ctx.rotate(-.15);ctx.strokeStyle='#997943';ctx.lineWidth=4;
-      roundRect(ctx,-12,-24,24,65,12);ctx.stroke();roundRect(ctx,-5,-16,10,48,5);ctx.stroke();ctx.restore()
-    };
+    // Keep the date inside the printable part of the stamp or tag.
+    const date=new Date(), useTag=tag && (page%2 || !stamp);
+    if(useTag){ctx.save();ctx.beginPath();ctx.rect(428,18,74,212);ctx.clip();imageFit(tag,422,18,90,212);ctx.restore()}
+    else {ctx.save();ctx.beginPath();ctx.rect(375,48,174,159);ctx.clip();imageFit(stamp,375,33,174,174);ctx.restore();}
+    ctx.save();ctx.textAlign='center';ctx.fillStyle='#644332';
+    ctx.font='bold 19px Georgia,serif';
+    const cx=useTag?467:462,cy=useTag?188:120;
+    if(useTag)ctx.font='bold 15px Georgia,serif';ctx.fillText(String(date.getFullYear()),cx,cy-5);
+    ctx.font=useTag?'bold 15px Georgia,serif':'bold 20px Georgia,serif';
+    ctx.fillText(String(date.getMonth()+1).padStart(2,'0')+' / '+String(date.getDate()).padStart(2,'0'),cx,cy+21);
+    ctx.restore();
+    imageFit(flower,546,24,156,200,.09);
+    imageFit(stars,302,59,76,76,.08);
+    imageFit([solid,hollow,heart,tiny][page%4],282,119,45,45,-.1);
+    const fasteners=[tape,clip,leaves,angled];
     for(let i=0;i<list.length;i++){
       const item=list[i],y=header+i*(rowHeight+gap),x=pad,w=width-2*pad;
       // Individual lending slip with a discreet paper shadow.
@@ -125,14 +125,24 @@
       ctx.fillStyle='#fffaf0';ctx.fillRect(x,y,w,rowHeight);ctx.strokeStyle='#dac9b3';ctx.lineWidth=1.5;ctx.strokeRect(x,y,w,rowHeight);
       line(x+194,y+16,x+194,y+rowHeight-16,'#dfd0bb');
       const px=x+18,py=y+21,pw=154,ph=181;
-      ctx.save();ctx.shadowColor='#392b1d30';ctx.shadowBlur=6;ctx.shadowOffsetY=3;ctx.fillStyle='#fffdf6';ctx.fillRect(px,py,pw,ph);ctx.restore();
-      const ix=px+6,iy=py+6,iw=pw-12,ih=ph-15,img=covers[i];
+      ctx.save();ctx.shadowColor='#392b1d30';ctx.shadowBlur=9;ctx.shadowOffsetY=4;ctx.fillStyle='#fffdf6';ctx.fillRect(px,py,pw,ph);ctx.restore();
+      const ix=px+4,iy=py+4,iw=pw-8,ih=ph-8,img=covers[i];
       ctx.fillStyle='#e9dfcc';ctx.fillRect(ix,iy,iw,ih);
       if(img){
         const ratio=Math.max(iw/img.naturalWidth,ih/img.naturalHeight),sw=iw/ratio,sh=ih/ratio;
         ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,ix,iy,iw,ih);
       }else{ctx.fillStyle='#8b7964';ctx.font='20px "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.textAlign='center';ctx.fillText('待补封面',ix+iw/2,iy+ih/2)}
-      if(i%2)clip(px+12,py+12);else tape(px+46,py+2);
+      const k=i%4;
+      if(fasteners[k]){
+        ctx.save();
+        const fx=k%2?px+pw-50:px-17,fy=py-25;
+        ctx.translate(fx+34,fy+35);ctx.rotate(k%2 ? .1 :-Math.PI/18);
+        // The original cutouts include small remnants at the edges.
+        ctx.beginPath();ctx.rect(-35,k===2?-30:-35,70,70);ctx.clip();
+        const f=fasteners[k],r=Math.min(68/f.naturalWidth,70/f.naturalHeight);
+        ctx.drawImage(f,-f.naturalWidth*r/2,-f.naturalHeight*r/2,f.naturalWidth*r,f.naturalHeight*r);
+        ctx.restore();
+      }
       const tx=x+212,mw=w-232;ctx.textAlign='left';
       ctx.fillStyle='#776657';ctx.font='22px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText(truncateText(ctx,[item.platform||'同人',item.status].filter(Boolean).join(' · '),mw),tx,y+42);
       ctx.fillStyle='#352b23';ctx.font='bold 30px "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';
@@ -147,7 +157,8 @@
     const fy=height-footer;line(pad,fy+14,width-pad,fy+14,'#9f8b71',1.5);
     ctx.fillStyle='#65584b';ctx.textAlign='left';ctx.font='bold 24px "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('閲読器作品記録 · 访客私人心选',pad,fy+72);
     ctx.font='20px Georgia, serif';ctx.fillStyle='#8a7968';ctx.fillText('keyanrenshi.xyz',pad,fy+108);
-    imageFit(page%2 ? oval||seal : seal||oval,width-192,fy+16,160,129,-Math.PI/15);
+    ctx.save();ctx.globalAlpha=.58;imageFit(oval,437,fy+34,146,97,-.09);ctx.restore();
+    ctx.save();ctx.beginPath();ctx.rect(568,fy+13,134,121);ctx.clip();imageFit(wax,568,fy+13,134,132,-Math.PI/15);ctx.restore();
     const png=canvas.toDataURL('image/png');if(png==='data:,')throw Error('设备不支持此画布大小');return png;
   }
 
