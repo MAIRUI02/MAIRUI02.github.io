@@ -966,11 +966,10 @@ body[data-archive-view="favorites"]:is([data-garden],body) .favorites-page-heade
 body[data-archive-view="favorites"] .favorites-hero__kicker{color:#844544}
 body[data-archive-view="favorites"] .favorites-hero__badge{color:#6d3734;background:#eadbd0;border:1px solid #c9aea0}
 body[data-archive-view="favorites"] .fav-journal-flower,
-body[data-archive-view="favorites"] :is(.fav-empty-frame,.fav-empty-flower,.fav-journal-fastener){mix-blend-mode:multiply;pointer-events:none;user-select:none}
+body[data-archive-view="favorites"] :is(.fav-empty-frame,.fav-empty-flower){mix-blend-mode:multiply;pointer-events:none;user-select:none}
 body[data-archive-view="favorites"] .fav-journal-flower{position:absolute;right:24px;bottom:7px;width:clamp(58px,11.2vw,112px);height:70%;object-fit:contain;opacity:.65;transform:rotate(6deg);z-index:-1}
 body[data-archive-view="favorites"] #fav-poster-btn{color:#fff9ee;background:#763e3a;border-color:#763e3a;font-weight:600}
-body[data-archive-view="favorites"] #fav-catalog .fav-journal-card{position:relative;isolation:isolate;min-width:0;overflow:hidden}
-body[data-archive-view="favorites"] .fav-journal-fastener{position:absolute;z-index:4;display:block}
+body[data-archive-view="favorites"] #fav-catalog .fav-journal-card{position:relative;isolation:isolate;min-width:0;overflow:visible}
 #fav-empty-view{
   box-sizing:border-box;width:100%;max-width:560px;margin:0 auto;overflow:hidden;
   padding:28px clamp(14px,4vw,36px) 34px;border:1px solid #dfd5c7;border-radius:12px;
@@ -1014,11 +1013,29 @@ body[data-archive-view="favorites"] .favorites-controls .favorites-controls__lef
  #fav-empty-view .favorites-empty-view__actions{gap:8px}
  #fav-empty-view .favorites-empty-view__link{padding:9px 12px}
 }
-#fav-catalog .journal-mount{overflow:hidden;position:absolute;top:0;left:1%;width:clamp(42px,22%,84px);aspect-ratio:1;z-index:8;isolation:isolate;pointer-events:none;user-select:none;transform:rotate(-10deg)}
-#fav-catalog .journal-mount::before{content:"";position:absolute;inset:14% 13% 16%;background:#fff9ec;clip-path:polygon(0 0,97% 1%,93% 50%,100% 99%,5% 98%,8% 55%);filter:opacity(.91)}
-#fav-catalog .fav-journal-card:nth-child(even) .journal-mount{left:auto;right:45px;transform:rotate(7deg);width:clamp(37px,18%,68px)}
-#fav-catalog .fav-journal-card:nth-child(even) .journal-mount::before{inset:0;background:radial-gradient(ellipse at 50% 39%,#fff9ec 5%,#fff9ecaa 38%,transparent 70%);clip-path:none}
-#fav-catalog .journal-mount .fav-journal-fastener{inset:0;width:100%;height:100%;object-fit:contain}
-body[data-archive-view="favorites"] :is(.journal-stars,.fav-journal-flower,.fav-empty-frame,.fav-smile,.fav-empty-flower,.fav-journal-fastener){mix-blend-mode:multiply;pointer-events:none;user-select:none}
+body[data-archive-view="favorites"] :is(.journal-stars,.fav-journal-flower,.fav-empty-frame,.fav-smile,.fav-empty-flower){mix-blend-mode:multiply;pointer-events:none;user-select:none}
 
-.favorites-page :is(.journal-stars,.fav-journal-flower,.fav-empty-frame,.fav-smile,.fav-empty-flower,.fav-journal-fastener){filter:drop-shadow(0 2px 3px rgba(90,70,50,.12))}
+.favorites-page :is(.journal-stars,.fav-journal-flower,.fav-empty-frame,.fav-smile,.fav-empty-flower){filter:drop-shadow(0 2px 3px rgba(90,70,50,.12))}
+
+/* Keep the photo crop intact; only the shelf bounds horizontal overflow. */
+.favorites-page > .shelves { overflow-x:clip; overflow-y:visible; }
+#fav-catalog:not(:empty) { padding-top:24px; overflow:visible; }
+#fav-catalog .fav-journal-card > .fav-journal-fastener {
+  position:absolute; display:block; z-index:2;
+  pointer-events:none; user-select:none; mix-blend-mode:normal;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));
+  width:clamp(56px,6vw,68px); height:auto;
+  top:-14px; left:-10px; transform:rotate(-28deg); opacity:.92;
+}
+#fav-catalog .fav-journal-card:nth-child(even) > .fav-journal-fastener {
+  top:-16px; left:50%; transform:translateX(-50%);
+  width:auto; height:clamp(38px,4vw,44px); opacity:.96;
+}
+@media(max-width:400px) {
+  #fav-catalog .fav-journal-card:nth-child(even) > .fav-journal-fastener {
+    left:min(50%,calc(100% - 68px));
+  }
+}
+@media(max-width:300px){
+  body[data-garden] #fav-catalog {grid-template-columns:minmax(0,1fr)}
+}
