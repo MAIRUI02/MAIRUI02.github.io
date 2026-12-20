@@ -20,11 +20,15 @@
     <a data-page="index" href="${home}">首页</a>
     <a data-page="works" href="${home}#works">作品库</a>
     <a data-page="masterworks" href="${base}masterworks.html">殿堂级</a>
-    <details class="gn-sections"><summary>分区专栏</summary><div>
+    <div class="gn-sections">
+      <button type="button" class="gn-trigger" aria-expanded="false" aria-controls="gn-panel">分区专栏</button>
+      <div id="gn-panel" inert><div class="gn-options">
+      <span class="gn-glide" aria-hidden="true"></span>
       <a data-page="hogwarts" href="${base}hogwarts.html">霍格沃茨特快<small>按学院和世代选故事</small></a>
       <a data-page="celebrity" href="${base}celebrity.html">真人区<small>人物与团体索引</small></a>
       <a href="${home}#topics">专题预告</a>
-    </div></details>
+      </div></div>
+    </div>
     <a data-page="profile" href="${base}profile.html">关于馆主</a>
   </nav>
   <a data-page="search" href="${base}search.html" aria-label="故事检索室" class="gn-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a>
@@ -33,10 +37,58 @@
   const old=$('.room-header,nav.archive-nav,nav.top');
   if(old)old.replaceWith(nav);else body.prepend(nav);
   const menu=$('.gn-menu'), sections=$('.gn-sections');
-  function close(){nav.classList.remove('expanded');menu.setAttribute('aria-expanded','false');sections.open=false}
-  menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('expanded'));
+  const trigger=$('.gn-trigger'), panel=$('#gn-panel'), options=$('.gn-options'), glide=$('.gn-glide');
+  const desktop=matchMedia('(min-width:956px)');
+  let leaveTimer;
+  options.querySelectorAll('a').forEach((item,i)=>item.style.setProperty('--delay',35+i*42+'ms'));
+  function moveGlide(item){
+    if(item){
+      glide.style.transform='translateY('+item.offsetTop+'px)';
+      glide.style.height=item.offsetHeight+'px';
+    }
+    glide.classList.toggle('visible',!!item);
+  }
+  function setSections(open){
+    clearTimeout(leaveTimer);
+    trigger.setAttribute('aria-expanded',String(open));
+    panel.inert=!open;
+    moveGlide(open ? options.querySelector('[aria-current]') : null);
+  }
+  sections.addEventListener('pointerenter',e=>{
+    if(desktop.matches && e.pointerType==='mouse')setSections(true);
+  });
+  sections.addEventListener('pointerleave',()=>{
+    if(desktop.matches && !sections.querySelector(':focus-visible')){
+      leaveTimer=setTimeout(()=>setSections(false),110);
+    }
+  });
+  sections.addEventListener('focusin',e=>{
+    clearTimeout(leaveTimer);
+    if(e.target===trigger && trigger.matches(':focus-visible'))setSections(true);
+    else if(e.target.matches('a'))moveGlide(e.target);
+  });
+  sections.addEventListener('focusout',e=>{
+    if(!sections.contains(e.relatedTarget))setSections(false);
+  });
+  // 桌面鼠标移入已经展开，紧接着的单击不应把菜单关掉。
+  trigger.onclick=e=>setSections(panel.inert || (desktop.matches && e.pointerType==='mouse'));
+  options.addEventListener('pointerover',e=>{
+    const item=e.target.closest('a');
+    if(item)moveGlide(item);
+  });
+  options.addEventListener('pointerleave',()=>moveGlide(options.querySelector('a:focus-visible') || options.querySelector('[aria-current]')));
+  function close(){nav.classList.remove('expanded');menu.setAttribute('aria-expanded','false');setSections(false)}
+  menu.onclick=()=>{
+    if(nav.classList.contains('expanded'))close();
+    else {nav.classList.add('expanded');menu.setAttribute('aria-expanded','true')}
+  };
+  desktop.addEventListener('change',close);
   document.addEventListener('click',e=>{if(!nav.contains(e.target)||e.target.closest('a'))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(sections.open||nav.classList.contains('expanded'))){const dest=sections.open?sections.querySelector('summary'):menu;close();dest.focus()}});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    if(!panel.inert){trigger.focus();setSections(false)}
+    else if(nav.classList.contains('expanded')){close();menu.focus()}
+  });
   function highlight(){
     const current=page==='index'&&location.hash==='#works'?'works':page;
     nav.querySelectorAll('[data-page]').forEach(a=>a.dataset.page===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
