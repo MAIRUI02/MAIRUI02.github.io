@@ -48,15 +48,19 @@ async function orange(page,name){
     name:el.innerText,author:el.parentElement.parentElement.querySelector('.bottom-author')?.innerText||'',
     urls:[el.parentElement.querySelector('.work-img img')?.src]
   })))
-  return cards.filter(c=>c.urls[0]&&norm(c.name)===norm(name)).slice(0,4)
+  const matches=cards.filter(c=>c.urls[0]&&norm(c.name)===norm(name))
+  return [...new Map(matches.map(c=>[c.urls[0],c])).values()].slice(0,4)
 }
 async function run(){
   const works=readWorks(fs.readFileSync('works-data.js','utf8'))
   const mapping=JSON.parse(fs.readFileSync('new-cover-mapping.json','utf8'))
-  const pending=works.filter(w=>w.platform==='Steam'||!/-66rpg\./i.test(mapping[w.id]?.file||''))
+  const event=process.env.GITHUB_EVENT_NAME==='repository_dispatch'?JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')).client_payload:null
+  const initial=process.env.GITHUB_EVENT_NAME==='push'&&JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')).commits.some(c=>[...c.modified,...c.added].includes('scripts/cover-catalog.cjs'))
+  const ids=new Set(event?.ids?.slice(0,24)||[])
+  const pending=event?works.filter(w=>ids.has(w.id)):works.filter(w=>w.platform==='Steam'||(initial&&norm(w.name)==='完结❤修仙学院有只妖')||!/-66rpg\./i.test(mapping[w.id]?.file||''))
   fs.mkdirSync('output',{recursive:true})
   let browser,page
-  const report={time:new Date().toISOString(),works:{}}
+  const report={request:event?.request||'',time:new Date().toISOString(),works:{}}
   try{
     for(const w of pending.slice(0,24)){
       const item=report.works[w.id]={name:w.name,platform:w.platform,candidates:[]}

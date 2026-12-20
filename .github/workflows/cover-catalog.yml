@@ -6,6 +6,8 @@ on:
       - 'works-data.js'
       - 'scripts/cover-catalog.cjs'
       - '.github/workflows/cover-catalog.yml'
+  repository_dispatch:
+    types: [cover-search]
   workflow_dispatch:
 permissions:
   contents: read

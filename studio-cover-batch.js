@@ -51,8 +51,8 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
   panel.ontoggle=()=>{if(panel.open&&!busy)draw()}
   panel.className='coverBatch'
   panel.innerHTML='<summary>批量获取封面 · 易次元 / 橙光 / Steam</summary>'+
-    '<p>在官网打开书架、收藏或作品列表，滚动加载图片。用 Edge 按 Ctrl + S，选择「网页，单个文件」(.mhtml)，可一次导入多页。漏配时点击「从本页选图」。网页留在本机。</p>'+
-    '<div class="cbBar"><select aria-label="封面平台"><option>易次元</option><option>橙光</option><option>Steam</option></select><a target="_blank" rel="noopener noreferrer">打开官网 ↗</a><button type="button" data-act="load">导入整页</button><input type="file" hidden multiple accept=".mhtml,.mht"><button type="button" data-act="steam">获取 Steam 封面</button><label><input type="checkbox" data-act="all"> 显示已处理</label></div>'+
+    '<p>橙光和 Steam 可联网查找，结果须勾选后才会发布。易次元请导入整页。在官网打开书架、收藏或作品列表，滚动加载图片。用 Edge 按 Ctrl + S，选择「网页，单个文件」(.mhtml)，可一次导入多页。漏配时点击「从本页选图」。网页留在本机。</p>'+
+    '<div class="cbBar"><select aria-label="封面平台"><option>易次元</option><option>橙光</option><option>Steam</option></select><a target="_blank" rel="noopener noreferrer">打开官网 ↗</a><button type="button" data-act="load">导入整页</button><input type="file" hidden multiple accept=".mhtml,.mht"><button type="button" data-act="online">联网查找封面</button><button type="button" data-act="latest">读取最近一批</button><button type="button" data-act="steam">Steam 快速获取</button><label><input type="checkbox" data-act="all"> 显示已处理</label></div>'+
     '<p role="status"></p><div class="cbList"></div><div class="cbBar"><button type="button" data-act="pick">勾选唯一匹配</button><button type="button" data-act="clear">取消勾选</button><button type="button" data-act="save"></button></div><p>左侧为现有封面，右侧为候选。请核对同名作品和图片内容。保存后公开显示，封面居中、缩放恢复为 100%。</p>'
   const style=document.createElement('style')
   style.textContent='.coverBatch{border:1px solid #99857055;padding:16px;border-radius:12px;margin-bottom:20px}.coverBatch summary{cursor:pointer;font-weight:700}.coverBatch .cbBar,.coverBatch .cbRow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.coverBatch .cbRow{padding:12px 0;border-top:1px solid #99857044}.coverBatch .cbInfo{flex:1 1 160px;overflow-wrap:anywhere}.coverBatch .cbList{max-height:55vh;overflow:auto;margin:12px 0}.coverBatch img{width:82px;height:112px;object-fit:contain;background:#8881}.coverBatch input[type=checkbox]{width:auto}.coverBatch [hidden]{display:none!important}.coverBatch button,.coverBatch select{width:auto;cursor:pointer;padding:7px 10px;border:1px solid #99857077;border-radius:8px;background:transparent;color:inherit}.coverBatch button:disabled{opacity:.45}.coverBatch [data-act=save]{background:#406553;color:white}.coverBatch [role=status]{white-space:pre-line}'
@@ -73,6 +73,8 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
     const rows=visible(),container=q('.cbList')
     container.replaceChildren()
     q('a').href=({'易次元':'https://avg.163.com/home','橙光':'https://www.66rpg.com/','Steam':'https://store.steampowered.com/'})[platform.value]
+    const online=['橙光','Steam'].includes(platform.value)
+    act('online').hidden=act('latest').hidden=!online
     act('steam').hidden=platform.value!=='Steam'
     status.textContent=msg+'\n当前 '+rows.length+' 部 · 有候选 '+rows.filter(current).length+' 部 · 已标记 '+works().filter(w=>w.platform===platform.value&&handled(w)).length+' 部 · 导入图库 '+pool().size+' 张'
     for(const w of rows){
@@ -81,6 +83,13 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
       row.innerHTML='<input type="checkbox"><div class="cbInfo"></div><span>缺封面</span><span>尚未匹配</span>'
       const [box,info,old,next]=row.children
       info.textContent=w.name+(handled(w)?' · 已标记':'')
+      if(online){
+        const note=document.createElement('div')
+        note.textContent=[lookup.get(w.id),credit.get(current(w))].filter(Boolean).join(' · ')
+        info.append(note)
+        const single=document.createElement('button');single.type='button';single.textContent='查找'
+        single.onclick=()=>run(()=>searchOnline([w]));row.append(single)
+      }
       box.setAttribute('aria-label','选择'+w.name)
       box.disabled=!current(w);box.checked=selected.has(w.id)
       box.onchange=()=>{if(box.checked)selected.add(w.id);else selected.delete(w.id);count()}
@@ -175,6 +184,52 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
     }
     return pages?'已读取 '+pages+' 页，新增 '+n+' 张候选。'+(!n?'请检查图片是否已加载、作品名是否一致。':''):'未发现所选平台的网页，请检查平台和文件。'
   }
+  const lookup=new Map(),credit=new Map()
+  async function collect(rows,result){
+    const {revision,catalog}=result
+    if(!/^[a-f0-9]{40}$/.test(revision))throw Error('候选目录版本无效')
+    let n=0,found=0
+    for(const w of rows){
+      const item=catalog.works[w.id]
+      if(!item||item.name!==w.name||item.platform!==w.platform){lookup.set(w.id,'本批未查');continue}
+      found++
+      let ok=false
+      for(const c of item.candidates){
+        if(!/^work-\d+-\d+\.(png|jpg|webp)$/.test(c.file)||!c.file.startsWith(w.id+'-'))continue
+        try{
+          const url='https://raw.githubusercontent.com/MAIRUI02/MAIRUI02.github.io/'+revision+'/'+c.file
+          const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
+          if(!r.ok)continue
+          const blob=await r.blob()
+          if(!/^image\/(jpeg|png|webp)$/.test(blob.type)||blob.size>6000000)continue
+          const data=await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(blob)})
+          if(await add(w,data))n++
+          if(list(w).includes(data)){
+            credit.set(data,[c.name,c.author,c.app?'Steam #'+c.app:''].filter(Boolean).join(' · '))
+            ok=true
+          }
+        }catch{}
+      }
+      lookup.set(w.id,ok?'已匹配':({'no-match':'未找到同名公开作品','search-error':'平台查询失败','image-error':'原图暂不可用'})[item.status]||'候选图加载失败')
+    }
+    return '本批查询 '+found+' 部，新增 '+n+' 张候选 · '+new Date(catalog.time).toLocaleString('zh-CN')
+  }
+  act('latest').onclick=()=>run(async()=>collect(visible(),await admin('cover-catalog')))
+  async function searchOnline(rows){
+    if(!rows.length)return '当前没有待检索作品。'
+    if(rows.length>24)return '单批最多 24 部。请关闭「显示已处理」，或点击单部作品旁的「查找」。'
+    status.textContent='正在提交官网搜索…'
+    const {request}=await admin('cover-search','POST',{ids:rows.map(w=>w.id)})
+    if(!request)throw Error('搜索服务未启用，请刷新工作台')
+    for(let i=0;i<35;i++){
+      status.textContent='后台检索中 · '+rows.length+' 部 · 已等待 '+i*8+' 秒。可稍后点击「读取最近一批」。'
+      await new Promise(resolve=>setTimeout(resolve,8000))
+      const result=await admin('cover-catalog')
+      if(result.catalog.request===request)return collect(rows,result)
+    }
+    return '后台尚未返回本批结果，请稍后读取最近一批。'
+  }
+  act('online').onclick=()=>run(()=>searchOnline(visible()))
   async function steam(pairs){
     let n=0
     for(const [w,id] of pairs){
