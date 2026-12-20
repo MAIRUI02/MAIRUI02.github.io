@@ -135,3 +135,23 @@ html[data-theme=dark] .studio-nav :is(.studio-btn,.studio-nav__back){background:
  .submit-bar #resetBtn{display:none}
  .submit-bar #publishBtn{order:3;background:#7c2632;color:white}
 }
+
+
+/* Cover desk: keep action hierarchy and card alignment consistent. */
+#gallery .book-link {display:grid;grid-template-rows:auto auto auto;align-content:start;min-width:0}
+#gallery .book-title{line-height:1.35;min-height:2.7em;max-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#gallery .book-link small:last-child{margin:0;max-width:none;line-height:1.35}
+.book-cover--empty{aspect-ratio:16/9;background:var(--studio-cream);display:grid;place-items:center;color:var(--studio-muted);font-size:12px}
+.work-row-actions{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.work-danger-action{display:flex;justify-content:flex-end;margin-top:7px}
+.cover-error{display:block;color:#a13f25;font-size:11px;font-weight:600}.cover-error[hidden]{display:none}
+.cover-link-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:12px 0;font-size:12px}
+.cover-link-fields label{flex:1 1 220px}.cover-link-fields input{width:100%;box-sizing:border-box}
+.cover-link-fields small{flex-basis:100%;color:var(--studio-muted)}
+.cover-import-drop{border:1px dashed var(--studio-border);padding:18px;text-align:center;border-radius:8px}
+.cover-import-list{max-height:45dvh;overflow:auto}
+.cover-import-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1fr) minmax(0,1fr);gap:9px;padding:12px 0;border-top:1px solid var(--studio-border)}
+.cover-import-info{display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;font-size:12px}
+.cover-import-row figure{margin:0;min-width:0;font-size:11px}.cover-import-frame{aspect-ratio:16/9;background:#8881;display:grid;place-items:center;overflow:hidden}.cover-import-frame img{width:100%;height:100%;object-fit:cover}
+.cover-import-actions{position:sticky;bottom:0;padding:12px 0;background:var(--studio-cream);display:flex;justify-content:flex-end}
+@media(max-width:480px){.cover-import-row{grid-template-columns:1fr 1fr}.cover-import-info{grid-column:1/-1}.cover-link-fields label{flex-basis:100%}}

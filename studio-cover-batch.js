@@ -1,8 +1,8 @@
 function studioCoverSize(img){
   const w=img.naturalWidth,h=img.naturalHeight
   if(!w||!h)return null
-  const low=Math.min(w,h)<300||Math.max(w,h)<560
-  return {low,label:w+' × '+h+(low?' · 低清':'')}
+  const low=w<600
+  return {low,label:w+' × '+h+(low?' · 可能为缩略图':'')}
 }
 // Studio gallery. Archive contents stay local; only selected raster images are saved.
 function coverTitle(s){
@@ -79,9 +79,10 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
     '<p>橙光和 Steam 可联网查找，结果须勾选后才会发布。易次元可粘贴图片或导入整页，暂不支持网址。在官网打开书架、收藏或作品列表，滚动加载图片。用 Edge 按 Ctrl + S，选择「网页，单个文件」(.mhtml)，可一次导入多页。漏配时点击「从本页选图」。网页留在本机。</p>'+
     '<div class="cbBar"><select aria-label="封面平台"><option>易次元</option><option>橙光</option><option>Steam</option></select><a target="_blank" rel="noopener noreferrer">打开官网 ↗</a><button type="button" data-act="load">导入整页</button><input type="file" hidden multiple accept=".mhtml,.mht"><button type="button" data-act="online">联网查找封面</button><button type="button" data-act="latest">读取最近一批</button><button type="button" data-act="steam">Steam 快速获取</button><label><input type="checkbox" data-act="all"> 显示已处理</label></div>'+
     '<div class="cbBar" style="margin-top:10px"><input type="text" data-act="paste" autocomplete="off" aria-label="粘贴网址或图片" style="flex:1 1 200px;min-width:0;padding:9px;border:1px solid #99857066;border-radius:8px;background:transparent;color:inherit"><button type="button" data-act="link">读取网址</button></div>'+
-    '<p role="status"></p><div class="cbList"></div><div class="cbBar"><button type="button" data-act="pick">勾选唯一匹配</button><button type="button" data-act="clear">取消勾选</button><button type="button" data-act="save"></button></div><p>左侧为现有封面，右侧为候选。请核对同名作品和图片内容。保存后公开显示，封面居中、缩放恢复为 100%。</p>'
+    '<p role="status"></p><div class="cbList"></div><div class="cbBar cbSticky"><button type="button" data-act="pick">勾选唯一匹配</button><button type="button" data-act="clear">取消勾选</button><button type="button" data-act="save"></button></div><p>左侧为现有封面，右侧为候选。请核对同名作品和图片内容。保存后公开显示，封面居中、缩放恢复为 100%。</p>'
   const style=document.createElement('style')
   style.textContent='.coverBatch{border:1px solid #99857055;padding:16px;border-radius:12px;margin-bottom:20px}.coverBatch summary{cursor:pointer;font-weight:700}.coverBatch .cbBar,.coverBatch .cbRow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.coverBatch .cbRow{padding:12px 0;border-top:1px solid #99857044}.coverBatch .cbInfo{flex:1 1 160px;overflow-wrap:anywhere}.coverBatch .cbList{max-height:55vh;overflow:auto;margin:12px 0}.coverBatch img{width:82px;height:112px;object-fit:contain;background:#8881}.coverBatch input[type=checkbox]{width:auto}.coverBatch [hidden]{display:none!important}.coverBatch button,.coverBatch select{width:auto;cursor:pointer;padding:7px 10px;border:1px solid #99857077;border-radius:8px;background:transparent;color:inherit}.coverBatch button:disabled{opacity:.45}.coverBatch [data-act=save]{background:#406553;color:white}.coverBatch [role=status]{white-space:pre-line}'
+  style.textContent += '.coverBatch .cbCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;flex:2 1 350px;min-width:0}.coverBatch .cbSlot{margin:0;min-width:0;font-size:12px}.coverBatch .cbThumb{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:#8881;border-radius:5px}.coverBatch .cbThumb img{width:100%;height:100%;object-fit:cover}.coverBatch .cbSlot small{display:block;line-height:1.4;min-height:1.4em}.coverBatch .cbRow:focus-within{outline:1px solid #a46e51;outline-offset:3px;border-radius:5px}.coverBatch .cbSticky{position:sticky;bottom:0;background:var(--studio-cream,#fcf9f2);padding:10px 4px;box-shadow:0 -4px 10px #47352014;z-index:3}.coverBatch .cbList{max-height:65vh}.studioCoverPicker .coverBatch .cbList{max-height:44dvh}@media(max-width:540px){.coverBatch .cbCompare{flex-basis:100%}.coverBatch .cbInfo{flex-basis:70%}}'
   panel.append(style)
   const q=s=>panel.querySelector(s),act=k=>q('[data-act='+k+']'),platform=q('select'),input=q('input[type=file]'),status=q('[role=status]')
   
@@ -135,8 +136,17 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
     for(const w of rows){
       const row=document.createElement('div')
       row.className='cbRow'
-      row.innerHTML='<input type="checkbox"><div class="cbInfo"></div><span>缺封面</span><span>尚未匹配</span>'
-      const [box,info,old,next]=row.children
+      row.innerHTML='<input type="checkbox"><div class="cbInfo"></div><div class="cbCompare"><figure class="cbSlot"><small>现有封面</small><div class="cbThumb">缺封面</div><small></small></figure><figure class="cbSlot"><small>候选封面</small><div class="cbThumb">尚未匹配</div><small></small></figure></div>'
+      const [box,info,compare]=row.children
+      const [old,next]=compare.children
+      const paste=document.createElement('button');paste.type='button';paste.textContent='粘贴';paste.title='点击后按 Ctrl / ⌘ + V，将图片粘贴至这部作品';paste.setAttribute('aria-label','粘贴封面 · '+w.name);
+      row.tabIndex=0;row.append(paste)
+      row.onpaste=e=>{const f=StudioCoverImport.clipboardImage(e.clipboardData);if(f){e.preventDefault();e.stopPropagation();run(()=>pastePicture(f,w))}};
+      paste.onclick=async()=>{
+        row.focus();status.textContent='已选中「'+w.name+'」，请按 Ctrl / ⌘ + V 粘贴图片。';
+        if(!navigator.clipboard?.read)return;
+        try{const clipboard=await navigator.clipboard.read();const item=clipboard.find(x=>x.types.some(t=>t.startsWith('image/')));if(item&&row.isConnected&&row.contains(document.activeElement))run(async()=>pastePicture(await item.getType(item.types.find(t=>t.startsWith('image/'))),w))}catch{}
+      }
       info.textContent=w.name+(handled(w)?' · 已标记':'')
       if(online){
         const note=document.createElement('div')
@@ -156,7 +166,7 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
       box.disabled=!current(w);box.checked=selected.has(w.id)
       box.onchange=()=>{if(box.checked)selected.add(w.id);else selected.delete(w.id);count()}
       const show=(node,src,alt)=>{
-        const img=new Image(),size=document.createElement('small')
+        const img=new Image(),size=node.lastElementChild
         img.alt=alt;img.loading='lazy'
         size.style.cssText='display:block;font-size:12px;line-height:1.5'
         img.onload=()=>{
@@ -165,11 +175,11 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
           size.textContent=meta.label
           if(meta.low){size.style.color='var(--studio-wine,#9a372a)';size.style.fontWeight='bold';size.title='像素偏少，放大后容易模糊'}
         }
-        img.src=src;node.replaceChildren(img,size)
+        img.onerror=()=>{node.querySelector('.cbThumb').textContent='加载失败'};node.querySelector('.cbThumb').replaceChildren(img);img.src=src
       }
       if(cover(w.id))show(old,cover(w.id),'原封面')
       if(current(w))show(next,current(w),'候选封面')
-      if(one){for(const [slot,label] of [[old,'当前'],[next,'候选']]){const tag=document.createElement('small');tag.style.display='block';tag.textContent=label;slot.prepend(tag)}}
+
       if(list(w).length>1){
         const b=document.createElement('button');b.type='button';b.textContent='换一张 '+((choices.get(w.id)||0)+1)+'/'+list(w).length
         b.onclick=()=>{choices.set(w.id,((choices.get(w.id)||0)+1)%list(w).length);selected.delete(w.id);draw()}
@@ -262,19 +272,21 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
     return pages?'已读取 '+pages+' 页，新增 '+n+' 张候选。'+(!n?'请检查图片是否已加载、作品名是否一致。':''):'未发现所选平台的网页，请检查平台和文件。'
   }
   const pasteBox=act('paste')
-  async function pastePicture(f){
-    if(f.size>6000000||!/^image\/(png|jpeg|webp)$/.test(f.type))throw Error('请使用 6 MB 以内的 PNG、JPG 或 WebP 图片')
-    const data=await new Promise((yes,no)=>{const reader=new FileReader();reader.onload=()=>yes(reader.result);reader.onerror=no;reader.readAsDataURL(f)})
-    if(one){
-      if(!list(one).includes(data)&&!await add(one,data))throw Error('请使用至少 120 × 90 的有效图片，最多保留 8 张候选')
-      choices.set(one.id,list(one).indexOf(data));selected.delete(one.id)
+  async function pastePicture(f,target=one){
+    const {data}=await StudioCoverImport.compress(f);
+    if(target){
+      if(!list(target).includes(data)){
+        if(list(target).length>=8)candidates.set(target.id,list(target).slice(0,7))
+        if(!await add(target,data))throw Error('请使用至少 120 × 90 的有效图片');
+      }
+      choices.set(target.id,list(target).indexOf(data));selected.delete(target.id)
     }
     pool().add(data)
     pasteBox.value=''
-    return one?'已载入候选图，请核对。':'图片已放入图库，点击对应作品的「从本页选图」。'
+    return target?'已载入「'+target.name+'」候选，请核对后保存。':'图片已放入图库，点击对应作品的「从本页选图」。'
   }
   pasteBox.onpaste=e=>{
-    const f=Array.from(e.clipboardData?.files||[]).find(file=>file.type.startsWith('image/'))
+    const f=StudioCoverImport.clipboardImage(e.clipboardData)
     if(f){e.preventDefault();run(()=>pastePicture(f))}
   }
   act('link').onclick=()=>run(async()=>{
@@ -383,3 +395,4 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
   })
   return ()=>{if(!busy){for(const w of works())try{const v=localStorage.getItem(key(w));if(v)done.set(w.id,v)}catch{}draw()}}
 }
+

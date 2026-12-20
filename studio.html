@@ -616,7 +616,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
       <div class="studio-card"><h2>待补充资料</h2><div id="pending"></div></div></div>
     </section>
     <section id="tab-drafts" class="studio-tab-pane studio-card" hidden><h2>本机草稿</h2><div id="draftList"></div></section>
-    <section id="tab-gallery" class="studio-tab-pane studio-card" hidden><p>选择作品可更换封面、调整裁剪或管理手记配图。</p><div id="gallery"></div></section>
+    <section id="tab-gallery" class="studio-tab-pane studio-card" hidden><p>选择作品可更换封面、调整裁剪或管理手记配图。 <button type="button" class="studio-btn" id="galleryMatchFiles">批量匹配封面</button></p><div id="gallery"></div></section>
     <dialog id="versions"><button class="studio-btn" onclick="this.closest('dialog').close()">关闭</button><h2>本机历史版本</h2><div id="snapshots"></div></dialog>
     <section id="tab-create" class="studio-tab-pane" hidden>
       <form id="createWorkForm">
@@ -813,15 +813,17 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           <div class="cover-upload-area" id="coverDropZone">
             <input type="file" id="coverFileInput" accept="image/*" style="display:none;">
             <p style="margin:0 0 6px;font-weight:600;font-size:14px;">拖拽本地封面图片至此，或 <span style="color:var(--studio-wine);text-decoration:underline;">点击浏览选择文件</span></p>
-            <p style="margin:0;font-size:12px;color:var(--studio-muted);">支持 PNG / JPG / WEBP，保留原图尺寸。横版建议 960 × 540 或更大。</p>
+            <p style="margin:0;font-size:12px;color:var(--studio-muted);">支持 PNG / JPG / WebP，最大宽度 880px，等比例压缩。也可直接粘贴图片。</p>
           </div>
 
           <div class="cover-preview-box" id="coverPreviewContainer" data-label="选择图片后预览">
             <img id="coverPreviewImg" hidden alt="封面预览">
           </div>
 
+          <div class="cover-link-fields"><label>封面原始外链<input type="url" id="originCoverUrl" class="studio-input" placeholder="https://…"></label><button type="button" id="importCoverUrl" class="studio-btn">尝试下载为本地封面</button><label>作品来源链接<input type="url" id="sourceUrl" class="studio-input" placeholder="https://…"></label><label>平台作品 ID（可选）<input type="text" id="sourceId" class="studio-input" placeholder="例如 201009"></label><button type="button" id="pasteCoverJson" class="studio-btn">解析 JSON</button><small>可在编辑页按 Ctrl / ⌘ + V 粘贴图片或作品 JSON；外链保留用于溯源。</small></div>
           <p id="coverPixels" style="font-size:13px;margin:8px 0" aria-live="polite"></p>
           <div class="cover-crop-sliders">
+            <div style="display:flex;justify-content:flex-end"><button type="button" class="studio-btn" id="resetCrop">重置居中</button></div>
             <div class="crop-slider-row">
               <span>横向焦点</span>
               <input type="range" id="cropX" min="0" max="100" value="50">
@@ -885,8 +887,8 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           <select id="filter-platform" aria-label="平台"></select><select id="filter-status" aria-label="作品状态"></select>
           <select id="filter-playStatus" aria-label="游玩状态"></select><select id="filter-rating" aria-label="评分"></select>
           <select id="filter-tags" aria-label="标签"></select>
-          <select id="missing" aria-label="资料检查"><option value="">资料检查</option><option value="全部">全部待补</option><option value="封面">缺封面</option><option value="手记">缺手记</option><option value="评分">缺评分</option><option value="标签">缺标签</option><option value="已写">已写手记</option></select>
-          <button id="clearFilters" class="studio-btn">清空筛选</button><output id="matched"></output><button type="button" id="missingCovers" class="studio-btn" hidden>批量补封面</button>
+          <select id="missing" aria-label="资料检查"><option value="">资料检查</option><option value="全部">全部待补</option><option value="封面">缺封面</option><option value="外链异常">外链异常</option><option value="封面问题">缺封面 / 外链异常</option><option value="手记">缺手记</option><option value="评分">缺评分</option><option value="标签">缺标签</option><option value="已写">已写手记</option></select>
+          <button id="clearFilters" class="studio-btn">清空筛选</button><output id="matched"></output><button type="button" id="matchCoverFiles" class="studio-btn">批量匹配封面</button><button type="button" id="missingCovers" class="studio-btn" hidden>批量补封面</button>
         </div>
         <details id="batch"><summary>批量管理 · <span id="selection">已选 0 部</span></summary>
           <div class="desk-line"><button class="studio-btn" id="selectPage">全选筛选结果</button><button class="studio-btn" id="unselect">取消全选</button>
@@ -965,13 +967,14 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
 
   <link rel="stylesheet" href="play-notes.css">
   <script src="garden-covers.js"></script>
-  <link rel="stylesheet" href="studio-desk.css">
-  <script src="studio-online.js?v=catalog5"></script>
+  <link rel="stylesheet" href="studio-desk.css?v=cover7">
+  <script src="studio-online.js?v=cover7"></script>
   <script src="play-notes.js?v=desk1"></script>
-  <script src="studio-core.js"></script>
-  <script src="studio-library.js"></script>
+  <script src="studio-core.js?v=cover7"></script>
+  <script src="studio-library.js?v=cover7"></script>
   <script src="studio-tools.js"></script>
-  <script src="studio-cover-batch.js?v=6"></script>
+  <script src="studio-cover-import.js?v=20261220"></script>
+  <script src="studio-cover-batch.js?v=7"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -1333,22 +1336,62 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
         if (file) loadFile(file);
       });
 
-      function loadFile(file) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          coverBase64 = e.target.result;
+      let coverLoadSequence=0,coverProcessing=false;
+      async function loadFile(file) {
+        const sequence=++coverLoadSequence;coverProcessing=true;showToast('正在处理图片…');
+        const section=$id('tab-create');
+        try {
+          const result=await StudioCoverImport.compress(file);
+          if(sequence!==coverLoadSequence||section.hidden)return;
+          coverBase64=result.data;
           preview(coverBase64); drafts.mark();
-          showToast('封面已选定，可使用滑杆调整焦点');
-        };
-        reader.readAsDataURL(file);
+          showToast('封面已选定 · '+result.width+' × '+result.height+' → '+result.targetW+' × '+result.targetH);
+        }catch(e){if(sequence===coverLoadSequence)showToast(e.message)}finally{if(sequence===coverLoadSequence)coverProcessing=false}
       }
-
+      $id('resetCrop').onclick=()=>{cropX.value=cropY.value=50;cropZoom.value=100;updatePreviewTransform();drafts.mark()};
+      function parseCoverJson(raw){
+        let value;
+        try{value=JSON.parse(raw)}catch{return false}
+        if(!value||Array.isArray(value)||typeof value.title!=='string'||!value.title.trim()||!('coverUrl' in value)||!('sourceUrl' in value))return false;
+        const cover=StudioCoverImport.webUrl(value.coverUrl),source=StudioCoverImport.webUrl(value.sourceUrl);
+        if((value.coverUrl&&!cover)||(value.sourceUrl&&!source)){showToast('JSON 中的网址无效');return true}
+        if(!confirm('将 JSON 中的标题与来源链接填入当前作品？不会更改档案编号或覆盖现有本地封面。'))return true;
+        $id('workName').value=value.title.trim();
+        if(cover)$id('originCoverUrl').value=cover;
+        if(source)$id('sourceUrl').value=source;
+        if(value.id!=null&&/^[\w-]{1,100}$/.test(String(value.id)))$id('sourceId').value=String(value.id);
+        if(cover&&!coverBase64&&!studioCover(editingId))preview(cover);
+        drafts.mark();showToast('已填入 JSON；保存前请核对。');return true
+      }
+      $id('originCoverUrl').onchange=()=>{const url=StudioCoverImport.webUrl($id('originCoverUrl').value);if(!coverBase64&&!studioCover(editingId))preview(url)};
+      $id('pasteCoverJson').onclick=()=>{const raw=prompt('粘贴包含 id、title、coverUrl、sourceUrl 的 JSON');if(raw&&!parseCoverJson(raw))showToast('JSON 格式不符合要求')};
+      document.addEventListener('paste',e=>{
+        if($id('tab-create').hidden||createForm.inert||document.querySelector('dialog[open]')||e.target.closest('#notes,#profileNotes,[contenteditable=true]'))return;
+        const file=StudioCoverImport.clipboardImage(e.clipboardData);
+        if(file){e.preventDefault();loadFile(file);return}
+        const raw=e.clipboardData?.getData('text/plain');
+        if(raw&&raw.trim().startsWith('{')&&parseCoverJson(raw))e.preventDefault();
+      });
+      $id('importCoverUrl').onclick=async()=>{
+        const btn=$id('importCoverUrl'),url=StudioCoverImport.webUrl($id('originCoverUrl').value);
+        if(!url){showToast('请先填写有效的封面外链');return}
+        const sequence=++coverLoadSequence;
+        btn.disabled=true;
+        try{
+          const response=await window.fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+          if(!response.ok)throw Error('外链请求失败');
+          const blob=await response.blob();
+          if(sequence===coverLoadSequence&&!$id('tab-create').hidden)await loadFile(blob)
+        }catch{showToast('无法下载外链（可能防盗链）。保留原始链接，可复制图片或上传文件。')}
+        finally{btn.disabled=false}
+      };
       let covers = {}, crops = {};
       const recentCovers = new Map();
+      const brokenCovers=new Map();
       function studioCover(id, detailUrl) {
         const file = covers[id]?.file;
         return recentCovers.get(id) || (file && 'assets/covers/' + encodeURIComponent(file)) ||
-          detailUrl || window.gardenCover?.(id) || '';
+          detailUrl || window.gardenCover?.(id) || allWorksData.find(w=>w.id===id)?.originCoverUrl || '';
       }
       function preview(src, label = '待补封面') {
         previewImg.parentElement.dataset.label = label;
@@ -1396,18 +1439,18 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
 
       // 7. 表单提交发布
       const createForm = document.getElementById('createWorkForm');
-      const detailInputs = ['wordCount','currentChapter','totalChapters','era','originalRoles','playablePeople'];
+      const detailInputs = ['originCoverUrl','sourceUrl','sourceId','wordCount','currentChapter','totalChapters','era','originalRoles','playablePeople'];
       let editingId = null,opening=false;
       const notes = mountNotes(document.getElementById('notes'));
       document.getElementById('resetBtn').addEventListener('click', () => {
-        drafts.discard(); selectedTags=[]; renderSelectedTags(); notes.reset();
+        ++coverLoadSequence; coverProcessing=false; drafts.discard(); selectedTags=[]; renderSelectedTags(); notes.reset();
         library.images(); $id('duplicate').textContent='';setTimeout(updatePreviewTransform,0);
         coverBase64 = null;
         preview('', '选择图片后预览');
       });
       function finishEditing(reload=true) {
         drafts.flush();
-        editingId = null;
+        ++coverLoadSequence; coverProcessing=false; editingId = null;
         $id('editCoverPicker').hidden=true;
         $id('navPicker').querySelector('[value=create]').textContent='新增作品';
         $id('navPicker').querySelector('[value=fresh]').hidden=true;
@@ -1472,12 +1515,13 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           const w = version || result.work;
           $id('photoPanel').open=false;
           await drafts.flush();
-          editingId = w.id;
+          ++coverLoadSequence; coverProcessing=false; editingId = w.id;
           $id('editCoverPicker').hidden=false;
           $id('navPicker').querySelector('[value=create]').textContent='编辑中 · '+w.name;
           $id('navPicker').querySelector('[value=fresh]').hidden=false;
           const ids = {name:'workName',platform:'workPlatform',status:'workStatus',rating:'workRating',playStatus:'workPlayStatus',house:'workHouse',sexuality:'workSexuality',playTime:'workPlayTime',characters:'workCharacters',cropX:'cropX',cropY:'cropY',zoom:'cropZoom'};
           for (const key of detailInputs) document.getElementById(key).value = w[key] ?? '';
+          if(!$id('originCoverUrl').value&&/^https?:\/\//i.test(w.coverUrl||''))$id('originCoverUrl').value=w.coverUrl;
           for (const [key,id] of Object.entries(ids)) {
             const el = document.getElementById(id), value = String(w[key] ?? '');
             if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === value)) el.add(new Option(value || '未设定',value));
@@ -1485,7 +1529,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           }
           selectedTags = [...(w.tags || [])]; renderSelectedTags();
           coverBase64 = null; fileInput.value = '';
-          preview(studioCover(w.id,w.coverUrl)); updatePreviewTransform();
+          preview(studioCover(w.id,w.coverUrl)||w.originCoverUrl); updatePreviewTransform();
           notes.open(w.id, result.work.repoHtml || '');
           if(version){
             coverBase64=version.coverData||null;
@@ -1511,6 +1555,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           return;
         }
 
+        if(coverProcessing){showToast('封面仍在处理中，请稍候');return}
         if(coverBase64){
           const img=new Image();img.src=coverBase64
           try{await img.decode()}catch{alert('封面无法读取，请重新选择');return}
@@ -1567,11 +1612,13 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           ? allWorksData.filter(w => [w.name, w.platform, w.status, w.rating, ...(w.tags||[]), w.characters].join(' ').toLowerCase().includes(filter.toLowerCase()))
           : allWorksData;
 
-        const list=tools.filter(library.sort(desk.filter(matches,studioCover)));
+        const issue=$id('missing').value;
+        const isBroken=w=>brokenCovers.get(w.id)===studioCover(w.id)&&!!studioCover(w.id);
+        const list=tools.filter(library.sort(desk.filter(matches,studioCover,isBroken)));
         $id('matched').textContent=list.length+' 部';
-        const gaps=list.filter(w=>!studioCover(w.id))
+        const gaps=list.filter(w=>!studioCover(w.id)||isBroken(w))
         const fill=$id('missingCovers')
-        fill.hidden=$id('missing').value!=='封面'||!gaps.length
+        fill.hidden=!['封面','外链异常','封面问题'].includes(issue)||!gaps.length
         fill.textContent='批量补封面（'+gaps.length+'）'
         fill.onclick=()=>openCoverPicker(gaps,false,true)
         if (list.length === 0) {
@@ -1582,7 +1629,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
         tbody.innerHTML = list.map(w => `
           <tr>
             <td><code>${w.id}</code></td>
-            <td><span class="table-thumb">待补封面</span></td>
+            <td><span class="table-thumb">待补封面</span><small class="cover-error" hidden>外链异常 / 加载失败</small></td>
             <td><strong>${escapeStudio(w.name)}</strong><div class="row-tools">${tools.row(w)}<button class="text-btn" data-history="${w.id}">历史版本</button></div></td>
             <td>${escapeStudio(w.platform || '-')}</td>
             <td><span style="font-size:11px;background:#f2ede4;padding:2px 6px;border-radius:2px;">${escapeStudio(w.status || '-')}</span></td>
@@ -1590,9 +1637,9 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
             <td style="max-width:200px;font-size:11px;color:#705e52;">${escapeStudio((w.tags||[]).slice(0,3).join(', '))}</td>
             <td style="text-align:center;">
               ${!studioCover(w.id)?'<button type="button" class="studio-btn" data-fill-cover="'+w.id+'">补封面</button>':''}
-              <button type="button" class="studio-btn" data-edit-work="${w.id}" style="padding:3px 8px;font-size:11.5px">编辑</button>
-              <a href="works/${w.id}.html" target="_blank" rel="noopener" class="studio-btn" style="padding:3px 8px;font-size:11.5px;text-decoration:none;">详情 ↗</a>
-              <button type="button" class="studio-btn studio-btn--danger" data-delete-work="${w.id}" data-work-name="${escapeStudio(w.name)}" style="padding:3px 8px;font-size:11.5px">删除</button>
+              <div class="work-row-actions"><button type="button" class="studio-btn" data-edit-work="${w.id}" style="padding:3px 8px;font-size:11.5px">编辑</button>
+              <a href="works/${w.id}.html" target="_blank" rel="noopener" class="studio-btn" style="padding:3px 8px;font-size:11.5px;text-decoration:none;">详情 ↗</a></div>
+              <div class="work-danger-action"><button type="button" class="studio-btn studio-btn--danger" data-delete-work="${w.id}" data-work-name="${escapeStudio(w.name)}" style="padding:3px 8px;font-size:11.5px">删除</button></div>
             </td>
           </tr>
         `).join('');
@@ -1621,7 +1668,8 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           const position = (Number(crop.x ?? 50)) + '% ' + Number(crop.y ?? 20) + '%';
           img.style.objectPosition = img.style.transformOrigin = position;
           img.style.transform = 'scale(' + Number(crop.zoom ?? 100)/100 + ')';
-          img.onerror = () => { frame.textContent = '加载失败'; };
+          img.onerror = () => { brokenCovers.set(id,src);frame.textContent='加载失败';frame.parentElement.querySelector('.cover-error').hidden=false; };
+          img.onload=()=>{if(brokenCovers.get(id)===src)brokenCovers.delete(id)};
           frame.replaceChildren(img);
           img.src = src;
         });
@@ -1723,17 +1771,30 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
         tags:[...selectedTags],cover:coverBase64,html:notes.snapshot()
       }),()=>editingId||'new',restoreDraft);
       function restoreDraft(d){
-        for(const id of fieldIds) $id(id).value=d.fields[id]??'';
+        for(const id of fieldIds) if(Object.hasOwn(d.fields,id))$id(id).value=d.fields[id]??'';
         selectedTags=d.tags; renderSelectedTags();coverBase64=d.cover;
-        preview(d.cover||studioCover(editingId));updatePreviewTransform();notes.restore(d.html);library.images();
+        preview(d.cover||studioCover(editingId)||$id('originCoverUrl').value);updatePreviewTransform();notes.restore(d.html);library.images();
       }
       function redraw(){loadWorksTable($id('manageSearchInput').value.trim())}
-      $id('filters').onchange=redraw;
+      $id('filters').onchange=async e=>{
+        if(e.target.id==='missing'&&['外链异常','封面问题'].includes(e.target.value)){
+          const btn=$id('missing');btn.disabled=true;
+          desk.report('正在检查封面链接…');
+          try{const rows=allWorksData.filter(w=>studioCover(w.id));let i=0;
+            await Promise.all(Array.from({length:8},async()=>{while(i<rows.length){const w=rows[i++],src=studioCover(w.id);await new Promise(resolve=>{const img=new Image();const timer=setTimeout(()=>{resolve()},5000);img.onload=()=>{clearTimeout(timer);if(brokenCovers.get(w.id)===src)brokenCovers.delete(w.id);resolve()};img.onerror=()=>{clearTimeout(timer);brokenCovers.set(w.id,src);resolve()};img.src=src})}}));
+            desk.report('封面检查完成');
+          }finally{btn.disabled=false}
+        }redraw()
+      };
       $id('clearFilters').onclick=()=>{
         $id('flagFilter').value=''; $id('manageSearchInput').value='';
         $id('filters').querySelectorAll('select').forEach(n=>n.selectedIndex=0);redraw();
       };
       async function admin(path,method='GET',body){
+        if(path==='batch'&&method==='POST'){
+          for(const item of body.items){const w=allWorksData.find(w=>w.id===item.id),src=studioCover(item.id);if(item.patch.coverImageBase64&&!w?.originCoverUrl&&/^https?:\/\//i.test(src))item.patch.originCoverUrl=src}
+          if(!online){let count=0;try{for(const item of body.items){await admin('works/'+item.id,'PUT',item.patch);count++}return {success:true}}catch(e){await loadInitialData();throw Error('已保存 '+count+' 部，剩余未保存：'+e.message)}}
+        }
         const r=await fetch('/api/admin/'+path,{method,headers:{Authorization:'Bearer '+currentToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
         const data=await r.json();
         if(!r.ok||data.success===false)throw Error(data.error||'请求失败');
@@ -1765,7 +1826,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
         document.querySelector('[data-tab="'+tab+'"]').click();
         opening=prior;
       }
-      const library=archiveDesk({crop:id=>crops[id],works:()=>allWorksData,cover:studioCover,go,edit:openWork,redraw,escape:escapeStudio,notes,refresh:loadInitialData});
+      const library=archiveDesk({coverError:(id,src)=>brokenCovers.set(id,src),crop:id=>crops[id],works:()=>allWorksData,cover:studioCover,go,edit:openWork,redraw,escape:escapeStudio,notes,refresh:loadInitialData});
       const tools=deskTools({go,works:()=>allWorksData,admin,refresh:loadInitialData,notes,redraw,edit:openWork,editing:()=>editingId,library,tags:()=>tagOptions,escape:escapeStudio,online});
       go('home');
       // 初始化检查认证
@@ -1804,8 +1865,19 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
         refresh:async()=>{await loadInitialData();library.enter('gallery')},
         recent:recentCovers,stamp:id=>allWorksData.find(w=>w.id===id)?.edited
       });
+      const openFileMatch=()=>StudioCoverImport.openBatch({works:()=>allWorksData,cover:studioCover,save:async items=>{
+        if(JSON.stringify(items).length>36000000)throw Error('选中图片过多，请分批应用');
+        for(const item of items){const w=allWorksData.find(w=>w.id===item.id),old=studioCover(item.id);if(!w?.originCoverUrl&&/^https?:\/\//i.test(old))item.patch.originCoverUrl=old}
+        if(online)await admin('batch','POST',{items});
+        else{let completed=0;try{for(const item of items){await admin('works/'+item.id,'PUT',item.patch);recentCovers.set(item.id,item.patch.coverImageBase64);completed++}}catch(e){await loadInitialData();throw Error('已保存 '+completed+' 部；'+e.message)}}
+        for(const item of items)recentCovers.set(item.id,item.patch.coverImageBase64);
+        await loadInitialData();if(!$id('tab-gallery').hidden)library.enter('gallery');
+        desk.report('已成功保存 '+items.length+' 部封面');
+      }});
+      $id('matchCoverFiles').onclick=$id('galleryMatchFiles').onclick=openFileMatch;
       checkAuth();
     })();
   </script>
 </body>
 </html>
+

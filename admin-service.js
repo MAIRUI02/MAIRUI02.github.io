@@ -146,6 +146,19 @@ export function updateFacts(work, data, previous = {}) {
   const {currentChapter, totalChapters} = values;
   if ([currentChapter,totalChapters].some(v => v && !/^\d+$/.test(v))) return '章节请填写非负整数';
   if (Number(totalChapters) > 0 && Number(currentChapter) > Number(totalChapters)) return '当前章节不能超过总章节';
+  if (data.sourceId !== undefined) {
+    const id=String(data.sourceId||'').trim();
+    if(id&&!/^[\w-]{1,100}$/.test(id))return '平台作品 ID 无效';
+    if(id)work.sourceId=id;else delete work.sourceId;
+  }
+  for (const key of ['originCoverUrl','sourceUrl']) {
+    if (data[key] === undefined) continue;
+    const raw = String(data[key] || '').trim();
+    if (!raw) { delete work[key]; continue; }
+    let url; try { url = new URL(raw); } catch { return '来源网址无效'; }
+    if (!/^https?:$/.test(url.protocol) || url.username || url.password || raw.length > 4096) return '仅允许有效的 HTTP(S) 来源网址';
+    work[key] = url.href;
+  }
   Object.assign(work, values);
   const names = text => String(text || '').split(/[,，、]/).map(v => v.trim()).filter(Boolean);
   work.generalRoles = String(data.characters ?? '').trim();
@@ -516,3 +529,4 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
+
