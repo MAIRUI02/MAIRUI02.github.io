@@ -953,3 +953,41 @@
   background: #962f3e;
 }
 
+
+
+/* Vintage lending-card journal – limited to the full bookmarks page. */
+body[data-archive-view="favorites"]:is([data-garden],body) .favorites-page-header{
+  isolation:isolate;overflow:hidden;border:1px solid #cdbda5;border-radius:8px;
+  padding:28px clamp(20px,4vw,48px);padding-right:clamp(100px,20vw,190px);
+  background: repeating-linear-gradient(0deg,#f8f2e8 0,#f8f2e8 27px,#d9c9b380 28px,#f8f2e8 29px);
+  box-shadow:2px 3px 0 #d8cdbc70;
+}
+body[data-archive-view="favorites"]:is([data-garden],body) .favorites-page-header::before{display:block!important;height:4px;background:#783d3b}
+body[data-archive-view="favorites"] .favorites-hero__kicker{color:#844544}
+body[data-archive-view="favorites"] .favorites-hero__badge{color:#6d3734;background:#eadbd0;border:1px solid #c9aea0}
+body[data-archive-view="favorites"] .fav-journal-flower,
+body[data-archive-view="favorites"] :is(.fav-empty-frame,.fav-empty-flower,.fav-journal-fastener){mix-blend-mode:multiply;pointer-events:none;user-select:none}
+body[data-archive-view="favorites"] .fav-journal-flower{position:absolute;right:24px;bottom:7px;width:clamp(72px,14vw,140px);height:88%;object-fit:contain;opacity:.9;transform:rotate(6deg);z-index:-1}
+body[data-archive-view="favorites"] #fav-poster-btn{color:#fff9ee;background:#763e3a;border-color:#763e3a;font-weight:600}
+body[data-archive-view="favorites"] #fav-catalog .fav-journal-card{position:relative;isolation:isolate;min-width:0;overflow:hidden}
+body[data-archive-view="favorites"] .fav-journal-fastener{position:absolute;z-index:4;display:block}
+.fav-journal-fastener--tape{top:5px;left:8px;width:58px;height:18px;background:repeating-linear-gradient(45deg,#cbb58e88 0 3px,#e6d0a866 3px 7px);transform:rotate(-7deg);clip-path:polygon(0 9%,96% 0,100% 20%,96% 40%,100% 80%,96% 99%,0 92%,4% 60%,0 40%);border-block:1px solid #a48b6450}
+.fav-journal-fastener--clip{left:13px;top:3px;width:13px;height:34px;border:2px solid #9b7a45;box-shadow:1px 1px 0 #e2ca8f inset;border-radius:10px;transform:rotate(-12deg);background:transparent}
+.fav-journal-fastener--clip::after{content:"";position:absolute;inset:3px 3px -1px;border:1px solid #b18b4a;border-top:0;border-radius:0 0 7px 7px}
+body[data-archive-view="favorites"] .favorites-empty-view{background:repeating-linear-gradient(0deg,#fbf7ef 0,#fbf7ef 27px,#e5d9c9 28px,#fbf7ef 29px);border:1px solid #cdbda5;overflow:hidden}
+body[data-archive-view="favorites"] .favorites-empty-view[hidden]{display:none}
+body[data-archive-view="favorites"] .fav-empty-collage{position:relative;width:120px;height:120px;display:block;margin:0 auto 14px;animation:none;padding:0}
+.fav-empty-frame{position:absolute;left:10px;top:2px;width:80px;height:98px;object-fit:contain;transform:rotate(-7deg)}
+.fav-empty-flower{position:absolute;right:3px;bottom:0;width:67px;height:96px;object-fit:contain;transform:rotate(9deg);opacity:.9}
+@media(max-width:550px){
+ body[data-archive-view="favorites"]:is([data-garden],body) .favorites-page-header{padding:22px 82px 22px 18px}
+ body[data-archive-view="favorites"] .fav-journal-flower{right:5px;width:66px;height:85%;opacity:.85}
+ body[data-archive-view="favorites"] .favorites-controls__left{min-width:0}
+ body[data-archive-view="favorites"] .fav-journal-fastener--tape{width:42px;height:13px}
+ body[data-archive-view="favorites"] .fav-journal-fastener--clip{width:10px;height:24px}
+}
+
+.fav-poster-modal [hidden]{display:none!important}
+#favPosterDownloadBtn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+#favPosterPages{font-size:12px;color:#69584b}
+#favPosterPage{font:inherit;padding:5px;background:#f8f1e5;border:1px solid #cdbda5;border-radius:4px;color:#5a4034}

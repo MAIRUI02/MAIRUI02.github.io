@@ -1,6 +1,6 @@
 /**
  * VISITOR'S FAVORITES SHARE POSTER GENERATOR (心选清单长图分享生成器)
- * 1:1 完美复刻心选抽屉手账卡片风格（图1 样式 · 纯净暖白长图）
+ * 复古借阅卡与水彩拼贴风长图
  * 《閲読器作品記録》 · keyanrenshi.xyz
  */
 (() => {
@@ -9,10 +9,10 @@
     return new Promise((resolve) => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
+      img.onload = () => {clearTimeout(timer);resolve(img)};
+      img.onerror = () => {clearTimeout(timer);resolve(null)};
       // 超时兜底，防止网络图片卡住
-      setTimeout(() => resolve(null), 2000);
+      const timer=setTimeout(() => resolve(null), 3000);
       img.src = src;
     });
   }
@@ -52,225 +52,106 @@
     return `${m}月${date}日 ${h}:${min}`;
   }
 
-  // 核心：在 Canvas 上渲染 1:1 贴合图 1 心选抽屉样式的优雅长图
-  async function renderPosterCanvas(favoritesList) {
-    const scale = 2; // Retina 2x 高清
-    const width = 375 * scale; // 750px
-    const maxItems = Math.min(favoritesList.length, 12);
-    const listToDraw = favoritesList.slice(0, maxItems);
-
-    const headerHeight = 96 * scale;
-    const cardHeight = 116 * scale;
-    const cardGap = 12 * scale;
-    const footerHeight = 84 * scale;
-    const totalHeight = headerHeight + (listToDraw.length * (cardHeight + cardGap)) + footerHeight;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = totalHeight;
-    const ctx = canvas.getContext('2d');
-
-    // 1. 全局背景：图1 抽屉的经典手账柔润暖白色
-    ctx.fillStyle = '#fbf7ee';
-    ctx.fillRect(0, 0, width, totalHeight);
-
-    // 2. 顶部 Header 区（1:1 复刻图1 顶部手账排版）
-    const padX = 16 * scale;
-
-    // Kicker: VISITOR'S PRIVATE KEEPSAKE
-    ctx.fillStyle = '#a65d77';
-    ctx.font = `bold ${10 * scale}px ui-monospace, SFMono-Regular, monospace`;
-    ctx.textAlign = 'left';
-    ctx.fillText("VISITOR'S PRIVATE KEEPSAKE", padX, 36 * scale);
-
-    // Main Title: 我的心选清单
-    ctx.fillStyle = '#2c231d';
-    ctx.font = `bold ${22 * scale}px "Noto Serif SC", serif, -apple-system`;
-    const titleText = '我的心选清单';
-    ctx.fillText(titleText, padX, 68 * scale);
-
-    // Count Pill: 3 部 (粉色胶囊徽章)
-    const titleWidth = ctx.measureText(titleText).width;
-    const pillX = padX + titleWidth + (10 * scale);
-    const pillY = 52 * scale;
-    const pillText = `${favoritesList.length} 部`;
-    ctx.font = `bold ${12 * scale}px ui-monospace, -apple-system, sans-serif`;
-    const pillTextW = ctx.measureText(pillText).width;
-    const pillW = pillTextW + (14 * scale);
-    const pillH = 20 * scale;
-
-    ctx.fillStyle = '#ebd3de';
-    roundRect(ctx, pillX, pillY, pillW, pillH, 10 * scale);
-    ctx.fill();
-
-    ctx.fillStyle = '#7a314c';
-    ctx.fillText(pillText, pillX + (7 * scale), pillY + (14 * scale));
-
-    // 右上角微缩手账圆圈关闭装饰
-    const closeR = 14 * scale;
-    const closeX = width - padX - closeR;
-    const closeY = 54 * scale;
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(closeX, closeY, closeR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#d7cbbe';
-    ctx.lineWidth = 1 * scale;
-    ctx.stroke();
-    ctx.fillStyle = '#7a6a5f';
-    ctx.font = `${13 * scale}px sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText('✕', closeX, closeY + (4.5 * scale));
-
-    // 细致横线分隔
-    ctx.strokeStyle = '#e9dfd0';
-    ctx.lineWidth = 1 * scale;
-    ctx.beginPath();
-    ctx.moveTo(padX, 86 * scale);
-    ctx.lineTo(width - padX, 86 * scale);
-    ctx.stroke();
-
-    // 3. 预加载所有封面图片
-    const coverImages = await Promise.all(
-      listToDraw.map(w => {
-        const p1 = `assets/covers/${w.id}.png`;
-        const p2 = `assets/covers/${w.id}.jpg`;
-        return loadImage(p1).then(img => img || loadImage(p2));
-      })
-    );
-
-    // 4. 逐一绘制每部作品的白色质感纸质卡片（1:1 复刻图1 样式）
-    const cardW = width - (padX * 2);
-    const startY = headerHeight + (6 * scale);
-
-    for (let i = 0; i < listToDraw.length; i++) {
-      const item = listToDraw[i];
-      const y = startY + (i * (cardHeight + cardGap));
-
-      // 卡片实体纸张（纯白 + 实心纸质投影 2px 2px 0 #ded1c0 + 柔和细边框）
-      // 阴影块
-      ctx.fillStyle = '#dfd3c2';
-      roundRect(ctx, padX + (2 * scale), y + (2 * scale), cardW, cardHeight, 9 * scale);
-      ctx.fill();
-
-      // 卡片主体
-      ctx.fillStyle = '#ffffff';
-      roundRect(ctx, padX, y, cardW, cardHeight, 9 * scale);
-      ctx.fill();
-
-      ctx.strokeStyle = '#e4d8c9';
-      ctx.lineWidth = 1.5 * scale;
-      roundRect(ctx, padX, y, cardW, cardHeight, 9 * scale);
-      ctx.stroke();
-
-      // 卡片右上角细小 ✕
-      ctx.fillStyle = '#c5b5aa';
-      ctx.font = `${11 * scale}px sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText('✕', padX + cardW - (12 * scale), y + (16 * scale));
-
-      // 左侧封面缩略图 (宽 68px, 高 90px)
-      const thumbW = 66 * scale;
-      const thumbH = 88 * scale;
-      const thumbX = padX + (12 * scale);
-      const thumbY = y + (14 * scale);
-
-      ctx.save();
-      roundRect(ctx, thumbX, thumbY, thumbW, thumbH, 4 * scale);
-      ctx.clip();
-
-      const coverImg = coverImages[i];
-      if (coverImg) {
-        ctx.drawImage(coverImg, thumbX, thumbY, thumbW, thumbH);
-      } else {
-        // 如果无封面，完美复刻图1 中《Elite精英》的浅灰底 + 蓝绿色 [?] 图标框！
-        ctx.fillStyle = '#f5efe6';
-        ctx.fillRect(thumbX, thumbY, thumbW, thumbH);
-
-        const qBoxSize = 28 * scale;
-        const qBoxX = thumbX + (thumbW - qBoxSize) / 2;
-        const qBoxY = thumbY + (thumbH - qBoxSize) / 2;
-
-        ctx.fillStyle = '#def0f6';
-        roundRect(ctx, qBoxX, qBoxY, qBoxSize, qBoxSize, 4 * scale);
-        ctx.fill();
-        ctx.strokeStyle = '#a6d5e5';
-        ctx.lineWidth = 1 * scale;
-        ctx.stroke();
-
-        ctx.fillStyle = '#4c92a5';
-        ctx.font = `bold ${14 * scale}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText('?', qBoxX + qBoxSize / 2, qBoxY + (19 * scale));
-      }
-      ctx.restore();
-
-      // 封面精致细边框
-      ctx.strokeStyle = '#ded3c3';
-      ctx.lineWidth = 1 * scale;
-      roundRect(ctx, thumbX, thumbY, thumbW, thumbH, 4 * scale);
-      ctx.stroke();
-
-      // 右侧文字排版
-      const textX = thumbX + thumbW + (12 * scale);
-      const maxTextW = cardW - thumbW - (38 * scale);
-      ctx.textAlign = 'left';
-
-      // Line 1: 平台 · 作品状态（如 "橙光 · 断更"）
-      ctx.fillStyle = '#8c776a';
-      ctx.font = `${11 * scale}px -apple-system, sans-serif`;
-      const eyebrowStr = [item.platform || '同人', item.status].filter(Boolean).join(' · ');
-      ctx.fillText(eyebrowStr, textX, y + (28 * scale));
-
-      // Line 2: 作品全名（如 "《Elite精英》"）
-      ctx.fillStyle = '#2c231e';
-      ctx.font = `bold ${15 * scale}px "Noto Serif SC", serif, -apple-system`;
-      const titleTrun = truncateText(ctx, item.name, maxTextW);
-      ctx.fillText(titleTrun, textX, y + (52 * scale));
-
-      // Line 3: 推荐指数星级 + 标签（如 "★★★☆☆  BTS · 书中人觉醒 · 大女主"）
-      ctx.fillStyle = '#cc7832';
-      ctx.font = `bold ${12 * scale}px sans-serif`;
-      const stars = item.rating || '★★★☆☆';
-      ctx.fillText(stars, textX, y + (74 * scale));
-
-      const starsW = ctx.measureText(stars + '  ').width;
-      ctx.fillStyle = '#7a675d';
-      ctx.font = `${11 * scale}px -apple-system, sans-serif`;
-      const tagsStr = (item.tags || []).slice(0, 3).join(' · ');
-      if (tagsStr) {
-        ctx.fillText(truncateText(ctx, tagsStr, maxTextW - starsW), textX + starsW, y + (74 * scale));
-      }
-
-      // Line 4: 收藏时间（如 "9月26日 18:25"）
-      ctx.fillStyle = '#a69488';
-      ctx.font = `${10 * scale}px ui-monospace, monospace`;
-      const dateLine = formatPosterDate(item.addedAt);
-      ctx.fillText(dateLine, textX, y + (96 * scale));
+  // 核心：在 Canvas 上渲染复古借阅卡长图
+  const PAGE_SIZE = 12; // safe, high-resolution canvas size even on mobile.
+  async function renderPosterCanvas(favoritesList, page = 0) {
+    const width=750, pad=36, header=260, rowHeight=236, gap=16, footer=160;
+    const pages=Math.max(1,Math.ceil(favoritesList.length/PAGE_SIZE));
+    page=Math.min(pages-1,Math.max(0,Number(page)||0));
+    const list=favoritesList.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
+    const height=header+list.length*(rowHeight+gap)+footer;
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d');
+    const root=/\/works\/work-\d+\.html$/.test(location.pathname)?'../':'';
+    // Use installed CJK fonts first, then the repository font as a portable fallback.
+    if(typeof FontFace==='function'&&document.fonts&&![...document.fonts].some(f=>f.family==='ArchivePosterCJK')){
+      try{const face=new FontFace('ArchivePosterCJK','url('+root+'FZLTSJW.TTF)');
+        await Promise.race([face.load().then(f=>document.fonts.add(f)),new Promise(resolve=>setTimeout(resolve,2500))])
+      }catch{}
     }
-
-    // 5. 底部优雅品牌留白与印章（清新纯净手账收尾）
-    const footerY = totalHeight - footerHeight;
-
-    // 底部波浪线或细线
-    ctx.strokeStyle = '#e7dccd';
-    ctx.lineWidth = 1 * scale;
-    ctx.beginPath();
-    ctx.moveTo(padX, footerY + (12 * scale));
-    ctx.lineTo(width - padX, footerY + (12 * scale));
-    ctx.stroke();
-
-    // 网站水印
-    ctx.fillStyle = '#5c4b42';
-    ctx.font = `bold ${12 * scale}px "Noto Serif SC", serif, -apple-system`;
-    ctx.textAlign = 'center';
-    ctx.fillText('閲 読 器 作 品 記 録 · 访 客 私 人 心 选', width / 2, footerY + (38 * scale));
-
-    ctx.fillStyle = '#9c897d';
-    ctx.font = `${10 * scale}px ui-monospace, monospace`;
-    ctx.fillText('keyanrenshi.xyz · 长按保存手账长图', width / 2, footerY + (56 * scale));
-
-    return canvas.toDataURL('image/png');
+    let map={};
+    try{const r=await fetch(root+'new-cover-mapping.json',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(r.ok)map=await r.json()}catch{}
+    const [background,flower,seal,...covers]=await Promise.all([
+      loadImage(root+'assets/favorites/favoriteslibrary_card_bg.jpg'),
+      loadImage(root+'assets/stickers/common/botanical_02.png'),
+      loadImage(root+'assets/stickers/common/stationery_05.png'),
+      ...list.map(async w=>{
+        const file=map[w.id]?.file;
+        const fallback=window.gardenCover?.(w.id);
+        const src=file?root+'assets/covers/'+encodeURIComponent(file):fallback?root+fallback:'';
+        return (src&&await loadImage(src)) || await loadImage(root+'assets/covers/'+w.id+'.png') || await loadImage(root+'assets/covers/'+w.id+'.jpg')
+      })
+    ]);
+    const line=(x,y,x2,y2,color='#d7c7b2',lineWidth=1)=>{ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()};
+    const imageFit=(img,x,y,w,h,angle=0)=>{
+      if(!img)return;
+      const ratio=Math.min(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*ratio,ih=img.naturalHeight*ratio;
+      ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(angle);ctx.globalCompositeOperation='multiply';ctx.drawImage(img,-iw/2,-ih/2,iw,ih);ctx.restore();
+    };
+    // Cotton paper, tiled without stretching a supplied image; ruled fallback.
+    ctx.fillStyle='#f8f1e5';ctx.fillRect(0,0,width,height);
+    if(background){
+      const tileH=width*background.naturalHeight/background.naturalWidth;
+      ctx.save();ctx.globalAlpha=.45;
+      for(let y=0;y<height;y+=tileH)ctx.drawImage(background,0,y,width,tileH);
+      ctx.restore();
+    }
+    for(let y=36;y<height;y+=32)line(22,y,width-22,y,'#e0d3bf');
+    ctx.strokeStyle='#b9a68c';ctx.lineWidth=2;ctx.strokeRect(17,17,width-34,height-34);
+    line(25,header-20,width-25,header-20,'#8a514c',2);
+    ctx.textAlign='left';ctx.fillStyle='#824741';ctx.font='bold 21px Georgia, serif';ctx.fillText("MY BOOKMARKS",pad,62);
+    ctx.fillStyle='#322b24';ctx.font='bold 43px "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('我的心选清单',pad,125);
+    ctx.fillStyle='#5a6251';ctx.font='24px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';
+    ctx.fillText('共 '+favoritesList.length+' 部'+(pages>1?' · 第 '+(page+1)+' / '+pages+' 页':''),pad,166);
+    // Date label, like a small library checkout ticket.
+    ctx.fillStyle='#f6ebd9';ctx.fillRect(pad,184,235,38);ctx.strokeStyle='#bfab92';ctx.strokeRect(pad,184,235,38);
+    ctx.fillStyle='#7e6653';ctx.font='19px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText('整理于 '+new Date().toLocaleDateString('zh-CN'),pad+10,210);
+    if(flower)imageFit(flower,width-226,32,174,200,0.09);
+    else {ctx.fillStyle='#8b7658';ctx.font='32px serif';ctx.fillText('✧',width-92,82)}
+    const tape=(x,y)=>{
+      ctx.save();ctx.translate(x,y);ctx.rotate(-.13);ctx.globalCompositeOperation='multiply';ctx.fillStyle='#c6aa7790';ctx.fillRect(-43,-12,86,24);
+      for(let i=-38;i<41;i+=12)line(i,-12,i+7,12,'#f6e5bd90',4);ctx.restore()
+    };
+    const clip=(x,y)=>{
+      ctx.save();ctx.translate(x,y);ctx.rotate(-.15);ctx.strokeStyle='#997943';ctx.lineWidth=4;
+      roundRect(ctx,-12,-24,24,65,12);ctx.stroke();roundRect(ctx,-5,-16,10,48,5);ctx.stroke();ctx.restore()
+    };
+    for(let i=0;i<list.length;i++){
+      const item=list[i],y=header+i*(rowHeight+gap),x=pad,w=width-2*pad;
+      // Individual lending slip with a discreet paper shadow.
+      ctx.fillStyle='#d8c9b580';ctx.fillRect(x+4,y+5,w,rowHeight);
+      ctx.fillStyle='#fffaf0';ctx.fillRect(x,y,w,rowHeight);ctx.strokeStyle='#dac9b3';ctx.lineWidth=1.5;ctx.strokeRect(x,y,w,rowHeight);
+      line(x+194,y+16,x+194,y+rowHeight-16,'#dfd0bb');
+      const px=x+18,py=y+21,pw=154,ph=181;
+      ctx.save();ctx.shadowColor='#392b1d30';ctx.shadowBlur=6;ctx.shadowOffsetY=3;ctx.fillStyle='#fffdf6';ctx.fillRect(px,py,pw,ph);ctx.restore();
+      const ix=px+6,iy=py+6,iw=pw-12,ih=ph-15,img=covers[i];
+      ctx.fillStyle='#e9dfcc';ctx.fillRect(ix,iy,iw,ih);
+      if(img){
+        const ratio=Math.max(iw/img.naturalWidth,ih/img.naturalHeight),sw=iw/ratio,sh=ih/ratio;
+        ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,ix,iy,iw,ih);
+      }else{ctx.fillStyle='#8b7964';ctx.font='20px "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.textAlign='center';ctx.fillText('待补封面',ix+iw/2,iy+ih/2)}
+      if(i%2)clip(px+12,py+12);else tape(px+46,py+2);
+      const tx=x+212,mw=w-232;ctx.textAlign='left';
+      ctx.fillStyle='#776657';ctx.font='22px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText(truncateText(ctx,[item.platform||'同人',item.status].filter(Boolean).join(' · '),mw),tx,y+42);
+      ctx.fillStyle='#352b23';ctx.font='bold 30px "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';
+      let title=String(item.name||'未命名作品'),first=title;
+      while(first.length>1&&ctx.measureText(first).width>mw)first=first.slice(0,-1);
+      ctx.fillText(first,tx,y+85);
+      if(first.length<title.length)ctx.fillText(truncateText(ctx,title.slice(first.length),mw),tx,y+119);
+      ctx.fillStyle='#8a5241';ctx.font='23px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText(truncateText(ctx,item.rating||'暂无评分',mw),tx,y+151);
+      ctx.fillStyle='#736c55';ctx.font='20px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText(truncateText(ctx,(item.tags||[]).slice(0,3).join(' · '),mw),tx,y+180);
+      ctx.fillStyle='#826d58';ctx.font='20px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", ArchivePosterCJK, sans-serif';ctx.fillText('收藏于 '+(item.addedAt?formatPosterDate(item.addedAt):'未记录'),tx,y+211);
+    }
+    const fy=height-footer;line(pad,fy+14,width-pad,fy+14,'#9f8b71',1.5);
+    ctx.fillStyle='#65584b';ctx.textAlign='left';ctx.font='bold 24px "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('閲読器作品記録 · 访客私人心选',pad,fy+72);
+    ctx.font='20px Georgia, serif';ctx.fillStyle='#8a7968';ctx.fillText('keyanrenshi.xyz',pad,fy+108);
+    // A restrained burgundy oval ink seal, with optional existing paper sticker behind it.
+    if(seal)imageFit(seal,width-194,fy+29,130,115,-.2);
+    ctx.save();ctx.translate(width-109,fy+89);ctx.rotate(-Math.PI/15);ctx.globalAlpha=.86;
+    ctx.strokeStyle='#943b40';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,69,33,0,0,Math.PI*2);ctx.stroke();
+    ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,62,27,0,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#943b40';ctx.textAlign='center';ctx.font='bold 20px "Noto Serif CJK SC", SimSun, ArchivePosterCJK, serif';ctx.fillText('馆藏心选',0,7);ctx.restore();
+    const png=canvas.toDataURL('image/png');if(png==='data:,')throw Error('设备不支持此画布大小');return png;
   }
 
   // 6. 海报弹窗控制器 (Modal)
@@ -304,6 +185,7 @@
         </div>
 
         <div class="fav-poster-modal__footer">
+          <label id="favPosterPages" hidden>长图分段 <select id="favPosterPage" aria-label="长图分段"></select></label>
           <a id="favPosterDownloadBtn" href="#" download="我的心选清单长图.png" class="fav-poster-action-btn fav-poster-action-btn--primary">
             下载手账长图 (PNG)
           </a>
@@ -346,23 +228,27 @@
     const img = modal.querySelector('#favPosterImg');
     const downloadBtn = modal.querySelector('#favPosterDownloadBtn');
 
-    loading.hidden = false;
-    preview.hidden = true;
+    const pager=modal.querySelector('#favPosterPage'),pages=Math.ceil(list.length/PAGE_SIZE);
+    pager.replaceChildren(...Array.from({length:pages},(_,i)=>new Option('第 '+(i+1)+' / '+pages+' 张',String(i))));
+    modal.querySelector('#favPosterPages').hidden=pages<=1;
+    let request=0;
+    async function drawPage(){
+      const token=++request;
+      loading.innerHTML='<div class="fav-poster-loading__spinner"></div><p>正在生成手账长图海报…</p>';
+      loading.hidden=false;preview.hidden=true;downloadBtn.removeAttribute('href');downloadBtn.setAttribute('aria-disabled','true');
+      try{
+        const dataUrl=await renderPosterCanvas(list,Number(pager.value));
+        if(token!==request)return;
+        img.src=dataUrl;downloadBtn.href=dataUrl;downloadBtn.removeAttribute('aria-disabled');
+        downloadBtn.download=`我的心选清单长图-${new Date().toISOString().slice(0,10)}${pages>1?'-'+(Number(pager.value)+1):''}.png`;
+        loading.hidden=true;preview.hidden=false;
+      }catch(err){if(token===request){console.error('海报生成失败',err);loading.textContent='长图生成失败，请切换分段或重新打开。'}}
+    }
+    pager.onchange=drawPage;
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
 
-    try {
-      const dataUrl = await renderPosterCanvas(list);
-      img.src = dataUrl;
-      downloadBtn.href = dataUrl;
-      downloadBtn.download = `我的心选清单长图-${new Date().toISOString().slice(0, 10)}.png`;
-
-      loading.hidden = true;
-      preview.hidden = false;
-    } catch (err) {
-      console.error('海报生成失败', err);
-      loading.innerHTML = '<p style="color:#b83d5a;">长图生成遇到了点小问题，请稍后重试。</p>';
-    }
+    await drawPage();
   }
 
   // 挂载到全局
@@ -372,3 +258,4 @@
     ensurePosterModal
   };
 })();
+

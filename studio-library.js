@@ -1,4 +1,4 @@
-function archiveDesk({crop,works,cover,go,edit,redraw,escape,notes,refresh}) {
+function archiveDesk({coverError,crop,works,cover,go,edit,redraw,escape,notes,refresh}) {
   const $=desk.el, h=escape
   function stamp(w){
     if(w.edited)return w.edited
@@ -19,8 +19,8 @@ function archiveDesk({crop,works,cover,go,edit,redraw,escape,notes,refresh}) {
     const src=cover(w.id),c=crop(w.id)||{}
     const pos=Number(c.x??50)+'% '+Number(c.y??20)+'%'
     const style='object-position:'+pos+';transform-origin:'+pos+';transform:scale('+Number(c.zoom??100)/100+')'
-    return '<button class="book-link" data-open="'+w.id+'">'+(src?'<span class="book-cover"><img style="'+style+'" loading="lazy" alt="" src="'+h(src)+'"></span>':'<small>待补封面</small>')+
-      '<span>'+h(w.name)+'</span><small>'+h(w.playStatus||'未记录')+'</small></button>'
+    return '<button class="book-link" data-open="'+w.id+'">'+(src?'<span class="book-cover"><img style="'+style+'" loading="lazy" alt="" src="'+h(src)+'"></span>':'<span class="book-cover book-cover--empty">待补封面</span>')+
+      '<span class="book-title">'+h(w.name)+'</span><small>'+h(w.playStatus||'未记录')+'</small></button>'
   }
   function home(){
     const rows=works()
@@ -48,10 +48,10 @@ function archiveDesk({crop,works,cover,go,edit,redraw,escape,notes,refresh}) {
     container.replaceChildren()
     const records=(await desk.list('version:'+id+':')).reverse()
     if(!records.length) container.textContent='此浏览器尚无旧版本。每次保存修改前会自动记录快照。'
-    for(const {work,time,coverData} of records){
+    for(const {work,time,coverData,coverBackupUnavailable} of records){
       const row=document.createElement('div')
       row.className='desk-line'
-      row.innerHTML='<span>'+new Date(time).toLocaleString()+' · '+h(work.name)+' '+h(work.rating||'')+'</span><button class="studio-btn">查看</button><button class="studio-btn">恢复到编辑器</button>'
+      row.innerHTML='<span>'+new Date(time).toLocaleString()+' · '+h(work.name)+' '+h(work.rating||'')+(coverBackupUnavailable?' · 原图无法下载，已保留原链接':'')+'</span><button class="studio-btn">查看</button><button class="studio-btn">恢复到编辑器</button>'
       row.children[1].onclick=()=>{
         const preview=$('pagePreview')
         preview.querySelector('iframe').srcdoc=StudioOnline.preview(work,null,coverData||(work.coverUrl?new URL(work.coverUrl,location.href).href:''))
@@ -62,6 +62,12 @@ function archiveDesk({crop,works,cover,go,edit,redraw,escape,notes,refresh}) {
     }
     dialog.showModal()
   }
+  $('gallery').addEventListener('error',e=>{
+    const img=e.target;if(!(img instanceof HTMLImageElement))return;
+    const button=img.closest('[data-open]');if(!button)return;
+    coverError?.(button.dataset.open,img.getAttribute('src'));
+    const frame=img.closest('.book-cover');if(frame){frame.replaceChildren(Object.assign(document.createElement('small'),{textContent:'外链异常 / 加载失败'}));frame.classList.add('book-cover--empty')}
+  },true)
   document.addEventListener('click',e=>{
     const btn=e.target.closest('button')
     if(!btn)return
@@ -116,3 +122,4 @@ function archiveDesk({crop,works,cover,go,edit,redraw,escape,notes,refresh}) {
   }
   return {home,enter,sort,images,showFilter}
 }
+

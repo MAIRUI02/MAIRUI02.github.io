@@ -30,11 +30,11 @@ const desk = (() => {
     }
   }
   const missing=(w,cover)=>[!cover(w.id)&&'封面',!w.hasNotes&&'手记',!w.rating&&'评分',!w.tags?.length&&'标签'].filter(Boolean)
-  function filter(rows,cover){
+  function filter(rows,cover,isBroken=()=>false){
     const gap=el('missing').value
     return rows.filter(w=>{
       const gaps=missing(w,cover)
-      return (!gap || (gap==='全部'?gaps.length:gap==='已写' ? w.hasNotes:gaps.includes(gap))) &&
+      return (!gap || (gap==='全部'?gaps.length:gap==='已写' ? w.hasNotes:gap==='外链异常'?isBroken(w):gap==='封面问题'?gaps.includes('封面')||isBroken(w):gaps.includes(gap))) &&
         ['platform','status','playStatus','rating','tags'].every(k=>{
           const val=el('filter-'+k).value
           return !val || (k==='tags'?w.tags?.includes(val):w[k]===val)
@@ -100,18 +100,23 @@ const desk = (() => {
           const result=await (await request(target,{headers:opt.headers})).json()
           if(!result.work)throw Error(result.error||'无法读取原版本')
           const work=result.work,time=Date.now()
-          let coverData
-          if(work.coverUrl && JSON.parse(opt.body).coverImageBase64){
-            const response=await window.fetch(work.coverUrl)
-            if(!response.ok)throw Error('旧封面无法备份，请稍后再试')
-            const blob=await response.blob()
-            coverData=await new Promise((resolve,reject)=>{
-              const reader=new FileReader()
-              reader.onload=()=>resolve(reader.result);reader.onerror=reject
-              reader.readAsDataURL(blob)
-            })
+          let coverData,coverBackupUnavailable=false;
+          const body=JSON.parse(opt.body);
+          const patch=body.items?.find(item=>item.id===work.id)?.patch||body;
+          if(work.coverUrl && patch.coverImageBase64){
+            try{
+              const response=await window.fetch(work.coverUrl,{credentials:'omit',signal:AbortSignal.timeout(5000)});
+              if(!response.ok)throw Error('旧封面无法读取');
+              const blob=await response.blob();
+              if(!blob.type.startsWith('image/'))throw Error('旧链接不是图片');
+              coverData=await new Promise((resolve,reject)=>{
+                const reader=new FileReader()
+                reader.onload=()=>resolve(reader.result);reader.onerror=reject
+                reader.readAsDataURL(blob)
+              })
+            }catch{coverBackupUnavailable=true}
           }
-          await put('version:'+work.id+':'+time,{work,time,coverData})
+          await put('version:'+work.id+':'+time,{work,time,coverData,coverBackupUnavailable})
         }
         const r=await request(url,opt), data=await r.clone().json()
         if(!r.ok||data.success===false)throw Error(data.error||'保存失败')
@@ -165,3 +170,4 @@ const desk = (() => {
   }
   return {el,filters,filter,missing,quick,report,client,drafts,read,put,list,remove}
 })()
+
