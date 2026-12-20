@@ -38,7 +38,7 @@
     canvas.height=(bottom+62)*2;
     const ctx=canvas.getContext('2d');
     ctx.scale(2,2);
-    const paper='#f8f4e8', ink='#2e2924', red='#8c3232';
+    const paper='#faf5ea', edge='#dfd3c0', ink='#4a3728', ruling='#cbbda8', red='#7a3030';
     const serif='"Noto Serif SC","Songti SC","Noto Serif CJK SC",SimSun,ArchivePosterCJK,serif';
     const typewriter='"Courier New","Liberation Mono",monospace';
     async function loadFont(){
@@ -68,15 +68,28 @@
     const [seal,covers]=await Promise.all([
       loadImage(root+'assets/favorites/stickers_cut_v2/sticker_01.png'),thumbnails(),loadFont()
     ]);
+    const height=canvas.height/2;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(.5,.5,width-1,height-1,12);
+    else ctx.rect(.5,.5,width-1,height-1);
     ctx.fillStyle=paper;
-    ctx.fillRect(0,0,width,bottom+62);
+    ctx.fill();
+    ctx.strokeStyle=edge;
+    ctx.lineWidth=1;
+    ctx.stroke();
     // At 2x, half-unit coordinates land on physical pixels.
-    ctx.fillStyle=ink;
-    const rule=(y,weight=1)=>ctx.fillRect(left,y,right-left,weight);
-    rule(112,3);rule(162);rule(210);rule(215.5,2.5);
-    ctx.fillRect(divider,top,1.5,bottom-top);
+    function rule(y,weight=1,color=ink){
+      ctx.fillStyle=color;
+      ctx.fillRect(left,y,right-left,weight);
+    }
+    rule(112,3);
+    rule(162,1,ruling);
+    rule(210);
+    rule(215.5,2.5);
     rule(start-3,3);
-    for(let i=1;i<=list.length+blank;i++)rule(start+i*row);
+    for(let i=1;i<=list.length+blank;i++)rule(start+i*row,1,ruling);
+    ctx.fillStyle=ink;
+    ctx.fillRect(divider,top,1.5,bottom-top);
     function print(value,x,y,font,align='left',color=ink,max=Infinity){
       ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;
       let text=String(value);
@@ -88,15 +101,15 @@
       ctx.fillText(text,x,y);
     }
     const center=width/2;
-    print('L I B R A R Y   C A R D',center,39,'bold 14px '+typewriter,'center');
+    print('L I B R A R Y   C A R D',center,39,'bold 14px '+typewriter,'center',red);
     print('我的心选清单',center,88,'bold 34px '+serif,'center');
     print('List Name',left+6,146,'bold 16px '+typewriter);
     print('Date / Count',left+6,193,'bold 16px '+typewriter);
     print('访客私人心选 · 磕研人士',divider+16,147,'18px '+serif);
     print(cardDate(Date.now())+'  ·  共 '+favoritesList.length+' 部作品',divider+16,193,'17px '+serif);
     const dateX=(left+divider)/2,titleX=(divider+right)/2;
-    print('DATE',dateX,248,'bold 16px '+typewriter,'center');
-    print('TITLE & RECORD',titleX,248,'bold 16px '+typewriter,'center');
+    print('DATE',dateX,248,'bold 16px '+typewriter,'center',red);
+    print('TITLE & RECORD',titleX,248,'bold 16px '+typewriter,'center',red);
     list.forEach((work,i)=>{
       const y=start+i*row, x=divider+16, max=right-x-75;
       print(cardDate(work.addedAt),dateX,y+49,'italic bold 17px '+typewriter,'center',red,140);
@@ -118,10 +131,13 @@
     });
     if(seal){
       ctx.save();
-      ctx.translate(right-67,bottom-39);ctx.rotate(-Math.PI/15);
+      // Center the visible imprint across the two rules of the last blank row.
+      const sealWidth=210;
+      ctx.translate(right-94,bottom-row/2);
+      ctx.rotate(-12*Math.PI/180);
       ctx.globalCompositeOperation='multiply';
-      const h=124*seal.naturalHeight/seal.naturalWidth;
-      ctx.drawImage(seal,-62,-h/2,124,h);
+      const h=sealWidth*seal.naturalHeight/seal.naturalWidth;
+      ctx.drawImage(seal,-sealWidth/2,-h/2,sealWidth,h);
       ctx.restore();
     }
     print('阅读器作品记录 · keyanrenshi.xyz',center,bottom+37,'13px '+serif,'center');
