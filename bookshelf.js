@@ -160,7 +160,14 @@
   const favorite = document.createElement('button');
   favorite.type = 'button';
   favorite.className = 'shelf-favorite';
-  dialog.querySelector('.shelf-detail-copy').append(favorite);
+  if (integrated) {
+    const actions = document.createElement('div');
+    actions.className = 'shelf-detail-actions';
+    actions.append(dialog.querySelector('.shelf-open-work'), favorite);
+    dialog.querySelector('.shelf-detail-layout').append(actions);
+  } else {
+    dialog.querySelector('.shelf-detail-copy').append(favorite);
+  }
   let selected = null;
   let opener = null;
   let openingTimer;
@@ -224,7 +231,7 @@
     dialog.querySelector('.shelf-detail-category').textContent = category(work);
     dialog.querySelector('.shelf-detail-meta').textContent = [work.platform, work.status, work.playStatus].filter(Boolean).join(' · ');
     dialog.querySelector('.shelf-detail-rating').textContent = work.rating ? `推荐指数 ${work.rating}` : '暂未评分';
-    window.ArchiveReadingProgress?.renderDialogWidget(dialog.querySelector('.shelf-detail-copy'), work);
+    window.ArchiveReadingProgress?.renderDialogWidget(dialog.querySelector('.shelf-detail-layout'), work);
     const tags = dialog.querySelector('.shelf-detail-tags');
     tags.replaceChildren(...(work.tags || []).map(tag => {
       const b = document.createElement('button');
@@ -249,14 +256,15 @@
     openingTimer = setTimeout(() => {
       if (!dialog.open) {
         dialog.showModal();
+        dialog.scrollTop = 0;
         document.documentElement.classList.add('shelf-modal-open');
         animateCover(false);
       }
-    }, reducedMotion() ? 0 : 360);
+    }, reducedMotion() || !button.matches('.shelf-book') ? 0 : 360);
   }
   function animateCover(returning) {
     const cover = dialog.querySelector('.shelf-cover-slot');
-    if (reducedMotion() || !cover || !opener?.isConnected) return null;
+    if (reducedMotion() || !cover || !opener?.isConnected || !opener.matches('.shelf-book')) return null;
     const from = opener.getBoundingClientRect();
     const to = cover.getBoundingClientRect();
     const transform = `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height}) rotateY(-70deg)`;
@@ -283,6 +291,23 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !dialog.open) { clearTimeout(openingTimer); opener?.classList.remove('is-pulled'); }
   });
+  if (integrated) {
+    const works = new Map(window.WORKS.map(work => [work.id, work]));
+    cards.forEach((card, id) => {
+      const link = card.querySelector('.card-link');
+      if (!link || !works.has(id)) return;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.target.closest('button')) return;
+        event.preventDefault();
+        openBook(works.get(id), link);
+      });
+    });
+    window.addEventListener('archive:open-book', ({ detail }) => {
+      if (works.has(detail.id) && cards.has(detail.id)) openBook(works.get(detail.id), detail.trigger);
+    });
+  }
+
   function syncAllProgressSpines() {
     records.forEach(r => window.ArchiveReadingProgress?.decorateSpine(r.button, r.work.id));
   }

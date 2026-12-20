@@ -27,36 +27,36 @@
 
   // 24 Ornate Enamel Badges mapped to the sliced sheets in assets/stickers/read/
   const BADGES = [
-    // Set 1: 坚持与量级 (s-3242382386)
-    { id: 'first_open', group: '坚持与量级', name: '初阅启封', desc: '完成首次阅读打卡', img: 'set1_01.png', check: s => s.totalLogs >= 1 },
-    { id: 'streak_3', group: '坚持与量级', name: '三日微光', desc: '连续阅读 3 天', img: 'set1_02.png', check: s => s.maxStreak >= 3 },
-    { id: 'streak_7', group: '坚持与量级', name: '七日长明', desc: '连续阅读 7 天', img: 'set1_03.png', check: s => s.maxStreak >= 7 },
-    { id: 'streak_14', group: '坚持与量级', name: '双周灯火', desc: '连续阅读 14 天', img: 'set1_04.png', check: s => s.maxStreak >= 14 },
-    { id: 'logs_10', group: '坚持与量级', name: '十页手记', desc: '累计推进 10 次', img: 'set1_05.png', check: s => s.totalLogs >= 10 },
-    { id: 'logs_30', group: '坚持与量级', name: '三十刻钟', desc: '累计推进 30 次', img: 'set1_06.png', check: s => s.totalLogs >= 30 },
-    { id: 'done_1', group: '坚持与量级', name: '首卷落印', desc: '标记读完 1 部作品', img: 'set1_07.png', check: s => s.doneCount >= 1 },
-    { id: 'done_5', group: '坚持与量级', name: '卷帙浩繁', desc: '标记读完 5 部作品', img: 'set1_08.png', check: s => s.doneCount >= 5 },
+    // Set 1: 坚持与累积 (s-3242382386)
+    { id: 'first_open', group: '坚持与累积', name: '初阅启封', desc: '完成首次阅读打卡', img: 'set1_01.png', value: s => s.totalLogs, goal: 1, unit: '次' },
+    { id: 'streak_3', group: '坚持与累积', name: '三日微光', desc: '连续阅读 3 天', img: 'set1_02.png', value: s => s.maxStreak, goal: 3, unit: '天' },
+    { id: 'streak_7', group: '坚持与累积', name: '七日长明', desc: '连续阅读 7 天', img: 'set1_03.png', value: s => s.maxStreak, goal: 7, unit: '天' },
+    { id: 'streak_14', group: '坚持与累积', name: '双周灯火', desc: '连续阅读 14 天', img: 'set1_04.png', value: s => s.maxStreak, goal: 14, unit: '天' },
+    { id: 'logs_10', group: '坚持与累积', name: '十页手记', desc: '累计推进 10 次', img: 'set1_05.png', value: s => s.totalLogs, goal: 10, unit: '次' },
+    { id: 'logs_30', group: '坚持与累积', name: '三十刻钟', desc: '累计推进 30 次', img: 'set1_06.png', value: s => s.totalLogs, goal: 30, unit: '次' },
+    { id: 'done_1', group: '坚持与累积', name: '首卷落印', desc: '标记读完 1 部作品', img: 'set1_07.png', value: s => s.doneCount, goal: 1, unit: '部' },
+    { id: 'done_5', group: '坚持与累积', name: '卷帙浩繁', desc: '标记读完 5 部作品', img: 'set1_08.png', value: s => s.doneCount, goal: 5, unit: '部' },
     // Set 2: 作息与氛围彩蛋 (s-2811733898)
-    { id: 'night_owl', group: '作息与氛围', name: '守夜猫头鹰', desc: '23:00–04:00 间打卡', img: 'set2_01.png', check: s => s.flags.nightOwl },
-    { id: 'candle_late', group: '作息与氛围', name: '烛下夜读', desc: '21:00–23:00 间打卡', img: 'set2_02.png', check: s => s.flags.eveningRead },
-    { id: 'early_bird', group: '作息与氛围', name: '晨曦铃兰', desc: '05:00–09:00 间打卡', img: 'set2_03.png', check: s => s.flags.morningRead },
-    { id: 'afternoon_tea', group: '作息与氛围', name: '午后茶歇', desc: '14:00–17:00 间打卡', img: 'set2_04.png', check: s => s.flags.afternoonRead },
-    { id: 'weekend_sun', group: '作息与氛围', name: '假日晴窗', desc: '在周末推进阅读', img: 'set2_05.png', check: s => s.flags.weekendRead },
-    { id: 'halfway_mark', group: '作息与氛围', name: '半卷回响', desc: '任一作品进度达 50%', img: 'set2_06.png', check: s => s.hasHalf },
-    { id: 'sprint_mark', group: '作息与氛围', name: '终章冲刺', desc: '任一作品进度达 75%', img: 'set2_07.png', check: s => s.hasSprint },
-    { id: 'month_15', group: '作息与氛围', name: '月下书签', desc: '本月累计推进 15 次', img: 'set2_08.png', check: s => s.monthLogs >= 15 },
+    { id: 'night_owl', group: '作息与氛围', name: '守夜猫头鹰', desc: '23:00–04:00 间打卡', img: 'set2_01.png', value: s => Number(Boolean(s.flags.nightOwl)), goal: 1, unit: '次' },
+    { id: 'candle_late', group: '作息与氛围', name: '烛下夜读', desc: '21:00–23:00 间打卡', img: 'set2_02.png', value: s => Number(Boolean(s.flags.eveningRead)), goal: 1, unit: '次' },
+    { id: 'early_bird', group: '作息与氛围', name: '晨曦铃兰', desc: '05:00–09:00 间打卡', img: 'set2_03.png', value: s => Number(Boolean(s.flags.morningRead)), goal: 1, unit: '次' },
+    { id: 'afternoon_tea', group: '作息与氛围', name: '午后茶歇', desc: '14:00–17:00 间打卡', img: 'set2_04.png', value: s => Number(Boolean(s.flags.afternoonRead)), goal: 1, unit: '次' },
+    { id: 'weekend_sun', group: '作息与氛围', name: '假日晴窗', desc: '在周末推进阅读', img: 'set2_05.png', value: s => Number(Boolean(s.flags.weekendRead)), goal: 1, unit: '次' },
+    { id: 'halfway_mark', group: '作息与氛围', name: '半卷回响', desc: '任一作品进度达 50%', img: 'set2_06.png', value: s => s.bestPercent, goal: 50, unit: '个百分点' },
+    { id: 'sprint_mark', group: '作息与氛围', name: '终章冲刺', desc: '任一作品进度达 75%', img: 'set2_07.png', value: s => s.bestPercent, goal: 75, unit: '个百分点' },
+    { id: 'month_15', group: '作息与氛围', name: '月下书签', desc: '本月累计推进 15 次', img: 'set2_08.png', value: s => s.monthLogs, goal: 15, unit: '次' },
     // Set 3: 分区/路线收集/破冰 (s-2654271571)
-    { id: 'area_ancient', group: '分区与破冰', name: '折扇古韵', desc: '记录 1 部古风区作品', img: 'set3_01.png', check: s => s.areas['古风区'] >= 1 },
-    { id: 'area_ancient_3', group: '分区与破冰', name: '青玉藏珍', desc: '记录 3 部古风区作品', img: 'set3_02.png', check: s => s.areas['古风区'] >= 3 },
-    { id: 'area_modern', group: '分区与破冰', name: '现代奇谭', desc: '记录 1 部现代区作品', img: 'set3_03.png', check: s => s.areas['现代区'] >= 1 },
-    { id: 'area_film', group: '分区与破冰', name: '光影入场券', desc: '记录 1 部光影区作品', img: 'set3_04.png', check: s => s.areas['光影区'] >= 1 },
-    { id: 'area_real', group: '分区与破冰', name: '星光留影', desc: '记录 1 部真人区作品', img: 'set3_05.png', check: s => s.areas['真人区'] >= 1 },
-    { id: 'caught_up', group: '分区与破冰', name: '追平前线', desc: '标记追平 1 部连载', img: 'set3_06.png', check: s => s.caughtCount >= 1 },
-    { id: 'route_lover', group: '分区与破冰', name: '多线旅人', desc: '记录 1 部含分线/结局的作品', img: 'set3_07.png', check: s => s.routeCount >= 1 },
-    { id: 'explorer_all', group: '分区与破冰', name: '破茧全览', desc: '记录 5 部及以上不同作品', img: 'set3_08.png', check: s => s.trackedCount >= 5 },
+    { id: 'area_ancient', group: '分区与破冰', name: '折扇古韵', desc: '记录 1 部古风区作品', img: 'set3_01.png', value: s => s.areas['古风区'], goal: 1, unit: '部' },
+    { id: 'area_ancient_3', group: '分区与破冰', name: '青玉藏珍', desc: '记录 3 部古风区作品', img: 'set3_02.png', value: s => s.areas['古风区'], goal: 3, unit: '部' },
+    { id: 'area_modern', group: '分区与破冰', name: '现代奇谭', desc: '记录 1 部现代区作品', img: 'set3_03.png', value: s => s.areas['现代区'], goal: 1, unit: '部' },
+    { id: 'area_film', group: '分区与破冰', name: '光影入场券', desc: '记录 1 部光影区作品', img: 'set3_04.png', value: s => s.areas['光影区'], goal: 1, unit: '部' },
+    { id: 'area_real', group: '分区与破冰', name: '星光留影', desc: '记录 1 部真人区作品', img: 'set3_05.png', value: s => s.areas['真人区'], goal: 1, unit: '部' },
+    { id: 'caught_up', group: '分区与破冰', name: '追平前线', desc: '标记追平 1 部连载', img: 'set3_06.png', value: s => s.caughtCount, goal: 1, unit: '部' },
+    { id: 'route_lover', group: '分区与破冰', name: '多线旅人', desc: '记录 1 部含分线/结局的作品', img: 'set3_07.png', value: s => s.routeCount, goal: 1, unit: '部' },
+    { id: 'explorer_all', group: '分区与破冰', name: '破茧全览', desc: '记录 5 部及以上不同作品', img: 'set3_08.png', value: s => s.trackedCount, goal: 5, unit: '部' },
   ];
 
-  const BADGE_GROUPS = ['全部', '坚持与量级', '作息与氛围', '分区与破冰'];
+  const BADGE_GROUPS = ['全部', '坚持与累积', '作息与氛围', '分区与破冰'];
 
   const worksList = () => window.WORKS || window.WORKS_DATA || [];
   const worksById = () => {
@@ -224,14 +224,13 @@
     const wMap = worksById();
     const entries = Object.entries(progress);
     const areas = { '古风区': 0, '现代区': 0, '光影区': 0, '真人区': 0, '其他作品': 0 };
-    let doneCount = 0, caughtCount = 0, routeCount = 0, hasHalf = false, hasSprint = false;
+    let doneCount = 0, caughtCount = 0, routeCount = 0, bestPercent = 0;
     for (const [id, rec] of entries) {
       if (rec.status === 'done') doneCount++;
       if (rec.status === 'caught') caughtCount++;
       if (rec.unit === 'route') routeCount++;
       const pct = computePercent(rec);
-      if (pct !== null && pct >= 50) hasHalf = true;
-      if (pct !== null && pct >= 75) hasSprint = true;
+      bestPercent = Math.max(bestPercent, pct ?? 0);
       const w = wMap.get(id);
       if (w) areas[categoryOf(w)] = (areas[categoryOf(w)] || 0) + 1;
     }
@@ -266,8 +265,7 @@
       doneCount,
       caughtCount,
       routeCount,
-      hasHalf,
-      hasSprint,
+      bestPercent,
       areas,
       totalLogs,
       monthLogs,
@@ -296,7 +294,7 @@
     const unlocked = getUnlockedBadges();
     const newlyUnlocked = [];
     for (const b of BADGES) {
-      if (!unlocked[b.id] && b.check(stats)) {
+      if (!unlocked[b.id] && b.value(stats) >= b.goal) {
         unlocked[b.id] = { unlockedAt: Date.now() };
         newlyUnlocked.push(b);
       }
@@ -332,7 +330,8 @@
   }
 
   function applyUpdate(workId, nextRec, { logDelta = 1, message = '', slam = false, undoable = true } = {}) {
-    if (currentMode === 'owner') {
+    const switching = currentMode === 'owner';
+    if (switching) {
       // Automatically switch visitor to personal mode on edit so owner static data stays untouched
       currentMode = 'visitor';
       const m = getMeta();
@@ -369,8 +368,9 @@
     if (crossedStage) lastSlamWorkId = workId;
 
     const unlocked = checkAndUnlockBadges(false);
-    emitChange(workId, today);
-    updateHubIncremental(today);
+    emitChange(switching ? null : workId, today);
+    if (switching) updateHubFull();
+    else updateHubIncremental(today);
 
     if (message && !unlocked.length) {
       showToast(message, { undo: undoable });
@@ -702,10 +702,24 @@
     const log = currentMode === 'owner' ? buildOwnerSyntheticLog() : getLogMap();
     const today = new Date();
     const todayKey = dateKeyOf(today);
-    const totalDays = 16 * 7; // 16 weeks
+    const totalDays = 15 * 7 + (today.getDay() || 7);
     const start = new Date(today);
     start.setDate(today.getDate() - (totalDays - 1));
 
+    const scroll = grid.parentElement;
+    const tip = hubEl.querySelector('.rp-heat-tip');
+    tip.hidden = true;
+    const hide = () => { tip.hidden = true; };
+    scroll.onscroll = hide;
+    const days = ['一', '', '三', '', '五', '', '日'];
+    days.forEach((day, i) => {
+      const label = document.createElement('span');
+      label.className = 'rp-heat-day';
+      label.textContent = day;
+      label.style.gridArea = `${i + 2} / 1`;
+      grid.append(label);
+    });
+    let lastMonth = -1;
     for (let i = 0; i < totalDays; i++) {
       const d = new Date(start);
       d.setDate(start.getDate() + i);
@@ -717,11 +731,31 @@
       cell.className = 'rp-heat-cell' + (dk === todayKey ? ' is-today' : '');
       cell.dataset.date = dk;
       cell.dataset.level = String(level);
-      cell.setAttribute('aria-label', `${dk}：推进 ${count} 次`);
-      cell.title = `${dk} · 推进 ${count} 次`;
+      cell.setAttribute('aria-label', `${dk}：${currentMode === "owner" ? "更新" : "推进"} ${count} 次`);
+      const col = Math.floor(i / 7) + 2;
+      cell.style.gridArea = `${i % 7 + 2} / ${col}`;
+      if (i % 7 === 0 && d.getMonth() !== lastMonth && (i || d.getDate() <= 21)) {
+        lastMonth = d.getMonth();
+        const month = document.createElement('span');
+        month.style.gridArea = `1 / ${Math.min(col, 16)} / auto / span 2`;
+        month.textContent = `${lastMonth + 1}月`;
+        grid.append(month);
+      }
+      const show = () => {
+        tip.textContent = cell.getAttribute('aria-label').replace('：', ' · ');
+        tip.hidden = false;
+        const rect = cell.getBoundingClientRect();
+        const wrap = tip.parentElement.getBoundingClientRect();
+        tip.style.left = Math.max(0, Math.min(rect.left - wrap.left - tip.offsetWidth / 2 + 6, wrap.width - tip.offsetWidth)) + 'px';
+        tip.style.top = rect.top - wrap.top - tip.offsetHeight - 6 + 'px';
+      };
+      cell.onmouseenter = cell.onfocus = cell.onclick = show;
+      cell.onmouseleave = cell.onblur = hide;
+      cell.onkeydown = e => { if (e.key === 'Escape') hide(); };
       grid.append(cell);
       heatCells.set(dk, cell);
     }
+    requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; });
   }
 
   function buildOwnerSyntheticLog() {
@@ -745,11 +779,11 @@
       : Object.entries(getProgressMap()).map(([id, rec]) => ({ id, rec })).filter(x => x.rec && x.rec.status !== 'done');
 
     source.sort((a, b) => (b.rec.updatedAt || 0) - (a.rec.updatedAt || 0));
-    const top = source.slice(0, 4);
-    wrap.hidden = !top.length;
-    if (!top.length) return;
+    const top = source.filter(x => wMap.has(x.id) && x.rec.status !== 'unread').slice(0, 4);
+
     const list = wrap.querySelector('.rp-continue-list');
     list.replaceChildren();
+    wrap.querySelector('.rp-cold-start').hidden = !!top.length;
     for (const { id, rec } of top) {
       const w = wMap.get(id);
       if (!w) continue;
@@ -762,14 +796,12 @@
       openBtn.innerHTML = `
         <span class="rp-continue-name"></span>
         <span class="rp-continue-meta"></span>
-        <span class="rp-continue-bar"><span style="width:${pct !== null ? pct : 12}%"></span></span>`;
+        <span class="rp-continue-bar${pct === null ? ' is-unknown' : ''}"><span style="width:${pct ?? 100}%"></span></span>`;
       openBtn.querySelector('.rp-continue-name').textContent = cleanTitle(w.name);
-      openBtn.querySelector('.rp-continue-meta').textContent = formatProgressText(rec);
-      openBtn.onclick = () => {
-        const spineBtn = document.querySelector(`.shelf-book[data-work-id="${id}"]`);
-        if (spineBtn) spineBtn.click();
-        else location.href = `works/${id}.html`;
-      };
+      const date = rec.updatedAt && dateKeyOf(new Date(rec.updatedAt));
+      const when = !date ? '' : date === dateKeyOf() ? '今日已推' : date.slice(5).replace('-', '/') + (rec.fromOwner ? ' 更新' : ' 阅读');
+      openBtn.querySelector('.rp-continue-meta').textContent = [formatProgressText(rec), when].filter(Boolean).join(' · ');
+      openBtn.onclick = () => window.dispatchEvent(new CustomEvent('archive:open-book', { detail: { id, trigger: openBtn } }));
       item.append(openBtn);
       if (currentMode === 'visitor') {
         const plus = document.createElement('button');
@@ -783,6 +815,19 @@
       }
       list.append(item);
     }
+  }
+
+  function showBadgeProgress(badge) {
+    const stats = computeStats();
+    const current = badge.id.startsWith('streak_') ? stats.streak : badge.value(stats);
+    const remaining = Math.max(0, badge.goal - current);
+    const dialog = hubEl.querySelector('.rp-badge-info');
+    dialog.querySelector('strong').textContent = badge.name;
+    dialog.querySelector('p').textContent = badge.desc;
+    dialog.querySelector('small').textContent = remaining
+      ? `还差 ${remaining} ${badge.unit}点亮`
+      : '已达成';
+    dialog.showModal();
   }
 
   function renderBadges() {
@@ -809,7 +854,11 @@
     for (const b of BADGES) {
       if (activeBadgeTab !== '全部' && b.group !== activeBadgeTab) continue;
       const isOpen = Boolean(unlocked[b.id]);
-      const card = document.createElement('div');
+      const card = document.createElement(isOpen ? 'div' : 'button');
+      if (!isOpen) {
+        card.type = 'button';
+        card.onclick = () => showBadgeProgress(b);
+      }
       card.className = 'rp-badge-card' + (isOpen ? ' is-unlocked' : '');
       const dateStr = isOpen ? dateKeyOf(new Date(unlocked[b.id].unlockedAt)) : '';
       card.title = isOpen ? `${b.name} · ${dateStr} 解锁` : `${b.name}：${b.desc}`;
@@ -824,20 +873,20 @@
     if (!hubEl) return;
     const statsEl = hubEl.querySelector('.rp-hub-stats');
     const ownerBanner = hubEl.querySelector('.rp-owner-banner');
-    const coldStart = hubEl.querySelector('.rp-cold-start');
+
     const backupDot = hubEl.querySelector('.rp-backup-dot');
 
     if (currentMode === 'owner') {
       const ownerTracked = worksList().filter(w => parseOwnerRecord(w)).length;
       const ownerDone = worksList().filter(w => parseOwnerRecord(w)?.status === 'done').length;
       statsEl.innerHTML = `馆主记录：<strong>${ownerTracked}</strong> 部有状态 · <strong>${ownerDone}</strong> 部已读完（只读预览）`;
-      ownerBanner.hidden = false;
-      coldStart.hidden = true;
+      ownerBanner.textContent = '馆主记录仅供浏览，热力图按作品更新时间统计。徽章属于你，打卡后自动切回「我的记录」。';
+
     } else {
       const s = computeStats();
       statsEl.innerHTML = `本月推进 <strong>${s.monthLogs}</strong> 次 · 连续 <strong>${s.streak}</strong> 天 · 已记 <strong>${s.trackedCount}</strong> 部`;
-      ownerBanner.hidden = true;
-      coldStart.hidden = s.totalLogs > 0;
+      ownerBanner.textContent = '我的记录保存在本机浏览器，可导出备份。';
+
     }
     if (backupDot) backupDot.hidden = !needsBackupReminder();
 
@@ -858,7 +907,7 @@
       const cell = heatCells.get(dateKey);
       cell.dataset.level = String(level);
       cell.setAttribute('aria-label', `${dateKey}：推进 ${count} 次`);
-      cell.title = `${dateKey} · 推进 ${count} 次`;
+
       if (!reducedMotion()) {
         cell.classList.remove('is-pulse');
         void cell.offsetWidth;
@@ -873,6 +922,26 @@
     renderContinueStrip();
     buildHeatCells();
     renderBadges();
+  }
+
+  const cardBodies = new Map();
+  function syncCardMarks(workId) {
+    const progress = getProgressMap();
+    const works = worksById();
+    for (const [id, body] of cardBodies) {
+      if (workId && id !== workId) continue;
+      const work = works.get(id);
+      if (!body || !work) continue;
+      body.querySelector('.rp-card-mark')?.remove();
+      const rec = currentMode === 'owner' ? parseOwnerRecord(work) : progress[work.id];
+      if (!rec || rec.status === 'unread') continue;
+      const mark = document.createElement('span');
+      mark.className = 'rp-card-mark';
+      mark.textContent = rec.status === 'reading'
+        ? `${rec.current || 0}${rec.total && rec.unit !== 'percent' ? '/' + rec.total : (UNITS[rec.unit] || UNITS.chapter).short}`
+        : STATUS_MAP[rec.status];
+      body.append(mark);
+    }
   }
 
   function mountHub() {
@@ -916,6 +985,7 @@
         <div class="rp-hub-title-group">
           <h3 class="rp-hub-title">阅读打卡与徽章</h3>
           <p class="rp-hub-stats"></p>
+          <p class="rp-guide">点开任意作品 → 点击“+1 章”打卡 → 自动记录热力图与点亮徽章</p>
         </div>
         <div class="rp-hub-actions">
           <div class="rp-mode-switch" role="group" aria-label="记录视角切换">
@@ -927,15 +997,14 @@
           <button type="button" class="rp-tool-btn" data-rp-import>导入</button>
         </div>
       </div>
-      <p class="rp-owner-banner" hidden>当前正在浏览馆主静态阅读记录；切回「我的记录」或点击任意作品「+1」即可建立你自己的本地书架进度，互不覆盖。</p>
-      <div class="rp-continue" hidden>
-        <p class="rp-subhead"><span>继续阅读</span></p>
-        <div class="rp-continue-list"></div>
-      </div>
+      <p class="rp-owner-banner" aria-live="polite"></p>
+      <div class="rp-dashboard">
       <div class="rp-heat-wrap">
-        <div class="rp-heat-scroll"><div class="rp-heat-grid" role="list" aria-label="近16周阅读打卡热力图"></div></div>
+        <p class="rp-subhead">近 16 周</p>
+        <span class="rp-heat-tip" role="tooltip" hidden></span>
+        <div class="rp-heat-scroll"><div class="rp-heat-grid" role="group" aria-label="近16周阅读打卡热力图"></div></div>
         <div class="rp-heat-foot">
-          <span>近 16 周 · 每次推进自动落格留痕</span>
+          <span>每格一天</span>
           <span class="rp-heat-legend">少
             <i style="background:var(--rp-heat-0)"></i>
             <i style="background:var(--rp-heat-1)"></i>
@@ -944,11 +1013,20 @@
             <i style="background:var(--rp-heat-4)"></i>多
           </span>
         </div>
+      </div>
+      <div class="rp-continue">
+        <p class="rp-subhead">继续阅读</p>
+        <div class="rp-continue-list"></div>
         <div class="rp-cold-start">
           <img src="${ASSET_BASE}deco_01.png" alt="" aria-hidden="true">
-          <p><strong>你的阅读手账还是全新的一页。</strong><br>点击任意作品，在弹窗里按下「+1 推进」就能点亮今日格子，并立即解锁「初阅启封」珐琅徽章。</p>
+          <p><strong>这里会显示最近在读的作品。</strong><br>打开作品并推进一次，就能从这里接着读。</p>
         </div>
       </div>
+      </div>
+      <dialog class="rp-badge-info" aria-labelledby="rp-badge-title">
+        <strong id="rp-badge-title"></strong><p></p><small></small>
+        <form method="dialog"><button class="rp-tool-btn rp-tool-btn--primary">知道了</button></form>
+      </dialog>
       <details class="rp-badges-details">
         <summary class="rp-badges-summary"><span>阅读成就徽章册</span><small></small></summary>
         <div class="rp-badge-tabs"></div>
@@ -956,6 +1034,12 @@
       </details>`;
 
     anchor.before(hubEl, filterBarEl);
+    document.querySelectorAll('#catalog .card-link').forEach(link => {
+      const id = link.getAttribute('href')?.match(/(work-\d+)\.html/)?.[1];
+      if (id) cardBodies.set(id, link.querySelector('.card-body'));
+    });
+    syncCardMarks();
+    window.addEventListener('archive:progress:changed', event => syncCardMarks(event.detail.workId));
 
     hubEl.querySelectorAll('.rp-mode-btn').forEach(btn => {
       btn.onclick = () => {
@@ -1022,15 +1106,13 @@
     if (!box) {
       box = document.createElement('div');
       box.className = 'rp-dialog-box';
-      const metaEl = container.querySelector('.shelf-detail-meta');
-      if (metaEl) metaEl.after(box);
-      else container.prepend(box);
+      container.append(box);
     }
 
     const rec = getRecord(work.id, currentMode);
     const pct = computePercent(rec) ?? 0;
     const stage = stageInfo(rec);
-    const unitKey = rec?.unit || (work.totalChapters ? 'chapter' : 'chapter');
+    const unitKey = rec?.unit || 'chapter';
     const unit = UNITS[unitKey] || UNITS.chapter;
     const isSlam = lastSlamWorkId === work.id;
     if (isSlam) lastSlamWorkId = null;
@@ -1062,7 +1144,8 @@
     const plusBtn = document.createElement('button');
     plusBtn.type = 'button';
     plusBtn.className = 'rp-dlg-btn rp-dlg-btn--plus';
-    plusBtn.textContent = `+${unit.step} ${unit.short} 推进`;
+    const stepUnit = currentMode === 'owner' ? UNITS[getRecord(work.id, 'visitor')?.unit] || UNITS.chapter : unit;
+    plusBtn.textContent = `+${stepUnit.step} ${stepUnit.short} 推进`;
     plusBtn.onclick = () => {
       quickIncrement(work.id);
       renderDialogWidget(container, work);
