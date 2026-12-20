@@ -1,3 +1,9 @@
+function studioCoverSize(img){
+  const w=img.naturalWidth,h=img.naturalHeight
+  if(!w||!h)return null
+  const low=Math.min(w,h)<300||Math.max(w,h)<560
+  return {low,label:w+' × '+h+(low?' · 低清':'')}
+}
 // Studio gallery. Archive contents stay local; only selected raster images are saved.
 function coverTitle(s){
   s=String(s||'').normalize('NFKC')
@@ -80,7 +86,7 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
   const q=s=>panel.querySelector(s),act=k=>q('[data-act='+k+']'),platform=q('select'),input=q('input[type=file]'),status=q('[role=status]')
   
   const pool=()=>{if(!pools.has(platform.value))pools.set(platform.value,new Set());return pools.get(platform.value)}
-  const candidates=new Map(),selected=new Set(),choices=new Map(),done=new Map()
+  const quality=new Map(),candidates=new Map(),selected=new Set(),choices=new Map(),done=new Map()
   if(host){
     panel.open=true
     q('summary').hidden=true
@@ -149,7 +155,18 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
       box.setAttribute('aria-label','选择'+w.name)
       box.disabled=!current(w);box.checked=selected.has(w.id)
       box.onchange=()=>{if(box.checked)selected.add(w.id);else selected.delete(w.id);count()}
-      const show=(node,src,alt)=>{const img=new Image();img.alt=alt;img.loading='lazy';img.src=src;node.replaceChildren(img)}
+      const show=(node,src,alt)=>{
+        const img=new Image(),size=document.createElement('small')
+        img.alt=alt;img.loading='lazy'
+        size.style.cssText='display:block;font-size:12px;line-height:1.5'
+        img.onload=()=>{
+          const meta=studioCoverSize(img)
+          if(!meta)return
+          size.textContent=meta.label
+          if(meta.low){size.style.color='var(--studio-wine,#9a372a)';size.style.fontWeight='bold';size.title='像素偏少，放大后容易模糊'}
+        }
+        img.src=src;node.replaceChildren(img,size)
+      }
       if(cover(w.id))show(old,cover(w.id),'原封面')
       if(current(w))show(next,current(w),'候选封面')
       if(one){for(const [slot,label] of [[old,'当前'],[next,'候选']]){const tag=document.createElement('small');tag.style.display='block';tag.textContent=label;slot.prepend(tag)}}
@@ -185,7 +202,10 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
       btn.type='button';img.loading='lazy';img.alt='选择图片 '+(grid.childElementCount+1)
       img.style.cssText='width:100%;height:145px;object-fit:contain'
       img.onerror=()=>btn.remove()
-      img.onload=()=>{if(img.naturalWidth<120||img.naturalHeight<90)btn.remove()}
+      img.onload=()=>{
+        if(img.naturalWidth<120||img.naturalHeight<90){btn.remove();return}
+        const size=document.createElement('small');size.textContent=studioCoverSize(img).label;btn.append(size)
+      }
       img.src=data;btn.append(img)
       btn.onclick=async()=>{
         if(!list(w).includes(data)){
@@ -204,7 +224,7 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
     const img=new Image();img.src=data
     try{await img.decode()}catch{return false}
     if(img.naturalWidth<120||img.naturalHeight<90||img.naturalWidth*img.naturalHeight>32000000)return false
-    candidates.set(w.id,[...list(w),data]);selected.delete(w.id)
+    quality.set(data,studioCoverSize(img));candidates.set(w.id,[...list(w),data]);selected.delete(w.id)
     return true
   }
   let busy=false
@@ -342,12 +362,15 @@ function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp,host,one,
   act('save').onclick=()=>run(async()=>{
     const rows=chosen()
     if(apply&&rows.length===1){apply(current(rows[0]));return '已应用'}
-    if(!rows.length||!confirm('将公开更新以下作品的封面，并重置裁剪：\n'+rows.map(w=>w.name).join('\n')))return '已取消'
+    const low=rows.filter(w=>quality.get(current(w))?.low)
+    const warning=low.length?'注意：以下候选图放大后容易模糊，建议换用更大的原图。\n'+low.map(w=>w.name+' '+quality.get(current(w)).label).join('\n')+'\n\n':''
+    if(!rows.length||!confirm(warning+'将公开更新以下作品的封面，并重置裁剪：\n'+rows.map(w=>w.name).join('\n')))return '已取消'
     const items=rows.map(w=>({id:w.id,patch:{coverImageBase64:current(w),cropX:50,cropY:50,zoom:100}}))
     if(JSON.stringify(items).length>36000000)throw Error('图片较大，请减少本次勾选数量')
     status.textContent='正在提交，请勿关闭工作台…'
     await admin('batch','POST',{items})
     for(const w of rows){
+      for(const data of list(w))quality.delete(data)
       recent.set(w.id,current(w));selected.delete(w.id);candidates.delete(w.id);choices.delete(w.id)
     }
     await refresh()

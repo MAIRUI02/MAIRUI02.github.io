@@ -813,13 +813,14 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           <div class="cover-upload-area" id="coverDropZone">
             <input type="file" id="coverFileInput" accept="image/*" style="display:none;">
             <p style="margin:0 0 6px;font-weight:600;font-size:14px;">拖拽本地封面图片至此，或 <span style="color:var(--studio-wine);text-decoration:underline;">点击浏览选择文件</span></p>
-            <p style="margin:0;font-size:12px;color:var(--studio-muted);">支持 PNG / JPG / WEBP 格式图片，自动优化存储</p>
+            <p style="margin:0;font-size:12px;color:var(--studio-muted);">支持 PNG / JPG / WEBP，保留原图尺寸。横版建议 960 × 540 或更大。</p>
           </div>
 
           <div class="cover-preview-box" id="coverPreviewContainer" data-label="选择图片后预览">
             <img id="coverPreviewImg" hidden alt="封面预览">
           </div>
 
+          <p id="coverPixels" style="font-size:13px;margin:8px 0" aria-live="polite"></p>
           <div class="cover-crop-sliders">
             <div class="crop-slider-row">
               <span>横向焦点</span>
@@ -970,7 +971,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
   <script src="studio-core.js"></script>
   <script src="studio-library.js"></script>
   <script src="studio-tools.js"></script>
-  <script src="studio-cover-batch.js?v=5"></script>
+  <script src="studio-cover-batch.js?v=6"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -1351,9 +1352,17 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
       }
       function preview(src, label = '待补封面') {
         previewImg.parentElement.dataset.label = label;
+        document.getElementById('coverPixels').textContent=''
         previewImg.hidden = !src;
         if (src) previewImg.src = src;
         else previewImg.removeAttribute('src');
+      }
+      previewImg.onload=()=>{
+        const meta=window.studioCoverSize?.(previewImg)
+        if(!meta)return
+        const line=document.getElementById('coverPixels')
+        line.textContent=meta.label+(meta.low?'，放大后容易模糊。请优先复制作品详情页的大图。':' 像素')
+        line.style.color=meta.low?'var(--studio-wine,#9a372a)':''
       }
       previewImg.onerror = () => preview('', '图片加载失败');
       async function readMap(name) {
@@ -1502,7 +1511,14 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
           return;
         }
 
+        if(coverBase64){
+          const img=new Image();img.src=coverBase64
+          try{await img.decode()}catch{alert('封面无法读取，请重新选择');return}
+          const meta=window.studioCoverSize?.(img)
+          if(meta?.low&&!confirm('当前封面只有 '+meta.label+'，放大后容易模糊。仍然保存吗？'))return
+        }
         const publishBtn = document.getElementById('publishBtn');
+        if(publishBtn.disabled)return
         publishBtn.disabled = true;
         publishBtn.textContent = (online ? '正在提交…' : '正在保存到本机…');
 
