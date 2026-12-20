@@ -958,6 +958,7 @@
   <script src="studio-core.js"></script>
   <script src="studio-library.js"></script>
   <script src="studio-tools.js"></script>
+  <script src="studio-cover-batch.js?v=1"></script>
   <script>
     (() => {
       const online = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -1173,6 +1174,7 @@
           if(tabId!=='create') drafts.flush();
           if(tabId==='create'&&editingId&&!opening)finishEditing(false);
           library.enter(tabId); tools.enter(tabId);
+          if(tabId==='gallery') batchGallery?.();
           if(tabId==='create'&&editingId)$id('deskTitle').textContent='编辑作品';
           if (tabId === 'profile') loadProfile();
           if (tabId === 'manage') {
@@ -1722,6 +1724,11 @@
       const tools=deskTools({go,works:()=>allWorksData,admin,refresh:loadInitialData,notes,redraw,edit:openWork,editing:()=>editingId,library,tags:()=>tagOptions,escape:escapeStudio,online});
       go('home');
       // 初始化检查认证
+      const batchGallery=window.studioCoverBatch?.({
+        works:()=>allWorksData,cover:studioCover,file:id=>covers[id]?.file,admin,
+        refresh:async()=>{await loadInitialData();library.enter('gallery')},
+        recent:recentCovers,stamp:id=>allWorksData.find(w=>w.id===id)?.edited
+      });
       checkAuth();
     })();
   </script>

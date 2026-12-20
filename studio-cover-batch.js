@@ -1,0 +1,185 @@
+// Studio gallery. Archive contents stay local; only selected raster images are saved.
+function coverTitle(s){
+  s=String(s||'').normalize('NFKC')
+  return (s.match(/《([^》]+)》/)?.[1]||s).toLowerCase().replace(/\s+/g,'')
+}
+function coverArchive(raw){
+  const boundary=raw.match(/boundary\s*=\s*"?([^"\r\n; ]+)/i)?.[1]
+  if(!boundary)throw Error('请在 Edge 里选择「网页，单个文件」(.mhtml)')
+  const images=new Map(),pages=[]
+  for(const part of raw.split('--'+boundary).slice(1)){
+    const pos=part.search(/\r?\n\r?\n/)
+    if(pos<0)continue
+    const h=part.slice(0,pos).replace(/\r?\n[ \t]+/g,'')
+    const field=k=>h.match(new RegExp('^Content-'+k+':\\s*([^\\r\\n]+)','im'))?.[1]?.trim()||''
+    const type=field('Type').split(';')[0].toLowerCase(),url=field('Location')
+    const body=part.slice(pos).trim(),enc=field('Transfer-Encoding')
+    if(type==='text/html'){
+      const bytes=enc==='base64'?atob(body.replace(/\s/g,'')):enc==='quoted-printable'?body.replace(/=\r?\n/g,'').replace(/=([\da-f]{2})/gi,(_,n)=>String.fromCharCode(parseInt(n,16))):body
+      pages.push({url,html:new TextDecoder().decode(Uint8Array.from(bytes,c=>c.charCodeAt(0)))})
+    }else if(/^image\/(jpeg|png|webp)$/.test(type)&&enc==='base64'){
+      const data='data:'+type+';base64,'+body.replace(/\s/g,'')
+      if(url)images.set(url,data)
+      if(field('ID'))images.set('cid:'+field('ID').replace(/[<>]/g,''),data)
+    }
+  }
+  return {images,pages}
+}
+function coverSource(url){
+  try{
+    const h=new URL(url).hostname
+    return /(^|\.)avg\.163\.com$/.test(h)?'易次元':/(^|\.)66rpg\.com$/.test(h)?'橙光':h==='store.steampowered.com'?'Steam':''
+  }catch{return ''}
+}
+function coverLabels(img){
+  const labels=[]
+  for(let p=img,i=0;p&&i<5;p=p.parentElement,i++){
+    if(i&&p.querySelectorAll('img').length>3)break
+    labels.push(p.getAttribute('alt'),p.getAttribute('title'),p.getAttribute('aria-label'))
+    if(i&&p.textContent.length>500)break
+    if(i)for(const el of p.querySelectorAll('a,span,h1,h2,h3,h4,p,div,strong')){
+      if(el.textContent.length<90)labels.push(el.textContent)
+    }
+    if(p.textContent.length<90)labels.push(p.textContent)
+  }
+  return new Set(labels.filter(Boolean).map(coverTitle))
+}
+function studioCoverBatch({works,cover,file,admin,refresh,recent,stamp}){
+  const root=document.getElementById('tab-gallery')
+  const panel=document.createElement('details')
+  root.prepend(panel)
+  panel.ontoggle=()=>{if(panel.open&&!busy)draw()}
+  panel.className='coverBatch'
+  panel.innerHTML='<summary>批量获取封面 · 易次元 / 橙光 / Steam</summary>'+
+    '<p>在官网打开书架、收藏或作品列表，滚动加载图片。用 Edge 按 Ctrl + S，选择「网页，单个文件」(.mhtml)，可一次导入多页。只匹配已加载且带作品名的图片。网页留在本机。</p>'+
+    '<div class="cbBar"><select aria-label="封面平台"><option>易次元</option><option>橙光</option><option>Steam</option></select><a target="_blank" rel="noopener noreferrer">打开官网 ↗</a><button type="button" data-act="load">导入整页</button><input type="file" hidden multiple accept=".mhtml,.mht"><button type="button" data-act="steam">获取 Steam 封面</button><label><input type="checkbox" data-act="all"> 显示已处理</label></div>'+
+    '<p role="status"></p><div class="cbList"></div><div class="cbBar"><button type="button" data-act="pick">勾选唯一匹配</button><button type="button" data-act="clear">取消勾选</button><button type="button" data-act="save"></button></div><p>左侧为现有封面，右侧为候选。请核对同名作品和图片内容。保存后公开显示，封面居中、缩放恢复为 100%。</p>'
+  const style=document.createElement('style')
+  style.textContent='.coverBatch{border:1px solid #99857055;padding:16px;border-radius:12px;margin-bottom:20px}.coverBatch summary{cursor:pointer;font-weight:700}.coverBatch .cbBar,.coverBatch .cbRow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.coverBatch .cbRow{padding:12px 0;border-top:1px solid #99857044}.coverBatch .cbInfo{flex:1 1 160px;overflow-wrap:anywhere}.coverBatch .cbList{max-height:55vh;overflow:auto;margin:12px 0}.coverBatch img{width:82px;height:112px;object-fit:contain;background:#8881}.coverBatch input[type=checkbox]{width:auto}.coverBatch [hidden]{display:none!important}.coverBatch button,.coverBatch select{width:auto;cursor:pointer;padding:7px 10px;border:1px solid #99857077;border-radius:8px;background:transparent;color:inherit}.coverBatch button:disabled{opacity:.45}.coverBatch [data-act=save]{background:#406553;color:white}.coverBatch [role=status]{white-space:pre-line}'
+  panel.append(style)
+  const q=s=>panel.querySelector(s),act=k=>q('[data-act='+k+']'),platform=q('select'),input=q('input[type=file]'),status=q('[role=status]')
+  const candidates=new Map(),selected=new Set(),choices=new Map(),done=new Map()
+  const key=w=>'batch-cover-v1:'+w.id
+  const version=w=>JSON.stringify([w.platform,w.name,file(w.id),stamp(w.id)])
+  const handled=w=>!!(w.platform==='橙光'&&/-66rpg\./i.test(file(w.id)||''))||done.get(w.id)===version(w)
+  const visible=()=>works().filter(w=>w.platform===platform.value&&(act('all').checked||!handled(w)))
+  const list=w=>candidates.get(w.id)||[]
+  const current=w=>list(w)[choices.get(w.id)||0]
+  const chosen=()=>visible().filter(w=>selected.has(w.id)&&current(w))
+  const count=()=>{act('save').textContent='保存并发布（'+chosen().length+'）';act('save').disabled=!chosen().length}
+  function draw(msg=''){
+    const rows=visible(),container=q('.cbList')
+    container.replaceChildren()
+    q('a').href=({'易次元':'https://avg.163.com/home','橙光':'https://www.66rpg.com/','Steam':'https://store.steampowered.com/'})[platform.value]
+    act('steam').hidden=platform.value!=='Steam'
+    status.textContent=msg+'\n当前 '+rows.length+' 部 · 有候选 '+rows.filter(current).length+' 部 · 已标记 '+works().filter(w=>w.platform===platform.value&&handled(w)).length+' 部'
+    for(const w of rows){
+      const row=document.createElement('div')
+      row.className='cbRow'
+      row.innerHTML='<input type="checkbox"><div class="cbInfo"></div><span>缺封面</span><span>尚未匹配</span>'
+      const [box,info,old,next]=row.children
+      info.textContent=w.name+(handled(w)?' · 已标记':'')
+      box.setAttribute('aria-label','选择'+w.name)
+      box.disabled=!current(w);box.checked=selected.has(w.id)
+      box.onchange=()=>{if(box.checked)selected.add(w.id);else selected.delete(w.id);count()}
+      const show=(node,src,alt)=>{const img=new Image();img.alt=alt;img.loading='lazy';img.src=src;node.replaceChildren(img)}
+      if(cover(w.id))show(old,cover(w.id),'原封面')
+      if(current(w))show(next,current(w),'候选封面')
+      if(list(w).length>1){
+        const b=document.createElement('button');b.type='button';b.textContent='换一张 '+((choices.get(w.id)||0)+1)+'/'+list(w).length
+        b.onclick=()=>{choices.set(w.id,((choices.get(w.id)||0)+1)%list(w).length);selected.delete(w.id);draw()}
+        row.append(b)
+      }
+      if(w.platform==='Steam'){
+        const b=document.createElement('button');b.type='button';b.textContent='指定 App ID'
+        b.onclick=()=>{const id=prompt('输入 Steam 商店链接或数字 App ID')?.trim().match(/^(?:https:\/\/store\.steampowered\.com\/app\/)?(\d+)(?:\/.*)?$/)?.[1];if(id)run(()=>steam([[w,id]]))}
+        row.append(b)
+      }
+      container.append(row)
+    }
+    count()
+  }
+  async function add(w,data){
+    if(!data||data.length>8000000||list(w).includes(data)||list(w).length>=8)return false
+    const img=new Image();img.src=data
+    try{await img.decode()}catch{return false}
+    if(img.naturalWidth<120||img.naturalHeight<90||img.naturalWidth*img.naturalHeight>32000000)return false
+    candidates.set(w.id,[...list(w),data]);selected.delete(w.id)
+    return true
+  }
+  let busy=false
+  async function run(fn){
+    if(busy)return
+    busy=true;panel.inert=true
+    try{draw(await fn())}catch(e){draw('未完成 · '+e.message)}finally{panel.inert=false;busy=false}
+  }
+  async function ingest(files){
+    let n=0,pages=0
+    const rows=visible()
+    for(const f of files){
+      status.textContent='正在读取 '+f.name
+      if(f.size>100*1024*1024)throw Error('单页超过 100 MB，请分开导入')
+      const archive=coverArchive(new TextDecoder('latin1').decode(await f.arrayBuffer()))
+      for(const page of archive.pages){
+        if(coverSource(page.url)!==platform.value)continue
+        pages++
+        const template=document.createElement('template')
+        template.innerHTML=page.html
+        for(const img of template.content.querySelectorAll('img,[style*="background"]')){
+          const src=img.getAttribute('src')||img.getAttribute('style')?.match(/url\(["']?([^"')]+)["']?\)/i)?.[1]
+          if(!src)continue
+          let url
+          try{url=new URL(src,page.url).href}catch{continue}
+          const data=archive.images.get(url)||(/^data:image\/(jpeg|png|webp);base64,/i.test(src)?src:null)
+          if(!data)continue
+          const labels=coverLabels(img)
+          const matches=rows.filter(w=>labels.has(coverTitle(w.name)))
+          if(matches.length===1&&await add(matches[0],data))n++
+        }
+      }
+    }
+    return pages?'已读取 '+pages+' 页，新增 '+n+' 张候选。'+(!n?'请检查图片是否已加载、作品名是否一致。':''):'未发现所选平台的网页，请检查平台和文件。'
+  }
+  async function steam(pairs){
+    let n=0
+    for(const [w,id] of pairs){
+      if(!id)continue
+      status.textContent='正在获取 '+w.name
+      for(const name of ['library_600x900.jpg','header.jpg']){
+        try{
+          const r=await fetch('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+id+'/'+name,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
+          if(!r.ok)continue
+          const blob=await r.blob()
+          if(!/^image\/(jpeg|png|webp)$/.test(blob.type)||blob.size>6000000)continue
+          const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})
+          if(await add(w,data)){n++;break}
+          if(list(w).includes(data))break
+        }catch{}
+      }
+    }
+    return '新增 '+n+' 张。无候选时可指定 App ID 或导入 Steam 列表页。'
+  }
+  act('steam').onclick=()=>run(()=>steam(visible().map(w=>[w,({'人狼村之谜':648100,'洞石火':2738080})[coverTitle(w.name)]])))
+  act('load').onclick=()=>input.click()
+  input.onchange=()=>{const files=[...input.files];input.value='';if(files.length)run(()=>ingest(files))}
+  platform.onchange=act('all').onchange=act('clear').onclick=()=>{selected.clear();draw()}
+  act('pick').onclick=()=>{for(const w of visible())if(list(w).length===1&&!handled(w))selected.add(w.id);draw()}
+  act('save').onclick=()=>run(async()=>{
+    const rows=chosen()
+    if(!rows.length||!confirm('将公开更新以下作品的封面，并重置裁剪：\n'+rows.map(w=>w.name).join('\n')))return '已取消'
+    const items=rows.map(w=>({id:w.id,patch:{coverImageBase64:current(w),cropX:50,cropY:50,zoom:100}}))
+    if(JSON.stringify(items).length>36000000)throw Error('图片较大，请减少本次勾选数量')
+    status.textContent='正在提交，请勿关闭工作台…'
+    await admin('batch','POST',{items})
+    for(const w of rows){
+      recent.set(w.id,current(w));selected.delete(w.id);candidates.delete(w.id);choices.delete(w.id)
+    }
+    await refresh()
+    for(const w of rows){
+      const updated=works().find(x=>x.id===w.id)
+      if(updated){done.set(w.id,version(updated));try{localStorage.setItem(key(w),version(updated))}catch{}}
+    }
+    return '已提交 '+rows.length+' 部，网站部署后生效。'
+  })
+  return ()=>{if(!busy){for(const w of works())try{const v=localStorage.getItem(key(w));if(v)done.set(w.id,v)}catch{}draw()}}
+}
