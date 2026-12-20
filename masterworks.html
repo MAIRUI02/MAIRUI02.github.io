@@ -35,9 +35,32 @@ body[data-garden=masterworks] #masterworks .section-heading {
   --size:48px;background-image:url(assets/stickers/masterworks/gallery_08.png);
   transform:rotate(-6deg);filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));
 }
-#masterworks .gallery-dots {z-index:410;pointer-events:auto}
-#masterworks .card.repo-marked .card-link {padding-bottom:100px}
-#masterworks .card.repo-marked .card-link {position:relative}
+#masterworks .gn-number::after {flex:1;margin-right:54px}
+body[data-garden=masterworks] .gallery-dots {
+  z-index:410;pointer-events:auto;max-height:70vh;overflow-y:auto;scrollbar-width:none;padding:5px;
+}
+body[data-garden=masterworks] .gallery-dots__dot {flex:none}
+#masterworks .gallery-empty {text-align:center}
+#masterworks .featured .card {display:block}
+body[data-garden=masterworks] #masterworks .card:last-child {min-height:calc(100svh - 120px)}
+body[data-garden=masterworks] #masterworks .card .cover {
+  border:0;border-radius:0;overflow:hidden;background:#211511;
+  box-shadow:0 16px 38px #10080466;outline:1px solid #ffe1ab20;
+}
+body[data-garden=masterworks] #masterworks .card .cover:not(.phone-banner) img {
+  width:100%;height:100%;object-fit:cover;
+}
+#masterworks .card-link {position:relative}
+#masterworks .card-body {min-width:0}
+#masterworks .gn-quote {color:#e6d0b2}
+@media(min-width:769px){
+  #masterworks .featured {width:min(calc(100% - 188px),1280px)}
+  body[data-garden=masterworks] #masterworks .card-link {grid-template-columns:54fr 40fr}
+  body[data-garden=masterworks] #masterworks .card:nth-child(even) .card-link {grid-template-columns:40fr 54fr}
+  body[data-garden=masterworks] #masterworks .card:nth-child(even) .archive-fav-btn {right:60%!important}
+  #masterworks .card:nth-child(even).repo-marked .card-link {padding-bottom:90px}
+  #masterworks .card:nth-child(odd).repo-marked .gn-more {margin:40px 104px 0 0}
+}
 #masterworks .card .repo-badge {
   position:absolute;pointer-events:none;right:18px;bottom:14px;width:82px;height:64px;clip-path:none;
   background:url(assets/stickers/masterworks/gallery_06.png) center/contain no-repeat;
@@ -53,19 +76,104 @@ body[data-garden=masterworks] #masterworks .section-heading {
   #masterworks .kicker::before {--size:34px}
   #masterworks .gn-number::before {--size:36px}
   #masterworks .card .repo-badge {height:48px;width:68px;right:8px}
-  #masterworks .card.repo-marked .card-link {padding-bottom:76px}
+  #masterworks .card.repo-marked .gn-more {margin:32px 78px 0 0}
+  body[data-garden=masterworks] #masterworks .card .cover {order:0}
+  body[data-garden=masterworks] #masterworks .archive-fav-btn {top:calc(56.25cqw + 48px)!important}
+  #masterworks .featured {width:84%;margin-left:6%}
+  body[data-garden=masterworks] .gallery-dots {display:flex;right:0;gap:6px}
+  body[data-garden=masterworks] .gallery-dots__dot {font-size:0;gap:0;padding:9px}
+
 }
 @media(prefers-reduced-motion:reduce){#masterworks .card .repo-badge {transition:none}}
-</style></head><body data-garden="masterworks" id="top" data-archive-view="masterworks"><nav class="archive-nav" aria-label="网站导航"><a class="archive-nav__brand" href="index.html">閲読器作品記録</a><a class="archive-nav__link" data-nav-key="profile" data-tooltip="馆主档案" aria-label="馆主档案" href="profile.html"><span class="archive-nav__label">馆主档案</span></a><a class="archive-nav__link" data-nav-key="masterworks" data-tooltip="私心神作" aria-label="私心神作" href="masterworks.html"><span class="archive-nav__label">私心神作</span></a><a class="archive-nav__link" data-nav-key="works" data-tooltip="作品一览" aria-label="作品一览" href="works.html"><span class="archive-nav__label">作品一览</span></a><a class="archive-nav__link" data-nav-key="hp" data-tooltip="霍格沃茨特快" aria-label="霍格沃茨特快" href="hogwarts.html"><span class="archive-nav__label">霍格沃茨特快</span></a><a class="archive-nav__link" data-nav-key="celebrity" data-tooltip="真人区" aria-label="真人区" href="celebrity.html"><span class="archive-nav__label">真人区</span></a><a class="archive-nav__link" data-nav-key="draw" data-tooltip="抽一部" aria-label="抽一部" href="random.html"><span class="archive-nav__label">抽一部</span></a><a class="archive-nav__link" data-nav-key="search" data-tooltip="搜索" aria-label="搜索" href="search.html"><span class="archive-nav__label">搜索</span></a></nav><main class="archive-page archive-page--masterworks"><section id="masterworks" class="shelves masterpiece-gallery"><div class="section-heading"><img class="gallery-scene" alt="" src="assets/banners/masterworks/masterworks_banner.png" fetchpriority="high"><p class="kicker">CURATED SHELF</p><h2>独属于我的蒙娜丽莎，<br>我早已遇见</h2></div><div class="grid featured"><article class="card"><a href="works/work-009.html" class="card-link"><div class="cover verified"><img src="assets/covers/work-009-66rpg.jpg" alt="《【隐秘的角落】广桥爱情故事》 的 Notion 页面封面" style="object-position:50% 20%;transform-origin:50% 20%;transform:scale(1);"><small>Notion 页面封面</small></div><div class="card-body"><p class="eyebrow">橙光 · 完结</p><h3>《【隐秘的角落】广桥爱情故事》</h3><span class="stars" aria-label="推荐指数 ★★★★★">★★★★★</span><div class="chips"><span>光影区</span><span>原著向</span><span>悬疑推理</span><span>隐秘的角落</span></div></div></a></article><article class="card"><a href="works/work-016.html" class="card-link"><div class="cover verified"><img src="assets/covers/work-016.png" alt="《迷雾空城》 的 Notion 页面封面" style="object-position:50% 20%;transform:scale(1);transform-origin:50% 20%;"><small>Notion 页面封面</small></div><div class="card-body"><p class="eyebrow">橙光 · 完结</p><h3>《迷雾空城》</h3><span class="stars" aria-label="推荐指数 ★★★★★">★★★★★</span><div class="chips"><span>大逃杀</span><span>悬疑推理</span></div></div></a></article><article class="card"><a href="works/work-027.html" class="card-link"><div class="cover verified"><img src="assets/covers/work-027-66rpg.jpg" alt="《Utopia-新山海经》⚠️🈲nzd 的 Notion 页面封面" style="object-position:50% 20%;transform-origin:50% 20%;transform:scale(1);"><small>Notion 页面封面</small></div><div class="card-body"><p class="eyebrow">橙光 · 完结</p><h3>《Utopia-新山海经》⚠️🈲nzd</h3><span class="stars" aria-label="推荐指数 ★★★★★">★★★★★</span><div class="chips"><span>BTS</span><span>哨向</span><span>异能</span><span>成长升级流</span><span>战斗流</span><span>玛丽苏万人迷</span><span>真人区</span><span>賽博朋克</span></div></div></a></article><article class="card"><a href="works/work-036.html" class="card-link"><div class="cover verified"><img src="assets/covers/work-036.png" alt="《江湖反派养成计划》 的 Notion 页面封面" style="object-position:50% 20%;transform:scale(1);transform-origin:50% 20%;"><small>Notion 页面封面</small></div><div class="card-body"><p class="eyebrow">橙光 · 连载中</p><h3>《江湖反派养成计划》</h3><span class="stars" aria-label="推荐指数 ★★★★★">★★★★★</span><div class="chips"><span>古风</span><span>复仇虐渣</span><span>多视角多可控主角</span><span>悬疑推理</span></div></div></a></article><article class="card"><a href="works/work-088.html" class="card-link"><div class="cover verified"><img src="assets/covers/work-088.png" alt="《卓玛》作者明确表示代入向 的 Notion 页面封面" style="object-position:50% 20%;transform:scale(1);transform-origin:50% 20%;"><small>Notion 页面封面</small></div><div class="card-body"><p class="eyebrow">橙光 · 连载中</p><h3>《卓玛》作者明确表示代入向</h3><span class="stars" aria-label="推荐指数 ★★★★★">★★★★★</span><div class="chips"><span>BTS</span><span>历史架空</span><span>大女主</span><span>真人区</span></div></div></a></article><article class="card"><a href="works/work-098.html" class="card-link"><div class="cover verified"><img src="assets/covers/work-098.png" alt="【HP】夏花安魂曲 的 Notion 页面封面" style="object-position:50% 20%;transform:scale(1);transform-origin:50% 20%;"><small>Notion 页面封面</small></div><div class="card-body"><p class="eyebrow">橙光 · 完结</p><h3>【HP】夏花安魂曲</h3><span class="stars" aria-label="推荐指数 ★★★★★">★★★★★</span><div class="chips"><span>HP</span><span>亲世代</span><span>光影区</span><span>含恐怖元素</span></div></div></a></article></div></section></main><footer>閲読器作品記録 · 个人维护的互动作品 Repo 档案馆</footer><script src="works-data.js"></script><script src="work-excerpts.js"></script><script src="archive-nav-config.js"></script><script src="archive-nav.js"></script><script src="tag-filter.js"></script><script src="garden-covers.js"></script><script src="cover-mapping.js"></script><script src="random-draw-modal.js"></script><script src="favorites.js"></script><script src="garden-site.js"></script><script>document.addEventListener("DOMContentLoaded",()=>document.documentElement.classList.remove("garden-loading"),{once:true})</script><script>
-if(location.protocol==="file:"){
-  const reviews=new Set(["work-009", "work-016", "work-027", "work-036", "work-088"]);
-  document.querySelectorAll("#masterworks .card-link").forEach(link=>{
-    if(!reviews.has(link.pathname.split("/").pop().split(".")[0]) || link.querySelector(".repo-badge"))return;
-    const badge=document.createElement("span");
-    badge.className="repo-badge";
-    badge.setAttribute("aria-label","长评 · Repo");
-    link.closest(".card").classList.add("repo-marked");
-    link.append(badge);
-  });
+</style></head><body data-garden="masterworks" id="top" data-archive-view="masterworks"><nav class="archive-nav" aria-label="网站导航"><a class="archive-nav__brand" href="index.html">閲読器作品記録</a><a class="archive-nav__link" data-nav-key="profile" data-tooltip="馆主档案" aria-label="馆主档案" href="profile.html"><span class="archive-nav__label">馆主档案</span></a><a class="archive-nav__link" data-nav-key="masterworks" data-tooltip="私心神作" aria-label="私心神作" href="masterworks.html"><span class="archive-nav__label">私心神作</span></a><a class="archive-nav__link" data-nav-key="works" data-tooltip="作品一览" aria-label="作品一览" href="works.html"><span class="archive-nav__label">作品一览</span></a><a class="archive-nav__link" data-nav-key="hp" data-tooltip="霍格沃茨特快" aria-label="霍格沃茨特快" href="hogwarts.html"><span class="archive-nav__label">霍格沃茨特快</span></a><a class="archive-nav__link" data-nav-key="celebrity" data-tooltip="真人区" aria-label="真人区" href="celebrity.html"><span class="archive-nav__label">真人区</span></a><a class="archive-nav__link" data-nav-key="draw" data-tooltip="抽一部" aria-label="抽一部" href="random.html"><span class="archive-nav__label">抽一部</span></a><a class="archive-nav__link" data-nav-key="search" data-tooltip="搜索" aria-label="搜索" href="search.html"><span class="archive-nav__label">搜索</span></a></nav><main class="archive-page archive-page--masterworks"><section id="masterworks" class="shelves masterpiece-gallery"><div class="section-heading"><img class="gallery-scene" alt="" src="assets/banners/masterworks/masterworks_banner.png" fetchpriority="high"><p class="kicker">CURATED SHELF</p><h2>独属于我的蒙娜丽莎，<br>我早已遇见</h2></div><div class="grid featured"></div></section></main>
+<footer>閲読器作品記録 · 个人维护的互动作品 Repo 档案馆</footer>
+<script src="works-data.js"></script>
+<script src="work-excerpts.js"></script>
+<script>
+(() => {
+  const shelf = document.querySelector("#masterworks .featured");
+  const works = window.WORKS.filter(work => work.rating === "★★★★★");
+  const local = location.protocol === "file:";
+  // 本地打开时浏览器无法读取 repo-mapping.json，保留有效长评的 ID 快照。
+  const localReviews = new Set([
+    "001","002","004","005","006","007","008","009","010","011","012","014",
+    "016","017","020","024","025","027","028","030","033","036","053","059",
+    "088","109","112","113","114","115","116","117","118","120"
+  ].map(n => "work-" + n));
+  const summaries = {
+    "work-027": "长生塔，育仙楼，反叛的檐角是神的旨意还是人的贪婪？",
+    "work-089": "喜欢微恐和悬疑推理的话，可以从这场现代背景的大逃杀读起。",
+    "work-098": "回到亲世代，从斯莱特林原创女主的视角，走近西里斯与雷古勒斯的故事。",
+    "work-111": "想读子世代的霍格沃茨故事，可以跟随这位斯莱特林原创女主入学。"
+  };
+  function add(parent, tag, className, text = "") {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  for (const work of works) {
+    const {id, name, platform, status, rating, tags = []} = work;
+    const card = add(shelf, "article", "card");
+    const link = add(card, "a", "card-link");
+    link.href = "works/" + id + ".html";
+    const cover = add(link, "div", "cover fallback", name);
+    if (local) {
+      const image = new Image();
+      image.alt = name + " 封面";
+      image.loading = "lazy";
+      image.onerror = () => {
+        image.onerror = null;
+        const fallback = window.gardenCover?.(id);
+        if (fallback) image.src = fallback;
+        else cover.replaceChildren(name);
+      };
+      image.src = "assets/covers/" + id + "-66rpg.jpg";
+      cover.className = "cover verified";
+      cover.replaceChildren(image);
+    }
+    const copy = add(link, "div", "card-body");
+    add(copy, "p", "eyebrow", [platform, status].filter(Boolean).join(" · "));
+    add(copy, "h3", "", name.trim());
+    add(copy, "span", "stars", rating).setAttribute("aria-label", "推荐指数 " + rating);
+    const chips = add(copy, "div", "chips");
+    for (const tag of tags) add(chips, "span", "", tag);
+    // garden-site.js 会自动追加有效摘录、编号、副标题、手记入口和锚点。
+    const excerpt = window.WORK_EXCERPTS?.[id];
+    if (!excerpt || /^\[|^- /.test(excerpt)) {
+      add(copy, "p", "gn-quote", summaries[id] || [work.characters, work.playStatus, work.playTime].filter(Boolean).join(" · ") || name);
+    }
+    if (local && localReviews.has(id)) {
+      card.classList.add("repo-marked");
+      add(link, "span", "repo-badge").setAttribute("aria-label", "长评 · Repo");
+    }
+  }
+  if (!works.length) add(shelf, "p", "gallery-empty", "暂无五星作品");
+})();
+</script>
+<script src="archive-nav-config.js"></script>
+<script src="archive-nav.js"></script>
+<script src="tag-filter.js"></script>
+<script src="garden-covers.js"></script>
+<script>
+if (location.protocol !== "file:") {
+  const mapping = document.createElement("script");
+  mapping.src = "cover-mapping.js";
+  document.head.append(mapping);
 }
+</script>
+<script src="random-draw-modal.js"></script>
+<script src="favorites.js"></script>
+<script src="garden-site.js"></script>
+<script>
+// 保留共享脚本生成的展签和导航，只拆掉雕花框。
+document.querySelectorAll("#masterworks .gilt").forEach(frame => {
+  frame.replaceWith(frame.querySelector(".cover"));
+});
+const dots = document.querySelector("#masterworks .gallery-dots");
+if (dots) document.body.append(dots);
+document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.classList.remove("garden-loading");
+}, {once:true});
 </script></body></html>
