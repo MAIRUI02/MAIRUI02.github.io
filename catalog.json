@@ -1,5 +1,6 @@
 {
-  "time": "2026-12-20T03:59:25.971Z",
+  "request": "",
+  "time": "2026-12-20T04:03:01.830Z",
   "works": {
     "work-030": {
       "name": "《请月垂怜》",
@@ -41,6 +42,19 @@
           "app": 2738080,
           "file": "work-128-0.jpg",
           "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2738080/library_600x900_2x.jpg"
+        }
+      ],
+      "status": "ok"
+    },
+    "work-132": {
+      "name": "《完结❤修仙学院有只妖》",
+      "platform": "橙光",
+      "candidates": [
+        {
+          "name": "完结❤修仙学院有只妖",
+          "author": "配音小夏",
+          "file": "work-132-0.jpg",
+          "url": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg"
         }
       ],
       "status": "ok"
