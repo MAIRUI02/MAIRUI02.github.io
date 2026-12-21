@@ -475,8 +475,31 @@
         ta.select();
         try { copied = document.execCommand('copy'); } catch {} finally { ta.remove(); }
       }
-      if (copied) alert('已复制「' + result.title + '」共 ' + result.count + ' 部作品，请回到私人阅览室粘贴导入。');
-      else prompt('自动复制受限，请按 Ctrl+C 复制以下内容：', text);
+      if (copied) {
+        alert('已复制「' + result.title + '」共 ' + result.count + ' 部作品，请回到私人阅览室粘贴导入。');
+        return;
+      }
+      window.__rcExport = text;
+      const oldBtn = document.getElementById('rc-copy-float');
+      if (oldBtn) oldBtn.remove();
+      const btn = document.createElement('button');
+      btn.id = 'rc-copy-float';
+      btn.type = 'button';
+      btn.textContent = '点我复制全部 ' + result.count + ' 部';
+      btn.style.cssText = 'position:fixed;top:24px;left:24px;z-index:999999;padding:12px 20px;font-size:15px;font-weight:600;background:#5e7054;color:#fff;border:none;border-radius:10px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)';
+      btn.onclick = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.append(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {} finally { ta.remove(); }
+        btn.remove();
+        if (ok) alert('已复制全部 ' + result.count + ' 部作品，请回到私人阅览室粘贴导入。');
+        else alert('复制仍受限，请在控制台手动执行 copy(window.__rcExport)');
+      };
+      document.body.append(btn);
+      alert('已抓齐「' + result.title + '」共 ' + result.count + ' 部！请点击页面左上角绿色按钮复制。');
     } catch (error) {
       alert('提取失败：' + error.message);
     }
