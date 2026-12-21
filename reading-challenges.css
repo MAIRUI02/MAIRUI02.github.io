@@ -229,6 +229,19 @@
   color: var(--rp-sage-deep, #5e7054);
 }
 
+.rc-item-add {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 112, 84, 0.35);
+  background: rgba(139, 154, 128, 0.14);
+  color: var(--rp-sage-deep, #5e7054);
+  font-weight: 600;
+}
+
+.rc-item-add:hover {
+  background: rgba(139, 154, 128, 0.28);
+}
+
 .rc-empty {
   margin: 0;
   font-size: 0.8rem;

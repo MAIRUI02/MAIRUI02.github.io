@@ -404,6 +404,26 @@
           row.append(label);
 
           const targetUrl = it.workId ? `works/${it.workId}.html` : it.url;
+          const isOwnerMode = window.ArchiveReadingProgress?.getMode?.() === 'owner';
+          if (isOwnerMode && !it.workId) {
+            const addLink = document.createElement('a');
+            addLink.className = 'rc-item-link rc-item-add';
+            const params = new URLSearchParams({
+              tab: 'create',
+              rc_name: it.name || '',
+              rc_platform: ch.source === '66rpg' || ch.source === 'owner' ? '橙光' : '其他',
+              rc_url: it.url || '',
+              rc_thumb: it.thumb || '',
+              rc_id: it.id && /^\d+$/.test(String(it.id)) ? String(it.id) : '',
+              rc_complete: it.complete ? '1' : '0',
+            });
+            addLink.href = 'studio.html?' + params.toString();
+            addLink.target = '_blank';
+            addLink.rel = 'noopener noreferrer';
+            addLink.title = '打开馆主工作台预填并录入作品库（需馆主口令）';
+            addLink.textContent = '+入库';
+            row.append(addLink);
+          }
           if (targetUrl) {
             const lk = document.createElement('a');
             lk.className = 'rc-item-link';

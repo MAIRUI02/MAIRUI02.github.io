@@ -1879,6 +1879,26 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
       }});
       $id('matchCoverFiles').onclick=$id('galleryMatchFiles').onclick=openFileMatch;
       checkAuth();
+      (function prefillFromChallenge() {
+        const q = new URLSearchParams(location.search);
+        const rcName = q.get('rc_name');
+        if (!rcName) return;
+        const setVal = (id, val) => {
+          const el = $id(id);
+          if (!el || !val) return;
+          el.value = val;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        const createBtn = document.querySelector('.studio-tab-btn[data-tab="create"]');
+        if (createBtn) createBtn.click();
+        setVal('workName', rcName);
+        if (q.get('rc_platform')) setVal('workPlatform', q.get('rc_platform'));
+        if (q.get('rc_complete') === '1') setVal('workStatus', '完结');
+        if (q.get('rc_thumb')) setVal('originCoverUrl', q.get('rc_thumb'));
+        if (q.get('rc_url')) setVal('sourceUrl', q.get('rc_url'));
+        if (q.get('rc_id')) setVal('sourceId', q.get('rc_id'));
+      })();
     })();
   </script>
 </body>
