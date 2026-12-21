@@ -228,10 +228,6 @@
     "hasNotes": false,
     "playStatus": "在读"
   },
-  "work-057": {
-    "hasNotes": false,
-    "playStatus": "在读"
-  },
   "work-058": {
     "hasNotes": false,
     "playStatus": "在读",
@@ -568,5 +564,15 @@
   "work-140": {
     "hasNotes": false,
     "playStatus": "通关单线但仍有心仪分线，等待下周目"
+  },
+  "work-141": {
+    "hasNotes": false,
+    "playStatus": "待读清单",
+    "edited": 1797828543584
+  },
+  "work-142": {
+    "hasNotes": false,
+    "playStatus": "在读",
+    "edited": 1797829112670
   }
 }

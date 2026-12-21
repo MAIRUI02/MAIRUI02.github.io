@@ -1,1 +1,37 @@
-{}
+{
+  "work-057": {
+    "work": {
+      "id": "work-057",
+      "name": "《头七》",
+      "platform": "橙光",
+      "status": "完结",
+      "rating": "",
+      "tags": [
+        "含恐怖元素",
+        "灵异神怪"
+      ],
+      "characters": "",
+      "updated": "2026年1月21日 00:36",
+      "hpCharacters": [],
+      "celebrityPeople": []
+    },
+    "position": 56,
+    "revision": "71d3c15bfed418902281b80c2b8aded2cb22e162",
+    "placements": [
+      {
+        "name": "index.html",
+        "selector": "#catalog",
+        "at": 61,
+        "html": "<article class=\"card\"><a href=\"works/work-057.html\" class=\"card-link\"><div class=\"cover verified\"><img src=\"assets/covers/work-057.png\" alt=\"《头七》 的 Notion 页面封面\" style=\"object-position:50% 11%;transform:scale(1.1);transform-origin:50% 11%;\"><small>Notion 页面封面</small></div><div class=\"card-body\"><p class=\"eyebrow\">橙光 · 完结</p><h3>《头七》</h3><span class=\"stars\" aria-label=\"推荐指数 \">暂无评分</span><div class=\"chips\"><span>含恐怖元素</span><span>灵异神怪</span></div></div></a></article>"
+      }
+    ],
+    "time": 1797829132539,
+    "maps": [
+      {
+        "file": "work-057-66rpg.jpg"
+      },
+      null,
+      null
+    ]
+  }
+}
