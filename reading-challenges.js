@@ -428,12 +428,21 @@
       const query = new URLSearchParams(location.search);
       const id = query.get('folder');
       if (!/^\d+$/.test(id || '')) throw new Error('请在橙光收藏夹页面运行');
+      if (location.hostname.startsWith('m.')) {
+        const u = location.href.replace('//m.', '//www.');
+        if (confirm('当前是橙光手机版页面，该页面没有列表接口。\n点「确定」自动切到电脑版，再运行一次脚本即可！')) {
+          location.href = u;
+        }
+        return;
+      }
       const result = await read(id, async path => {
         const response = await fetch(path, {
           credentials: 'same-origin', cache: 'no-store',
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
         });
         if (!response.ok) throw new Error('橙光请求失败 ' + response.status);
+        const ct = response.headers.get('content-type') || '';
+        if (!ct.includes('json')) throw new Error('未返回 JSON 数据，请确认已登录并处于电脑版橙光收藏夹页');
         return response.json();
       }, query.get('fav_from') || '');
       const text = JSON.stringify(result);
