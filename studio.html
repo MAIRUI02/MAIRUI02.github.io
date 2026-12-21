@@ -2,8 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>馆主工作台 · 閲読器作品記録 ARCHIVE STUDIO</title>
+  <link rel="manifest" href="studio-manifest.webmanifest">
+  <meta name="theme-color" content="#fcf9f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="馆主工作台">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="retro.css">
   <style>
@@ -1901,6 +1908,7 @@ dialog.studioCoverPicker{width:min(680px,94vw);max-height:88dvh;overflow:auto;pa
       })();
     })();
   </script>
+  <script>if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }</script>
 </body>
 </html>
 
