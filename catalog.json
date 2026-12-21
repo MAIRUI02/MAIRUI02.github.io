@@ -1,6 +1,6 @@
 {
   "request": "",
-  "time": "2026-12-20T15:24:19.862Z",
+  "time": "2026-12-21T04:49:14.675Z",
   "works": {
     "work-030": {
       "name": "《请月垂怜》",
@@ -58,6 +58,20 @@
           "author": "配音小夏",
           "file": "work-132-0.jpg",
           "url": "https://plat.cgyouxi.com/pic/thumb/b9b7c96380aca2ab5e03f695552886e1.jpg"
+        }
+      ],
+      "status": "ok"
+    },
+    "work-141": {
+      "name": "《【HP】你听月亮会说谎》",
+      "platform": "橙光",
+      "candidates": [
+        {
+          "manual": false,
+          "name": "【HP】你听月亮会说谎",
+          "author": "夏北岛",
+          "file": "work-141-0.jpg",
+          "url": "https://plat.cgyouxi.com/pic/thumb/e045f0abc59a47a8e120ad906aac0fa2.jpg"
         }
       ],
       "status": "ok"
